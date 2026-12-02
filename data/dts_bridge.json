@@ -1,8 +1,8 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-01T22:00:49Z",
-  "valid_until_utc": "2026-12-03T00:00:49Z",
-  "dts_asof": "2026-11-30",
+  "generated_at": "2026-12-02T22:00:41Z",
+  "valid_until_utc": "2026-12-04T00:00:41Z",
+  "dts_asof": "2026-12-01",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
     "edge_rule": "vs baseline: improvement>=5.0% AND DM one-sided p<0.1 AND recent 24 improvement>0; vs no-DTS ablation: improvement>=2% AND DM p<0.1",
@@ -270,14 +270,14 @@
         }
       ],
       "reference_period": "2026-11",
-      "dts_cutoff_used": "2026-11-30",
+      "dts_cutoff_used": "2026-12-01",
       "dts_cutoff_scheduled": "2026-12-02",
-      "dts_sessions_missing": 2,
-      "point": 143.3673711529092,
+      "dts_sessions_missing": 1,
+      "point": 138.28867111128426,
       "baseline": 137.0,
       "range80": [
-        -2.1888582679630417,
-        222.28978967690588
+        -7.267558309587969,
+        217.21108963528096
       ],
       "coefficients": {
         "intercept": 55.53215303674814,
@@ -288,10 +288,10 @@
       },
       "feature_values": {
         "baseline_3m": 137.0,
-        "withheld_growth_surprise_pp": -0.9961235812899514
+        "withheld_growth_surprise_pp": 3.4010812927269423
       },
-      "dts_contribution": 1.1505065191878094,
-      "dts_direction": "UP"
+      "dts_contribution": -3.9281935224371165,
+      "dts_direction": "DOWN"
     },
     "claims": {
       "series_id": "ICSA",
@@ -302,7 +302,7 @@
       ],
       "driver_en": "DOL unemployment-benefit payments, 5 sessions, change in Lag-364 growth",
       "driver_es": "Pagos de prestaciones por desempleo DOL, 5 sesiones, cambio del crecimiento Lag 364",
-      "status": "PRELIMINARY",
+      "status": "FINAL_INFORMATION_SET",
       "edge": "NONE",
       "validation": {
         "n": 379,
@@ -546,14 +546,14 @@
         }
       ],
       "reference_period": "2026-11-28",
-      "dts_cutoff_used": "2026-11-30",
+      "dts_cutoff_used": "2026-12-01",
       "dts_cutoff_scheduled": "2026-12-01",
-      "dts_sessions_missing": 1,
-      "point": 191.43805330919926,
+      "dts_sessions_missing": 0,
+      "point": 191.40239081848975,
       "baseline": 189.0,
       "range80": [
-        181.0378163916952,
-        202.81361099081124
+        181.0021539009857,
+        202.77794850010173
       ],
       "coefficients": {
         "intercept": -0.0010477430523191061,
@@ -564,9 +564,9 @@
       },
       "feature_values": {
         "prior_week_log_change": -0.06652068234156232,
-        "dol_ui_growth_change_pp": 10.540850778712626
+        "dol_ui_growth_change_pp": 3.9480366702720424
       },
-      "dts_contribution": 0.05701541383496078,
+      "dts_contribution": 0.021352923125448342,
       "dts_direction": "UP"
     },
     "retail": {
