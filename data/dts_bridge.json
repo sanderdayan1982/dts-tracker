@@ -1,8 +1,8 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-04T14:15:41Z",
-  "valid_until_utc": "2026-12-07T16:15:41Z",
-  "dts_asof": "2026-12-02",
+  "generated_at": "2026-12-04T22:01:10Z",
+  "valid_until_utc": "2026-12-08T00:01:10Z",
+  "dts_asof": "2026-12-03",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
     "edge_rule": "vs baseline: improvement>=5.0% AND DM one-sided p<0.1 AND recent 24 improvement>0; vs no-DTS ablation: improvement>=2% AND DM p<0.1",
@@ -270,14 +270,14 @@
         }
       ],
       "reference_period": "2026-12",
-      "dts_cutoff_used": "2026-12-02",
+      "dts_cutoff_used": "2026-12-03",
       "dts_cutoff_scheduled": "2026-12-30",
-      "dts_sessions_missing": 19,
-      "point": 76.59201489492114,
+      "dts_sessions_missing": 18,
+      "point": 76.22000737799623,
       "baseline": 47.0,
       "range80": [
-        -68.96421452595109,
-        151.0003920616472
+        -69.336222042876,
+        150.62838454472228
       ],
       "coefficients": {
         "intercept": 51.25278055095329,
@@ -288,9 +288,9 @@
       },
       "feature_values": {
         "baseline_3m": 47.0,
-        "withheld_growth_surprise_pp": 3.622518412622538
+        "withheld_growth_surprise_pp": 3.9061311973316117
       },
-      "dts_contribution": -4.751563231103313,
+      "dts_contribution": -5.123570748028218,
       "dts_direction": "DOWN"
     },
     "claims": {
@@ -546,14 +546,14 @@
         }
       ],
       "reference_period": "2026-12-05",
-      "dts_cutoff_used": "2026-12-02",
+      "dts_cutoff_used": "2026-12-03",
       "dts_cutoff_scheduled": "2026-12-08",
-      "dts_sessions_missing": 4,
-      "point": 182.85588952509457,
+      "dts_sessions_missing": 3,
+      "point": 182.97199583795694,
       "baseline": 181.0,
       "range80": [
-        171.64890383447184,
-        194.23144720670655
+        171.7650101473342,
+        194.34755351956892
       ],
       "coefficients": {
         "intercept": -0.0011783823055871025,
@@ -564,9 +564,9 @@
       },
       "feature_values": {
         "prior_week_log_change": -0.05377639678080418,
-        "dol_ui_growth_change_pp": 24.108928740911495
+        "dol_ui_growth_change_pp": 46.626552591008924
       },
-      "dts_contribution": 0.12422979673374357,
+      "dts_contribution": 0.2403361095961145,
       "dts_direction": "UP"
     },
     "retail": {
