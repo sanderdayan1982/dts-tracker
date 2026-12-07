@@ -1,8 +1,8 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-04T22:01:10Z",
-  "valid_until_utc": "2026-12-08T00:01:10Z",
-  "dts_asof": "2026-12-03",
+  "generated_at": "2026-12-07T22:00:43Z",
+  "valid_until_utc": "2026-12-09T00:00:43Z",
+  "dts_asof": "2026-12-04",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
     "edge_rule": "vs baseline: improvement>=5.0% AND DM one-sided p<0.1 AND recent 24 improvement>0; vs no-DTS ablation: improvement>=2% AND DM p<0.1",
@@ -270,14 +270,14 @@
         }
       ],
       "reference_period": "2026-12",
-      "dts_cutoff_used": "2026-12-03",
+      "dts_cutoff_used": "2026-12-04",
       "dts_cutoff_scheduled": "2026-12-30",
-      "dts_sessions_missing": 18,
-      "point": 76.22000737799623,
+      "dts_sessions_missing": 17,
+      "point": 74.58791828199568,
       "baseline": 47.0,
       "range80": [
-        -69.336222042876,
-        150.62838454472228
+        -70.96831113887654,
+        148.99629544872175
       ],
       "coefficients": {
         "intercept": 51.25278055095329,
@@ -288,9 +288,9 @@
       },
       "feature_values": {
         "baseline_3m": 47.0,
-        "withheld_growth_surprise_pp": 3.9061311973316117
+        "withheld_growth_surprise_pp": 5.15041071414436
       },
-      "dts_contribution": -5.123570748028218,
+      "dts_contribution": -6.755659844028764,
       "dts_direction": "DOWN"
     },
     "claims": {
@@ -546,14 +546,14 @@
         }
       ],
       "reference_period": "2026-12-05",
-      "dts_cutoff_used": "2026-12-03",
+      "dts_cutoff_used": "2026-12-04",
       "dts_cutoff_scheduled": "2026-12-08",
-      "dts_sessions_missing": 3,
-      "point": 182.97199583795694,
+      "dts_sessions_missing": 2,
+      "point": 182.7036958578967,
       "baseline": 181.0,
       "range80": [
-        171.7650101473342,
-        194.34755351956892
+        171.49671016727396,
+        194.07925353950867
       ],
       "coefficients": {
         "intercept": -0.0011783823055871025,
@@ -564,10 +564,10 @@
       },
       "feature_values": {
         "prior_week_log_change": -0.05377639678080418,
-        "dol_ui_growth_change_pp": 46.626552591008924
+        "dol_ui_growth_change_pp": -5.429129969023952
       },
-      "dts_contribution": 0.2403361095961145,
-      "dts_direction": "UP"
+      "dts_contribution": -0.02796387046413429,
+      "dts_direction": "DOWN"
     },
     "retail": {
       "series_id": "RSAFS",
