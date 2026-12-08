@@ -1,7 +1,7 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-08T13:45:37Z",
-  "valid_until_utc": "2026-12-09T15:45:37Z",
+  "generated_at": "2026-12-08T14:15:37Z",
+  "valid_until_utc": "2026-12-09T16:15:37Z",
   "dts_asof": "2026-12-04",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
@@ -856,38 +856,32 @@
       ],
       "driver_en": "Customs duties, 15 sessions of the following month, Lag-364 growth vs its 12-month average",
       "driver_es": "Aduanas, 15 sesiones del mes siguiente, crecimiento Lag 364 frente a su media de 12 meses",
-      "status": "FINAL_INFORMATION_SET",
+      "status": "PRELIMINARY",
       "edge": "NONE",
       "validation": {
-        "n": 71,
+        "n": 72,
         "first": "2019-01",
-        "last": "2026-09",
-        "mae_bridge": 7.700471371883482,
-        "mae_baseline": 7.666521126760563,
-        "improvement_pct": -0.44283769080624147,
-        "dm_stat": 0.1640400452892996,
-        "dm_p_one_sided": 0.5651501903979086,
+        "last": "2026-10",
+        "mae_bridge": 7.628592385514106,
+        "mae_baseline": 7.734874999999999,
+        "improvement_pct": 1.3740702271968552,
+        "dm_stat": -0.5427492453050987,
+        "dm_p_one_sided": 0.2936512314777664,
         "recent_n": 24,
-        "recent_improvement_pct": -0.8863539081155114,
-        "direction_hit_rate_vs_baseline_pct": 57.74647887323944,
+        "recent_improvement_pct": 2.0587169619073697,
+        "direction_hit_rate_vs_baseline_pct": 59.72222222222222,
         "dts_added_value": {
-          "n": 71,
-          "mae_ablation": 7.666199142393001,
-          "improvement_pct": -0.4470563424443297,
-          "dm_stat": 0.17057497564424204,
-          "dm_p_one_sided": 0.5677210119694602
+          "n": 72,
+          "mae_ablation": 7.7373857573134694,
+          "improvement_pct": 1.4060740308382669,
+          "dm_stat": -0.5793493848386186,
+          "dm_p_one_sided": 0.28117672466306154
         },
         "edge": "NONE",
         "residual_p10": -18.12230713519132,
-        "residual_p90": 9.722479656631858
+        "residual_p90": 9.585628146177196
       },
       "history": [
-        {
-          "period": "2023-10",
-          "actual": -64.158,
-          "bridge": -59.0068,
-          "baseline": -59.097
-        },
         {
           "period": "2023-11",
           "actual": -64.263,
@@ -1064,61 +1058,67 @@
         },
         {
           "period": "2026-04",
-          "actual": -52.883,
+          "actual": -56.224,
           "bridge": -61.3874,
           "baseline": -53.657
         },
         {
           "period": "2026-05",
-          "actual": -75.752,
-          "bridge": -60.3218,
-          "baseline": -52.883
+          "actual": -75.817,
+          "bridge": -63.6628,
+          "baseline": -56.224
         },
         {
           "period": "2026-06",
-          "actual": -71.182,
-          "bridge": -81.5329,
-          "baseline": -75.752
+          "actual": -71.905,
+          "bridge": -81.9822,
+          "baseline": -75.817
         },
         {
           "period": "2026-07",
-          "actual": -92.826,
-          "bridge": -78.4748,
-          "baseline": -71.182
+          "actual": -88.827,
+          "bridge": -79.1965,
+          "baseline": -71.905
         },
         {
           "period": "2026-08",
-          "actual": -105.737,
-          "bridge": -98.0388,
-          "baseline": -92.826
+          "actual": -105.341,
+          "bridge": -94.0868,
+          "baseline": -88.827
         },
         {
           "period": "2026-09",
-          "actual": -105.047,
-          "bridge": -111.5691,
-          "baseline": -105.737
+          "actual": -104.535,
+          "bridge": -110.9226,
+          "baseline": -105.341
+        },
+        {
+          "period": "2026-10",
+          "actual": -120.267,
+          "bridge": -109.5518,
+          "baseline": -104.535
         }
       ],
-      "reference_period": "2026-10",
-      "dts_cutoff_used": "2026-11-25",
-      "dts_cutoff_scheduled": "2026-11-25",
-      "dts_sessions_missing": 0,
-      "point": -109.80363859248,
-      "baseline": -105.047,
+      "reference_period": "2026-11",
+      "dts_cutoff_used": "2026-12-04",
+      "dts_cutoff_scheduled": "2026-12-25",
+      "dts_sessions_missing": 14,
+      "point": -124.35031682097215,
+      "baseline": -120.267,
       "range80": [
-        -127.92594572767132,
-        -100.08115893584814
+        -142.4726239561635,
+        -114.76468867479495
       ],
       "coefficients": {
-        "intercept": -0.2906247925481421,
+        "intercept": -0.42747113374216095,
         "slopes": {
-          "customs_growth_surprise_pp": 0.06673459882227421
+          "customs_growth_surprise_pp": 0.06956449433025529
         }
       },
       "feature_values": {
-        "customs_growth_surprise_pp": -66.92201464828793
+        "customs_growth_surprise_pp": -52.553327993357954
       },
-      "dts_contribution": -4.466013799931858,
+      "dts_contribution": -3.6558456872299985,
       "dts_direction": "DOWN"
     }
   }
