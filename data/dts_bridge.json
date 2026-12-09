@@ -1,8 +1,8 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-08T22:02:09Z",
-  "valid_until_utc": "2026-12-10T00:02:09Z",
-  "dts_asof": "2026-12-07",
+  "generated_at": "2026-12-09T22:00:57Z",
+  "valid_until_utc": "2026-12-11T00:00:57Z",
+  "dts_asof": "2026-12-08",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
     "edge_rule": "vs baseline: improvement>=5.0% AND DM one-sided p<0.1 AND recent 24 improvement>0; vs no-DTS ablation: improvement>=2% AND DM p<0.1",
@@ -270,14 +270,14 @@
         }
       ],
       "reference_period": "2026-12",
-      "dts_cutoff_used": "2026-12-07",
+      "dts_cutoff_used": "2026-12-08",
       "dts_cutoff_scheduled": "2026-12-30",
-      "dts_sessions_missing": 16,
-      "point": 74.6840104997076,
+      "dts_sessions_missing": 15,
+      "point": 74.61316165527013,
       "baseline": 47.0,
       "range80": [
-        -70.87221892116463,
-        149.09238766643367
+        -70.9430677656021,
+        149.02153882199622
       ],
       "coefficients": {
         "intercept": 51.25278055095329,
@@ -288,9 +288,9 @@
       },
       "feature_values": {
         "baseline_3m": 47.0,
-        "withheld_growth_surprise_pp": 5.07715149164416
+        "withheld_growth_surprise_pp": 5.131165556280354
       },
-      "dts_contribution": -6.659567626316843,
+      "dts_contribution": -6.730416470754317,
       "dts_direction": "DOWN"
     },
     "claims": {
@@ -302,7 +302,7 @@
       ],
       "driver_en": "DOL unemployment-benefit payments, 5 sessions, change in Lag-364 growth",
       "driver_es": "Pagos de prestaciones por desempleo DOL, 5 sesiones, cambio del crecimiento Lag 364",
-      "status": "PRELIMINARY",
+      "status": "FINAL_INFORMATION_SET",
       "edge": "NONE",
       "validation": {
         "n": 380,
@@ -546,14 +546,14 @@
         }
       ],
       "reference_period": "2026-12-05",
-      "dts_cutoff_used": "2026-12-07",
+      "dts_cutoff_used": "2026-12-08",
       "dts_cutoff_scheduled": "2026-12-08",
-      "dts_sessions_missing": 1,
-      "point": 182.70458206428324,
+      "dts_sessions_missing": 0,
+      "point": 182.67859426577292,
       "baseline": 181.0,
       "range80": [
-        171.4975963736605,
-        194.08013974589522
+        171.47160857515019,
+        194.05415194738492
       ],
       "coefficients": {
         "intercept": -0.0011783823055871025,
@@ -564,9 +564,9 @@
       },
       "feature_values": {
         "prior_week_log_change": -0.05377639678080418,
-        "dol_ui_growth_change_pp": -5.257062007962097
+        "dol_ui_growth_change_pp": -10.303262055965023
       },
-      "dts_contribution": -0.02707766407758072,
+      "dts_contribution": -0.05306546258790945,
       "dts_direction": "DOWN"
     },
     "retail": {
@@ -1100,14 +1100,14 @@
         }
       ],
       "reference_period": "2026-11",
-      "dts_cutoff_used": "2026-12-07",
+      "dts_cutoff_used": "2026-12-08",
       "dts_cutoff_scheduled": "2026-12-25",
-      "dts_sessions_missing": 13,
-      "point": -124.36677180065173,
+      "dts_sessions_missing": 12,
+      "point": -124.37258864345945,
       "baseline": -120.267,
       "range80": [
-        -142.48907893584305,
-        -114.78114365447453
+        -142.49489577865077,
+        -114.78696049728225
       ],
       "coefficients": {
         "intercept": -0.42747113374216095,
@@ -1116,9 +1116,9 @@
         }
       },
       "feature_values": {
-        "customs_growth_surprise_pp": -52.7898707848783
+        "customs_growth_surprise_pp": -52.87348876936473
       },
-      "dts_contribution": -3.672300666909578,
+      "dts_contribution": -3.6781175097172962,
       "dts_direction": "DOWN"
     }
   }
