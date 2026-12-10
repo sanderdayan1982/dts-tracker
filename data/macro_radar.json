@@ -1,7 +1,7 @@
 {
   "schema": "macro-radar-1.0",
-  "generated_at": "2026-12-10T13:30:40Z",
-  "valid_until_utc": "2026-12-11T15:30:40Z",
+  "generated_at": "2026-12-10T13:45:38Z",
+  "valid_until_utc": "2026-12-11T15:45:38Z",
   "mode": "live_fetch",
   "cards": [
     {
@@ -12,7 +12,7 @@
       "unit": "thousand_jobs",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "4236ee020b712f1694dddc5f55811f027272f65e9f8f57b865a149320f4e03f9",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -245,7 +245,7 @@
       "unit": "percent",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "b99f3539a701ab5a910182a729557bcff3e76041ad98a550c150615ec20115b8",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -443,15 +443,15 @@
       "unit": "thousand_claims",
       "frequency": "weekly",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
-      "source_sha256": "9245f9d6ee415b336966a05474fcd21d490187fda75967116f215bcf124f064d",
-      "release_date": "2026-12-10",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_sha256": "b3e5c81b14871d53955e0b3c184c35cf1617147ce9e49216a1548b755e87bbaf",
+      "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
       "forecast": {
-        "point": 181.0,
+        "point": 193.0,
         "range80": [
-          170.9,
-          192.1
+          182.9,
+          204.1
         ],
         "method": "baseline",
         "selected_on_training": "ar1",
@@ -461,9 +461,9 @@
           "kind": "chronological_latest_vintage_holdout",
           "selection_n": 30,
           "holdout_n": 30,
-          "mae": 5.533333333333333,
-          "baseline_mae": 5.533333333333333,
-          "ar1_holdout_mae": 7.993145336341107,
+          "mae": 5.5,
+          "baseline_mae": 5.5,
+          "ar1_holdout_mae": 7.930001358197998,
           "improvement_pct": 0.0,
           "beats_baseline": false,
           "first_release_verified": false
@@ -483,10 +483,6 @@
         "AR1_DEMOTED_ON_HOLDOUT"
       ],
       "history": [
-        {
-          "date": "2026-03-28",
-          "value": 203.0
-        },
         {
           "date": "2026-04-04",
           "value": 218.0
@@ -626,11 +622,15 @@
         {
           "date": "2026-11-28",
           "value": 181.0
+        },
+        {
+          "date": "2026-12-05",
+          "value": 193.0
         }
       ],
-      "last": 181.0,
-      "observed_period": "2026-11-28",
-      "reference_period": "2026-12-05",
+      "last": 193.0,
+      "observed_period": "2026-12-05",
+      "reference_period": "2026-12-12",
       "edge": "NONE",
       "dts_driver": "DOL UI Benefits FYTD YoY: -5.6%",
       "dts_driver_es": "Prestaciones DOL interanual acumulado fiscal: -5,6%",
@@ -639,32 +639,32 @@
       "dts_driver_metric": "dol_benefits_fytd_yoy_pct",
       "dts_driver_status": "AVAILABLE",
       "dts_bridge": {
-        "status": "FINAL_INFORMATION_SET",
+        "status": "PRELIMINARY",
         "edge": "NONE",
-        "point": 182.6786,
+        "point": 190.2623,
         "range80": [
-          171.4716,
-          194.0542
+          179.0553,
+          201.6379
         ],
-        "baseline": 181.0,
-        "dts_contribution": -0.0531,
+        "baseline": 193.0,
+        "dts_contribution": -0.0464,
         "dts_direction": "DOWN",
         "dts_asof": "2026-12-08",
-        "dts_cutoff_scheduled": "2026-12-08",
-        "dts_sessions_missing": 0,
+        "dts_cutoff_scheduled": "2026-12-15",
+        "dts_sessions_missing": 5,
         "driver_en": "DOL unemployment-benefit payments, 5 sessions, change in Lag-364 growth",
         "driver_es": "Pagos de prestaciones por desempleo DOL, 5 sesiones, cambio del crecimiento Lag 364",
         "validation": {
-          "n": 380,
+          "n": 381,
           "first": "2017-10-28",
-          "last": "2026-11-28",
-          "improvement_pct": 0.82,
-          "dm_p_one_sided": 0.221,
-          "recent_improvement_pct": -3.73,
+          "last": "2026-12-05",
+          "improvement_pct": 0.88,
+          "dm_p_one_sided": 0.203,
+          "recent_improvement_pct": -1.9,
           "added_value_pct": -0.55,
-          "added_value_dm_p": 0.977,
-          "mae_bridge": 7.1096,
-          "mae_baseline": 7.1684
+          "added_value_dm_p": 0.978,
+          "mae_bridge": 7.1178,
+          "mae_baseline": 7.1811
         }
       },
       "primary_estimate": "STATISTICAL"
@@ -677,7 +677,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/RSAFS",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "4f7cb6c7b9d8c952661316018831bf79cbfbd90d6d795096c549d1105c185cd6",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -909,7 +909,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "453fd44aa6d549f34901561d71fec2e72b553f458cedbfaa3bd722e5919b9b62",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1107,7 +1107,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "15f9ea7f42ab2bbb9c38c85362a84ae42ea6a12208b381f342320ff359b9350e",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1304,7 +1304,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "10bd6de180c261d7bdd33d0d94885d5768a3a5f34fa6909bad18af15519a47db",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1501,7 +1501,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "af0ef8a12dcf7530c19ca876a34e5f7b2372c2e8a6f6366100d193a079698adb",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1698,7 +1698,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/INDPRO",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "28302396f71168d658e54c055506f0c1ef5c21c971048acd67d40526f80ba5d5",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -1894,7 +1894,7 @@
       "unit": "thousand_homes_saar",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "15b1631264251805e1173f13428664b0dd5627bf9dd96898ad34242056e15cfb",
       "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
@@ -2091,7 +2091,7 @@
       "unit": "usd_billions",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/BOPGSTB",
-      "source_retrieved_at": "2026-12-10T13:30:40Z",
+      "source_retrieved_at": "2026-12-10T13:45:38Z",
       "source_sha256": "87d776f40ead64d5cd036d9faaaada5837e8534d0715fb438339a426054eb222",
       "release_date": "2026-12-08",
       "status": "RESEARCH_ESTIMATE",
