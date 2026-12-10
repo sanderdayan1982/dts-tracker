@@ -1,7 +1,7 @@
 {
   "schema": "macro-radar-1.0",
-  "generated_at": "2026-12-10T13:45:38Z",
-  "valid_until_utc": "2026-12-11T15:45:38Z",
+  "generated_at": "2026-12-10T14:15:40Z",
+  "valid_until_utc": "2026-12-11T16:15:40Z",
   "mode": "live_fetch",
   "cards": [
     {
@@ -12,7 +12,7 @@
       "unit": "thousand_jobs",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "4236ee020b712f1694dddc5f55811f027272f65e9f8f57b865a149320f4e03f9",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -245,7 +245,7 @@
       "unit": "percent",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "b99f3539a701ab5a910182a729557bcff3e76041ad98a550c150615ec20115b8",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -443,7 +443,7 @@
       "unit": "thousand_claims",
       "frequency": "weekly",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "b3e5c81b14871d53955e0b3c184c35cf1617147ce9e49216a1548b755e87bbaf",
       "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
@@ -677,7 +677,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/RSAFS",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "4f7cb6c7b9d8c952661316018831bf79cbfbd90d6d795096c549d1105c185cd6",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -909,15 +909,15 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
-      "source_sha256": "453fd44aa6d549f34901561d71fec2e72b553f458cedbfaa3bd722e5919b9b62",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
+      "source_sha256": "adb444a49f5b999210940791f26fb7019144262f3902ba48d28648c2689804a0",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
       "forecast": {
-        "point": 0.4649502593353135,
+        "point": 0.3052879102163786,
         "range80": [
-          0.1849144704206107,
-          0.6855524923945827
+          0.006629282184694385,
+          0.5258901432756478
         ],
         "method": "baseline",
         "selected_on_training": "baseline",
@@ -927,9 +927,9 @@
           "kind": "chronological_latest_vintage_holdout",
           "selection_n": 30,
           "holdout_n": 30,
-          "mae": 0.20219140827915885,
-          "baseline_mae": 0.20219140827915885,
-          "ar1_holdout_mae": 0.1396036523494665,
+          "mae": 0.21938477094561623,
+          "baseline_mae": 0.21938477094561623,
+          "ar1_holdout_mae": 0.15266082202947323,
           "improvement_pct": 0.0,
           "beats_baseline": false,
           "first_release_verified": false
@@ -949,10 +949,6 @@
         "HISTORICAL_GAPS_SKIPPED_NOT_IMPUTED"
       ],
       "history": [
-        {
-          "date": "2023-10-01",
-          "value": 0.13668493471667986
-        },
         {
           "date": "2023-11-01",
           "value": 0.14689823722116024
@@ -1092,11 +1088,15 @@
         {
           "date": "2026-10-01",
           "value": 0.3502845690429357
+        },
+        {
+          "date": "2026-11-01",
+          "value": -0.08296886297098904
         }
       ],
-      "last": 0.3502845690429357,
-      "observed_period": "2026-10-01",
-      "reference_period": "2026-11",
+      "last": -0.08296886297098904,
+      "observed_period": "2026-11-01",
+      "reference_period": "2026-12",
       "edge": "NONE"
     },
     {
@@ -1107,15 +1107,15 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
-      "source_sha256": "15f9ea7f42ab2bbb9c38c85362a84ae42ea6a12208b381f342320ff359b9350e",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
+      "source_sha256": "7b087c15be8d554901c3058e59025a5ea41d4c739f8e36f3c5c383b40794add9",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
       "forecast": {
-        "point": 0.2832858853441236,
+        "point": 0.25312684120102913,
         "range80": [
-          0.16239962497288266,
-          0.39251188730864534
+          0.1322405808297882,
+          0.3623528431655509
         ],
         "method": "ar1",
         "selected_on_training": "ar1",
@@ -1125,10 +1125,10 @@
           "kind": "chronological_latest_vintage_holdout",
           "selection_n": 30,
           "holdout_n": 30,
-          "mae": 0.08391255716017573,
-          "baseline_mae": 0.09814424780802619,
-          "ar1_holdout_mae": 0.08391255716017573,
-          "improvement_pct": 14.500789364332567,
+          "mae": 0.08452940653945343,
+          "baseline_mae": 0.09872337347277202,
+          "ar1_holdout_mae": 0.08452940653945343,
+          "improvement_pct": 14.377514092175236,
           "beats_baseline": true,
           "first_release_verified": false
         },
@@ -1146,10 +1146,6 @@
         "HISTORICAL_GAPS_SKIPPED_NOT_IMPUTED"
       ],
       "history": [
-        {
-          "date": "2023-10-01",
-          "value": 0.29561504352111356
-        },
         {
           "date": "2023-11-01",
           "value": 0.30020195404181216
@@ -1289,11 +1285,15 @@
         {
           "date": "2026-10-01",
           "value": 0.2962560785609636
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0.24477787584584743
         }
       ],
-      "last": 0.2962560785609636,
-      "observed_period": "2026-10-01",
-      "reference_period": "2026-11",
+      "last": 0.24477787584584743,
+      "observed_period": "2026-11-01",
+      "reference_period": "2026-12",
       "edge": "DEMONSTRATED"
     },
     {
@@ -1304,7 +1304,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "10bd6de180c261d7bdd33d0d94885d5768a3a5f34fa6909bad18af15519a47db",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1501,7 +1501,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "af0ef8a12dcf7530c19ca876a34e5f7b2372c2e8a6f6366100d193a079698adb",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1698,7 +1698,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/INDPRO",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "28302396f71168d658e54c055506f0c1ef5c21c971048acd67d40526f80ba5d5",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -1894,7 +1894,7 @@
       "unit": "thousand_homes_saar",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "15b1631264251805e1173f13428664b0dd5627bf9dd96898ad34242056e15cfb",
       "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
@@ -2091,7 +2091,7 @@
       "unit": "usd_billions",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/BOPGSTB",
-      "source_retrieved_at": "2026-12-10T13:45:38Z",
+      "source_retrieved_at": "2026-12-10T14:15:40Z",
       "source_sha256": "87d776f40ead64d5cd036d9faaaada5837e8534d0715fb438339a426054eb222",
       "release_date": "2026-12-08",
       "status": "RESEARCH_ESTIMATE",
