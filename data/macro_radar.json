@@ -1,6 +1,6 @@
 {
   "schema": "macro-radar-1.0",
-  "generated_at": "2026-12-16T13:30:46Z",
+  "generated_at": "2026-12-16T13:45:39Z",
   "valid_until_utc": "2026-12-16T14:15:00Z",
   "mode": "live_fetch",
   "cards": [
@@ -12,7 +12,7 @@
       "unit": "thousand_jobs",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "4236ee020b712f1694dddc5f55811f027272f65e9f8f57b865a149320f4e03f9",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -245,7 +245,7 @@
       "unit": "percent",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "b99f3539a701ab5a910182a729557bcff3e76041ad98a550c150615ec20115b8",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -443,7 +443,7 @@
       "unit": "thousand_claims",
       "frequency": "weekly",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "b3e5c81b14871d53955e0b3c184c35cf1617147ce9e49216a1548b755e87bbaf",
       "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
@@ -476,7 +476,7 @@
         "unit": "thousand_claims",
         "source": "ForexFactory via G8 RadarNews",
         "source_text": "195K",
-        "captured_at": "2026-12-16T13:29:46Z",
+        "captured_at": "2026-12-16T13:44:59Z",
         "release_at": "2026-12-17T13:30:00Z",
         "automatic": true
       },
@@ -686,15 +686,15 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/RSAFS",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
-      "source_sha256": "4f7cb6c7b9d8c952661316018831bf79cbfbd90d6d795096c549d1105c185cd6",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
+      "source_sha256": "b9096ae76a50b3a2e7263922304fd817bb33c30c25d2d7006fa7e3d4a65c83e7",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
       "forecast": {
-        "point": 0.4667541496682217,
+        "point": 0.4621818336824072,
         "range80": [
-          -0.4960996839184315,
-          1.2093238246329103
+          -0.5003486915542765,
+          1.204750731454519
         ],
         "method": "ar1",
         "selected_on_training": "ar1",
@@ -704,10 +704,10 @@
           "kind": "chronological_latest_vintage_holdout",
           "selection_n": 30,
           "holdout_n": 30,
-          "mae": 0.592989260413853,
-          "baseline_mae": 0.6922730178494129,
-          "ar1_holdout_mae": 0.592989260413853,
-          "improvement_pct": 14.341705494169155,
+          "mae": 0.598480571939978,
+          "baseline_mae": 0.7023986714428622,
+          "ar1_holdout_mae": 0.598480571939978,
+          "improvement_pct": 14.794746022143867,
           "beats_baseline": true,
           "first_release_verified": false
         },
@@ -724,10 +724,6 @@
         "NOT_MARKET_CONSENSUS"
       ],
       "history": [
-        {
-          "date": "2023-11-01",
-          "value": -0.2090399287227762
-        },
         {
           "date": "2023-12-01",
           "value": 0.08163032566599338
@@ -818,15 +814,15 @@
         },
         {
           "date": "2025-10-01",
-          "value": -0.02669087400479775
+          "value": -0.029402780989251642
         },
         {
           "date": "2025-11-01",
-          "value": 0.7175622870049247
+          "value": 0.6136423341823516
         },
         {
           "date": "2025-12-01",
-          "value": 0.11496159205504064
+          "value": 0.22108510499414535
         },
         {
           "date": "2026-01-01",
@@ -862,16 +858,20 @@
         },
         {
           "date": "2026-09-01",
-          "value": 0.8284920229790105
+          "value": 0.817148366918663
         },
         {
           "date": "2026-10-01",
-          "value": 0.21201735247515785
+          "value": 0.28665078031968605
+        },
+        {
+          "date": "2026-11-01",
+          "value": 0.006010474253126397
         }
       ],
-      "last": 0.21201735247515785,
-      "observed_period": "2026-10-01",
-      "reference_period": "2026-11",
+      "last": 0.006010474253126397,
+      "observed_period": "2026-11-01",
+      "reference_period": "2026-12",
       "edge": "DEMONSTRATED",
       "dts_driver": "Tax Refunds FYTD YoY (EFT + Checks): +25.5%",
       "dts_driver_es": "Devoluciones fiscales interanual acumulado fiscal (EFT + cheques): +25,5%",
@@ -880,32 +880,32 @@
       "dts_driver_metric": "indiv_refunds_fytd_yoy_pct",
       "dts_driver_status": "AVAILABLE",
       "dts_bridge": {
-        "status": "FINAL_INFORMATION_SET",
+        "status": "PRELIMINARY",
         "edge": "NONE",
-        "point": 0.2684,
+        "point": 0.3497,
         "range80": [
-          -0.6441,
-          1.1065
+          -0.5628,
+          1.1859
         ],
-        "baseline": 0.8303,
-        "dts_contribution": 0.0403,
+        "baseline": 0.3699,
+        "dts_contribution": 0.0382,
         "dts_direction": "UP",
-        "dts_asof": "2026-11-30",
-        "dts_cutoff_scheduled": "2026-11-30",
-        "dts_sessions_missing": 0,
+        "dts_asof": "2026-12-14",
+        "dts_cutoff_scheduled": "2026-12-31",
+        "dts_sessions_missing": 12,
         "driver_en": "Withholding growth surprise plus individual refund cash vs a year earlier",
         "driver_es": "Sorpresa de retenciones más caja de devoluciones individuales frente al año anterior",
         "validation": {
-          "n": 71,
+          "n": 72,
           "first": "2019-02",
-          "last": "2026-10",
-          "improvement_pct": 11.72,
-          "dm_p_one_sided": 0.034,
-          "recent_improvement_pct": 15.83,
-          "added_value_pct": 0.24,
-          "added_value_dm_p": 0.43,
-          "mae_bridge": 0.6886,
-          "mae_baseline": 0.78
+          "last": "2026-11",
+          "improvement_pct": 12.55,
+          "dm_p_one_sided": 0.026,
+          "recent_improvement_pct": 18.58,
+          "added_value_pct": 0.26,
+          "added_value_dm_p": 0.427,
+          "mae_bridge": 0.6788,
+          "mae_baseline": 0.7762
         }
       },
       "primary_estimate": "STATISTICAL"
@@ -918,7 +918,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "adb444a49f5b999210940791f26fb7019144262f3902ba48d28648c2689804a0",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1116,7 +1116,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "7b087c15be8d554901c3058e59025a5ea41d4c739f8e36f3c5c383b40794add9",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1313,7 +1313,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "10bd6de180c261d7bdd33d0d94885d5768a3a5f34fa6909bad18af15519a47db",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1510,7 +1510,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "af0ef8a12dcf7530c19ca876a34e5f7b2372c2e8a6f6366100d193a079698adb",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1707,7 +1707,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/INDPRO",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "28302396f71168d658e54c055506f0c1ef5c21c971048acd67d40526f80ba5d5",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -1740,7 +1740,7 @@
         "unit": "percent_mom",
         "source": "ForexFactory via G8 RadarNews",
         "source_text": "0.1%",
-        "captured_at": "2026-12-16T13:29:46Z",
+        "captured_at": "2026-12-16T13:44:59Z",
         "release_at": "2026-12-16T14:15:00Z",
         "automatic": true
       },
@@ -1912,7 +1912,7 @@
       "unit": "thousand_homes_saar",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "15b1631264251805e1173f13428664b0dd5627bf9dd96898ad34242056e15cfb",
       "release_date": "2026-12-17",
       "status": "RESEARCH_ESTIMATE",
@@ -1945,7 +1945,7 @@
         "unit": "thousand_homes_saar",
         "source": "ForexFactory via G8 RadarNews",
         "source_text": "1.26M",
-        "captured_at": "2026-12-16T13:29:46Z",
+        "captured_at": "2026-12-16T13:44:59Z",
         "release_at": "2026-12-17T13:30:00Z",
         "automatic": true
       },
@@ -2118,7 +2118,7 @@
       "unit": "usd_billions",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/BOPGSTB",
-      "source_retrieved_at": "2026-12-16T13:30:46Z",
+      "source_retrieved_at": "2026-12-16T13:45:39Z",
       "source_sha256": "87d776f40ead64d5cd036d9faaaada5837e8534d0715fb438339a426054eb222",
       "release_date": "2026-12-08",
       "status": "RESEARCH_ESTIMATE",

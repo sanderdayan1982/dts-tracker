@@ -1,7 +1,7 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-16T13:30:46Z",
-  "valid_until_utc": "2026-12-17T15:30:46Z",
+  "generated_at": "2026-12-16T13:45:39Z",
+  "valid_until_utc": "2026-12-17T15:45:39Z",
   "dts_asof": "2026-12-14",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
@@ -579,38 +579,32 @@
       ],
       "driver_en": "Withholding growth surprise plus individual refund cash vs a year earlier",
       "driver_es": "Sorpresa de retenciones más caja de devoluciones individuales frente al año anterior",
-      "status": "FINAL_INFORMATION_SET",
+      "status": "PRELIMINARY",
       "edge": "NONE",
       "validation": {
-        "n": 71,
+        "n": 72,
         "first": "2019-02",
-        "last": "2026-10",
-        "mae_bridge": 0.6885737910428666,
-        "mae_baseline": 0.7799807076587751,
-        "improvement_pct": 11.71912532173771,
-        "dm_stat": -1.8235508386841874,
-        "dm_p_one_sided": 0.03411000229522848,
+        "last": "2026-11",
+        "mae_bridge": 0.6788362025651348,
+        "mae_baseline": 0.7762361082987543,
+        "improvement_pct": 12.547716434769708,
+        "dm_stat": -1.947418506964601,
+        "dm_p_one_sided": 0.025742290536160506,
         "recent_n": 24,
-        "recent_improvement_pct": 15.826466100809055,
-        "direction_hit_rate_vs_baseline_pct": 71.83098591549296,
+        "recent_improvement_pct": 18.5780016359688,
+        "direction_hit_rate_vs_baseline_pct": 73.61111111111111,
         "dts_added_value": {
-          "n": 71,
-          "mae_ablation": 0.6902404942014122,
-          "improvement_pct": 0.24146702092201489,
-          "dm_stat": -0.1752950095638108,
-          "dm_p_one_sided": 0.4304239164255914
+          "n": 72,
+          "mae_ablation": 0.6805760556727477,
+          "improvement_pct": 0.25564418452733717,
+          "dm_stat": -0.18477331062743613,
+          "dm_p_one_sided": 0.42670342120597315
         },
         "edge": "NONE",
         "residual_p10": -0.9125315205933007,
-        "residual_p90": 0.8380479165902892
+        "residual_p90": 0.8362507082925024
       },
       "history": [
-        {
-          "period": "2023-11",
-          "actual": -0.209,
-          "bridge": 0.3692,
-          "baseline": 0.2231
-        },
         {
           "period": "2023-12",
           "actual": 0.0816,
@@ -745,62 +739,62 @@
         },
         {
           "period": "2025-10",
-          "actual": -0.0267,
+          "actual": -0.0294,
           "bridge": 0.2256,
           "baseline": 0.4196
         },
         {
           "period": "2025-11",
-          "actual": 0.7176,
-          "bridge": 0.3462,
-          "baseline": 0.1025
+          "actual": 0.6136,
+          "bridge": 0.3464,
+          "baseline": 0.1016
         },
         {
           "period": "2025-12",
-          "actual": 0.115,
-          "bridge": 0.3346,
-          "baseline": 0.2401
+          "actual": 0.2211,
+          "bridge": 0.3432,
+          "baseline": 0.2046
         },
         {
           "period": "2026-01",
           "actual": -0.6236,
-          "bridge": 0.4374,
-          "baseline": 0.2686
+          "bridge": 0.4353,
+          "baseline": 0.2684
         },
         {
           "period": "2026-02",
           "actual": 0.869,
-          "bridge": 0.3996,
-          "baseline": 0.0697
+          "bridge": 0.3997,
+          "baseline": 0.0704
         },
         {
           "period": "2026-03",
           "actual": 1.6584,
-          "bridge": 0.3808,
-          "baseline": 0.1201
+          "bridge": 0.373,
+          "baseline": 0.1555
         },
         {
           "period": "2026-04",
           "actual": 0.5865,
-          "bridge": 0.2685,
+          "bridge": 0.2704,
           "baseline": 0.6346
         },
         {
           "period": "2026-05",
           "actual": 1.0352,
-          "bridge": 0.2255,
+          "bridge": 0.2291,
           "baseline": 1.038
         },
         {
           "period": "2026-06",
           "actual": 0.2028,
-          "bridge": 0.1044,
+          "bridge": 0.1081,
           "baseline": 1.0934
         },
         {
           "period": "2026-07",
           "actual": -0.407,
-          "bridge": 0.1904,
+          "bridge": 0.1919,
           "baseline": 0.6081
         },
         {
@@ -811,41 +805,47 @@
         },
         {
           "period": "2026-09",
-          "actual": 0.8285,
-          "bridge": 0.2919,
+          "actual": 0.8171,
+          "bridge": 0.2924,
           "baseline": 0.4154
         },
         {
           "period": "2026-10",
-          "actual": 0.212,
-          "bridge": 0.3499,
-          "baseline": 0.624
+          "actual": 0.2867,
+          "bridge": 0.3519,
+          "baseline": 0.6202
+        },
+        {
+          "period": "2026-11",
+          "actual": 0.006,
+          "bridge": 0.2792,
+          "baseline": 0.8514
         }
       ],
-      "reference_period": "2026-11",
-      "dts_cutoff_used": "2026-11-30",
-      "dts_cutoff_scheduled": "2026-11-30",
-      "dts_sessions_missing": 0,
-      "point": 0.2684133027870441,
-      "baseline": 0.8303174117464026,
+      "reference_period": "2026-12",
+      "dts_cutoff_used": "2026-12-14",
+      "dts_cutoff_scheduled": "2026-12-31",
+      "dts_sessions_missing": 12,
+      "point": 0.34969843068336437,
+      "baseline": 0.36993654049715846,
       "range80": [
-        -0.6441182178062566,
-        1.1064612193773333
+        -0.5628330899099363,
+        1.1859491389758667
       ],
       "coefficients": {
-        "intercept": 0.3963265852174276,
+        "intercept": 0.38998257198013164,
         "slopes": {
-          "baseline_3m": -0.2025921097459496,
-          "withheld_growth_surprise_pp": 0.01151844615246486,
-          "refund_impulse_pct_of_withholding": 0.025441240795951652
+          "baseline_3m": -0.21216052423385506,
+          "withheld_growth_surprise_pp": 0.010196433190837205,
+          "refund_impulse_pct_of_withholding": 0.024737208298817204
         }
       },
       "feature_values": {
-        "baseline_3m": 0.8303174117464026,
-        "withheld_growth_surprise_pp": -0.5665525493858194,
-        "refund_impulse_pct_of_withholding": 1.8406444552897094
+        "baseline_3m": 0.36993654049715846,
+        "withheld_growth_surprise_pp": 4.222167710673949,
+        "refund_impulse_pct_of_withholding": -0.196031090309419
       },
-      "dts_contribution": 0.04030247377411651,
+      "dts_contribution": 0.038201789068368644,
       "dts_direction": "UP"
     },
     "trade": {
