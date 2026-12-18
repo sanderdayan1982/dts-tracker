@@ -1,8 +1,8 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-17T22:01:01Z",
-  "valid_until_utc": "2026-12-21T00:01:01Z",
-  "dts_asof": "2026-12-16",
+  "generated_at": "2026-12-18T22:00:47Z",
+  "valid_until_utc": "2026-12-22T00:00:47Z",
+  "dts_asof": "2026-12-17",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
     "edge_rule": "vs baseline: improvement>=5.0% AND DM one-sided p<0.1 AND recent 24 improvement>0; vs no-DTS ablation: improvement>=2% AND DM p<0.1",
@@ -270,14 +270,14 @@
         }
       ],
       "reference_period": "2026-12",
-      "dts_cutoff_used": "2026-12-16",
+      "dts_cutoff_used": "2026-12-17",
       "dts_cutoff_scheduled": "2026-12-30",
-      "dts_sessions_missing": 9,
-      "point": 77.32804560830581,
+      "dts_sessions_missing": 8,
+      "point": 75.35190216152424,
       "baseline": 47.0,
       "range80": [
-        -68.22818381256641,
-        151.73642277503188
+        -70.20432725934799,
+        149.7602793282503
       ],
       "coefficients": {
         "intercept": 51.25278055095329,
@@ -288,9 +288,9 @@
       },
       "feature_values": {
         "baseline_3m": 47.0,
-        "withheld_growth_surprise_pp": 3.061379965797622
+        "withheld_growth_surprise_pp": 4.567961205228457
       },
-      "dts_contribution": -4.015532517718637,
+      "dts_contribution": -5.991675964500209,
       "dts_direction": "DOWN"
     },
     "claims": {
@@ -546,14 +546,14 @@
         }
       ],
       "reference_period": "2026-12-19",
-      "dts_cutoff_used": "2026-12-16",
+      "dts_cutoff_used": "2026-12-17",
       "dts_cutoff_scheduled": "2026-12-22",
-      "dts_sessions_missing": 4,
-      "point": 183.37935665103709,
+      "dts_sessions_missing": 3,
+      "point": 183.91218647076795,
       "baseline": 181.0,
       "range80": [
-        172.17237096041436,
-        194.6736009964487
+        172.70520078014522,
+        195.20643081617956
       ],
       "coefficients": {
         "intercept": -0.001053325202259791,
@@ -564,10 +564,10 @@
       },
       "feature_values": {
         "prior_week_log_change": -0.07450252729792102,
-        "dol_ui_growth_change_pp": -42.99333597788265
+        "dol_ui_growth_change_pp": 36.67898651801086
       },
-      "dts_contribution": -0.2873373167954014,
-      "dts_direction": "DOWN"
+      "dts_contribution": 0.24549250293546265,
+      "dts_direction": "UP"
     },
     "retail": {
       "series_id": "RSAFS",
@@ -823,14 +823,14 @@
         }
       ],
       "reference_period": "2026-12",
-      "dts_cutoff_used": "2026-12-16",
+      "dts_cutoff_used": "2026-12-17",
       "dts_cutoff_scheduled": "2026-12-31",
-      "dts_sessions_missing": 10,
-      "point": 0.35754806097141234,
+      "dts_sessions_missing": 9,
+      "point": 0.37327967488538205,
       "baseline": 0.36993654049715846,
       "range80": [
-        -0.5549834596218883,
-        1.1937987692639147
+        -0.5392518457079186,
+        1.2095303831778845
       ],
       "coefficients": {
         "intercept": 0.38998257198013164,
@@ -842,10 +842,10 @@
       },
       "feature_values": {
         "baseline_3m": 0.36993654049715846,
-        "withheld_growth_surprise_pp": 3.8602794718477025,
-        "refund_impulse_pct_of_withholding": 0.2704564534099442
+        "withheld_growth_surprise_pp": 5.366860711278537,
+        "refund_impulse_pct_of_withholding": 0.28540797724710326
       },
-      "dts_contribution": 0.046051419356416566,
+      "dts_contribution": 0.06178303327038632,
       "dts_direction": "UP"
     },
     "trade": {
@@ -1100,14 +1100,14 @@
         }
       ],
       "reference_period": "2026-11",
-      "dts_cutoff_used": "2026-12-16",
+      "dts_cutoff_used": "2026-12-17",
       "dts_cutoff_scheduled": "2026-12-25",
-      "dts_sessions_missing": 6,
-      "point": -124.44921615463376,
+      "dts_sessions_missing": 5,
+      "point": -124.01710802202156,
       "baseline": -120.267,
       "range80": [
-        -142.57152328982508,
-        -114.86358800845656
+        -142.13941515721288,
+        -114.43147987584436
       ],
       "coefficients": {
         "intercept": -0.42747113374216095,
@@ -1116,9 +1116,9 @@
         }
       },
       "feature_values": {
-        "customs_growth_surprise_pp": -53.97502069182117
+        "customs_growth_surprise_pp": -47.76340172193714
       },
-      "dts_contribution": -3.7547450208916047,
+      "dts_contribution": -3.322636888279405,
       "dts_direction": "DOWN"
     }
   }
