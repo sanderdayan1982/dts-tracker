@@ -4,6 +4,7 @@ Tests nuevos: dato publicado a su hora, fuente con retraso, fuente caída, festi
 valid_until_utc vencido y workflow de GitHub solo manual. No modifica ningún test existente."""
 import copy
 import datetime as dt
+import json
 import re
 import sys
 import unittest
@@ -179,6 +180,85 @@ class Dedup(unittest.TestCase):
         real = '{"mae":0.1230162,"range80":[182.65090631961974,202.6]}'
         self.assertFalse(R.substantive_change(old, noise))
         self.assertTrue(R.substantive_change(old, real))
+
+
+class DtsValidityExpired(unittest.TestCase):
+    """21-dic-2026: DTS generado a las 21:43Z con validez 21:45Z; el dato ya había entrado."""
+
+    def quiet_radar(self):
+        r = published()
+        r["valid_until_utc"] = "2026-12-22T23:43:31Z"
+        return r
+
+    def test_generated_before_cutoff_plan_at_2150_one_pass_then_quiet(self):
+        radar = self.quiet_radar()
+        dts = {"asof": "2026-12-18", "expected_asof": "2026-12-17",
+               "valid_until_utc": "2026-12-21T21:45:00Z",
+               "generated_at": "2026-12-21T21:43:31Z"}
+        state = {}
+        due, why = R.plan(state, radar, dts, at("2026-12-21T21:50:00"))
+        self.assertTrue(due)
+        self.assertTrue(any("valid_until_utc vencido" in w for w in why))
+        # El ejecutor llama a mark_pass con tres argumentos: la marca DTS no puede exigir dts.
+        R.mark_pass(state, at("2026-12-21T21:50:00"), radar)
+        self.assertEqual(R.plan(state, radar, dts, at("2026-12-21T21:55:00")), (False, []))
+        renewed = {"asof": "2026-12-18", "expected_asof": "2026-12-18",
+                   "valid_until_utc": "2026-12-22T21:45:00Z",
+                   "generated_at": "2026-12-21T21:50:00Z"}
+        self.assertEqual(R.plan(state, radar, renewed, at("2026-12-21T22:00:00")), (False, []))
+
+    def test_publish_when_only_validity_dates_change(self):
+        old = json.dumps({"asof": "2026-12-18", "expected_asof": "2026-12-18",
+                          "valid_until_utc": "2026-12-21T21:45:00Z",
+                          "generated_at": "2026-12-21T21:43:31Z",
+                          "mmt_liquidity": {"tga_close": 901730}})
+        new = json.dumps({"asof": "2026-12-18", "expected_asof": "2026-12-18",
+                          "valid_until_utc": "2026-12-22T21:45:00Z",
+                          "generated_at": "2026-12-21T21:50:00Z",
+                          "mmt_liquidity": {"tga_close": 901730}})
+        self.assertFalse(R.substantive_change(old, new))
+        self.assertTrue(R.should_publish(old, new, at("2026-12-21T21:50:00")))
+        same_dates = json.dumps({"asof": "2026-12-18", "expected_asof": "2026-12-18",
+                                 "valid_until_utc": "2026-12-22T21:45:00Z",
+                                 "generated_at": "2026-12-21T22:10:00Z",
+                                 "mmt_liquidity": {"tga_close": 901730}})
+        self.assertFalse(R.should_publish(new, same_dates, at("2026-12-21T22:10:00")))
+
+    def test_dts_enters_at_plus_15_then_quiet(self):
+        radar = self.quiet_radar()
+        before = {"asof": "2026-12-17", "valid_until_utc": "2026-12-21T21:45:00Z"}
+        state = {}
+        self.assertEqual(R.plan(state, radar, before, at("2026-12-21T21:44:00")), (False, []))
+        due, why = R.plan(state, radar, before, at("2026-12-21T22:00:00"))
+        self.assertTrue(due)
+        self.assertTrue(any(w.startswith("dts:2026-12-21+") for w in why) or
+                        any("valid_until_utc vencido" in w for w in why))
+        R.mark_pass(state, at("2026-12-21T22:00:00"), radar)
+        after = {"asof": "2026-12-18", "valid_until_utc": "2026-12-22T21:45:00Z"}
+        for t in ("2026-12-21T22:05:00", "2026-12-21T22:30:00", "2026-12-21T23:45:00"):
+            self.assertEqual(R.plan(state, radar, after, at(t)), (False, []), t)
+            self.assertEqual(R.alerts(state, radar, after, at(t)), [])
+
+    def test_federal_holiday_christmas_2026_no_pass_while_valid(self):
+        _exp, valid = expected_latest_bd_and_validity(at("2026-12-24T22:30:00"))
+        self.assertTrue(valid.startswith("2026-12-28"))  # viernes 25-dic festivo → lunes 28
+        dts = {"asof": "2026-12-23", "valid_until_utc": valid}
+        quiet = radar(observed="2026-11-01", release="2027-01-29", ref="2026-11",
+                      valid="2026-12-30T00:00:00Z")
+        state = {}
+        for t in ("2026-12-25T18:00:00", "2026-12-26T18:00:00", "2026-12-27T18:00:00"):
+            self.assertEqual(R.plan(state, quiet, dts, at(t)), (False, []), t)
+            self.assertEqual(R.alerts(state, quiet, dts, at(t)), [])
+        self.assertTrue(R.plan(state, quiet, dts, at("2026-12-28T22:00:00"))[0])
+
+    def test_thanksgiving_weekend_dts_validity_still_holds(self):
+        _exp, valid = expected_latest_bd_and_validity(at("2026-11-25T22:30:00"))
+        dts = {"asof": "2026-11-24", "valid_until_utc": valid}
+        radar = published()
+        radar["valid_until_utc"] = "2026-11-28T00:00:00Z"
+        state = {}
+        for t in ("2026-11-26T22:00:00", "2026-11-27T18:00:00"):
+            self.assertEqual(R.plan(state, radar, dts, at(t)), (False, []), t)
 
 
 class WorkflowManualOnly(unittest.TestCase):
