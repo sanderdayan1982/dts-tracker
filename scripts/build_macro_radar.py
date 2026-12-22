@@ -51,6 +51,11 @@ CONTEXT = {
     "ten_year": {"id":"DGS10","frequency":"daily","unit":"percent","scale":1,"basis":"constant_maturity"},
     "financial_stress": {"id":"STLFSI4","frequency":"weekly","unit":"standard_deviations","scale":1,"basis":"st_louis_fed_index"},
 }
+# Official BEA calendar used only when FRED does not publish a future next-release date.
+BEA_RELEASE_DATES_URL = "https://apps.bea.gov/API/signup/release_dates.json"
+BEA_SERIES_RELEASES = {
+    "BOPGSTB": "U.S. International Trade in Goods and Services",
+}
 
 def request_text(url):
     last = None
@@ -82,6 +87,45 @@ def parse_csv(text, series_id, now):
     if not found: raise ValueError("Empty official series")
     return [{"date":d,"value":found[d]} for d in sorted(found)]
 
+def parse_calendar_date(raw):
+    """Accept a FRED/BEA calendar stamp and return a date, or None if it is not a date."""
+    if not raw: return None
+    text = str(raw).strip()
+    try:
+        if "T" in text:
+            parsed = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+            return parsed.date()
+        return dt.date.fromisoformat(text[:10])
+    except ValueError:
+        return None
+
+def upcoming_calendar_date(raw, today):
+    """Return YYYY-MM-DD only when the stamp is today or still ahead."""
+    day = parse_calendar_date(raw)
+    if day is None or day < today: return None
+    return day.isoformat()
+
+def parse_fred_next_release(page):
+    """Read FRED's Next Release Date. 'Not Available' and missing labels return None."""
+    plain = html.unescape(re.sub(r"<[^>]+>"," ",page or ""))
+    match = re.search(r"Next Release Date\s*:\s*([A-Za-z]{3,9}\.?\s+\d{1,2},\s*\d{4})",plain)
+    if not match: return None
+    label = re.sub(r"\s+", " ", match.group(1)).replace(".", "")
+    for fmt in ("%b %d, %Y", "%B %d, %Y"):
+        try:
+            return dt.datetime.strptime(label,fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+def bea_next_release_date(calendar, series_id, today):
+    """Next BEA release date >= today for a mapped series, from release_dates.json."""
+    name = BEA_SERIES_RELEASES.get(series_id)
+    if not name or not isinstance(calendar, dict): return None
+    rows = (calendar.get(name) or {}).get("release_dates") or []
+    upcoming = [day for day in (parse_calendar_date(raw) for raw in rows) if day is not None and day >= today]
+    return min(upcoming).isoformat() if upcoming else None
+
 def load_series(spec, now, offline=False):
     sid = spec["id"]
     path = DATA / "sources" / f"{sid}.json"
@@ -100,23 +144,32 @@ def load_series(spec, now, offline=False):
         # FRED's primary-source series page supplies the next release date without guessing a weekday.
         try:
             page = request_text(result["source_url"])
-            plain = html.unescape(re.sub(r"<[^>]+>"," ",page))
-            match = re.search(r"Next Release Date\s*:\s*([A-Za-z]{3,9}\.?\s+\d{1,2},\s*\d{4})",plain)
-            if match:
-                label = re.sub(r"\s+", " ", match.group(1)).replace(".", "")
-                for fmt in ("%b %d, %Y", "%B %d, %Y"):
-                    try:
-                        result["next_release_date"] = dt.datetime.strptime(label,fmt).date().isoformat()
-                        break
-                    except ValueError: pass
+            fred_date = parse_fred_next_release(page)
+            # Trade falls back to BEA when FRED has no future date ("Not Available").
+            # Other series keep the parsed FRED stamp, including a date already reached.
+            if fred_date and (sid not in BEA_SERIES_RELEASES or upcoming_calendar_date(fred_date, now.date())):
+                result["next_release_date"] = fred_date
         except Exception:
             result["calendar_status"] = "UNVERIFIED"
+        if result["next_release_date"] is None and sid in BEA_SERIES_RELEASES:
+            try:
+                calendar = json.loads(request_text(BEA_RELEASE_DATES_URL))
+                bea_date = bea_next_release_date(calendar, sid, now.date())
+                if bea_date:
+                    result["next_release_date"] = bea_date
+                    result["calendar_status"] = "BEA_RELEASE_CALENDAR"
+                    result["calendar_source"] = BEA_RELEASE_DATES_URL
+                    result["calendar_release"] = BEA_SERIES_RELEASES[sid]
+            except Exception:
+                result["calendar_status"] = "UNVERIFIED"
         # A failed page scrape must not drop a release date we already verified.
         # Without it, PCE and trade fall through the 80-day clock on the next run.
+        # An expired carried-forward stamp is not an upcoming release.
         if result["next_release_date"] is None and path.exists():
             cached = json.loads(path.read_text())
-            if cached.get("next_release_date"):
-                result["next_release_date"] = cached["next_release_date"]
+            carried = upcoming_calendar_date(cached.get("next_release_date"), now.date())
+            if carried:
+                result["next_release_date"] = carried
                 result["calendar_status"] = "CARRIED_FORWARD"
         atomic_json(path, result, compact=True)
         return result
@@ -256,12 +309,18 @@ def radar_news_consensus(cards,now,feed=None):
     return out
 
 def release_pending(source, now):
-    """True when FRED's verified next release date is today or still ahead."""
+    """True when the verified next release date is today or still ahead.
+
+    An expired CARRIED_FORWARD stamp is never treated as an upcoming release.
+    """
     raw = source.get("next_release_date")
     try:
-        return bool(raw) and now.date() <= dt.date.fromisoformat(raw)
+        pending = bool(raw) and now.date() <= dt.date.fromisoformat(raw)
     except ValueError:
         return False
+    if source.get("calendar_status") == "CARRIED_FORWARD" and not pending:
+        return False
+    return pending
 
 def apply_consensus(card,entry):
     if not entry or not card.get("forecast"):return card
