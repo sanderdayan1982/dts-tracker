@@ -10,8 +10,9 @@ publication is a *target*. Passes run at release_at +15 min, +45 min, +2 h and
 +4 h until the official value has entered the published file. If the value is
 still missing at release_at +2 h the runner must alert, with the card, the
 expected time and the cause (source delayed, source down or job error).
-``valid_until_utc`` can never be expired without a pass and, if the pass does not
-renew it, an alert.
+Radar ``valid_until_utc`` can never be expired without a pass and, if the pass
+does not renew it, an alert. DTS ``valid_until_utc`` expiry also forces one pass
+even when the official as-of date has already entered.
 
 The US federal calendar comes from ``institutional_core.business_day`` (the same
 one used by the DTS and radar validity rules): no DTS target exists on a federal
@@ -131,6 +132,10 @@ def register(state, radar, dts, now):
         t["entered"] = t.get("entered") or entered(t, radar, dts)
         if now - parse_time(t["release_at"]) > dt.timedelta(days=KEEP_DAYS):
             del targets[key]
+    dts_until = parse_time((dts or {}).get("valid_until_utc"))
+    if dts_until is not None:
+        # mark_pass is called with (state, now, radar) only; keep the DTS stamp here.
+        state["dts_valid_until"] = iso(dts_until)
     return state
 
 
@@ -148,11 +153,18 @@ def plan(state, radar, dts, now):
     until = parse_time((radar or {}).get("valid_until_utc"))
     if until is not None and until <= now and state.get("validity_pass") != iso(until):
         reasons.append("valid_until_utc vencido %s" % iso(until))
+    dts_until = parse_time((dts or {}).get("valid_until_utc"))
+    if dts_until is not None and dts_until <= now and state.get("dts_validity_pass") != iso(dts_until):
+        reasons.append("dts valid_until_utc vencido %s" % iso(dts_until))
     return bool(reasons), reasons
 
 
-def mark_pass(state, now, radar):
-    """Record that a pass ran at *now*: every slot already due counts as done."""
+def mark_pass(state, now, radar, dts=None):
+    """Record that a pass ran at *now*: every slot already due counts as done.
+
+    *dts* is optional: the external runner calls ``mark_pass(state, now, radar)``.
+    The DTS stamp then comes from ``state["dts_valid_until"]`` stored by ``plan``.
+    """
     for t in state.get("targets", {}).values():
         for s in _slots(t):
             if parse_time(s) <= now and s not in t["slots_done"]:
@@ -160,6 +172,11 @@ def mark_pass(state, now, radar):
     until = parse_time((radar or {}).get("valid_until_utc"))
     if until is not None and until <= now:
         state["validity_pass"] = iso(until)
+    dts_until = parse_time((dts or {}).get("valid_until_utc")) if dts else None
+    if dts_until is None:
+        dts_until = parse_time(state.get("dts_valid_until"))
+    if dts_until is not None and dts_until <= now:
+        state["dts_validity_pass"] = iso(dts_until)
     state["last_pass"] = iso(now)
     return state
 
@@ -222,7 +239,48 @@ def substantive_change(old_text, new_text):
         return old_text != new_text
 
 
-def validity_needs_renewal(published_radar, now, margin=VALIDITY_MARGIN):
-    """True if the published radar's validity lapses within *margin* (republish even if unchanged)."""
+def validity_needs_renewal(published_radar, now, margin=VALIDITY_MARGIN, dts=None):
+    """True if the published radar's validity lapses within *margin* (republish even if unchanged).
+
+    Optional *dts*: also true when dts_nowcast.json is already expired.
+    """
     until = parse_time((published_radar or {}).get("valid_until_utc"))
-    return until is None or until - now <= margin
+    if until is None or until - now <= margin:
+        return True
+    if dts is not None:
+        dts_until = parse_time((dts or {}).get("valid_until_utc"))
+        return dts_until is None or dts_until <= now
+    return False
+
+
+def _validity_stamp(doc):
+    if not isinstance(doc, dict):
+        return None
+    return doc.get("valid_until_utc") or doc.get("expires")
+
+
+def should_publish(old_text, new_text, now=None, radar=None, dts=None):
+    """True if a refresh must be committed.
+
+    Content changes publish. A DTS file whose cash snapshot is unchanged still
+    publishes when ``valid_until_utc`` (or ``expires``) moved: otherwise an
+    expired stamp would stay on disk. Radar validity uses the existing margin.
+    Extra arguments are optional so the current runner keeps working.
+    """
+    if substantive_change(old_text, new_text):
+        return True
+    try:
+        old, new = json.loads(old_text), json.loads(new_text)
+    except (TypeError, ValueError):
+        return old_text != new_text
+    if isinstance(old, dict) and isinstance(new, dict) and ("asof" in old or "asof" in new):
+        if _validity_stamp(old) != _validity_stamp(new):
+            return True
+    if now is not None:
+        if radar is not None and validity_needs_renewal(radar, now):
+            return True
+        if dts is not None:
+            dts_until = parse_time((dts or {}).get("valid_until_utc"))
+            if dts_until is None or dts_until <= now:
+                return True
+    return False
