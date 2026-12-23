@@ -1,7 +1,7 @@
 {
   "schema": "macro-radar-1.0",
-  "generated_at": "2026-12-23T15:30:35Z",
-  "valid_until_utc": "2026-12-24T17:30:35Z",
+  "generated_at": "2026-12-23T17:30:32Z",
+  "valid_until_utc": "2026-12-24T19:30:32Z",
   "mode": "live_fetch",
   "cards": [
     {
@@ -12,7 +12,7 @@
       "unit": "thousand_jobs",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "4236ee020b712f1694dddc5f55811f027272f65e9f8f57b865a149320f4e03f9",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -245,7 +245,7 @@
       "unit": "percent",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "b99f3539a701ab5a910182a729557bcff3e76041ad98a550c150615ec20115b8",
       "release_date": "2026-12-04",
       "status": "RESEARCH_ESTIMATE",
@@ -443,7 +443,7 @@
       "unit": "thousand_claims",
       "frequency": "weekly",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "373113c997a9fe752f6b853175c4c5b47994105711fd4d817b148eb66d6a1a33",
       "release_date": "2026-12-24",
       "status": "RESEARCH_ESTIMATE",
@@ -677,7 +677,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/RSAFS",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "b9096ae76a50b3a2e7263922304fd817bb33c30c25d2d7006fa7e3d4a65c83e7",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -909,7 +909,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "adb444a49f5b999210940791f26fb7019144262f3902ba48d28648c2689804a0",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1107,7 +1107,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "7b087c15be8d554901c3058e59025a5ea41d4c739f8e36f3c5c383b40794add9",
       "release_date": "2026-12-10",
       "status": "RESEARCH_ESTIMATE",
@@ -1304,7 +1304,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "89aae7ec970e1cd5645ebde15ae0ed39735accd8ab50063f11792e24e9b488fe",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1501,7 +1501,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "0dd7b6ce91c2c86922c2b5976c54abd567c17ba001394f965954cc935d348d32",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -1698,7 +1698,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/INDPRO",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "a63d73d4cbbe9801a01f2907fceca85793bafaf4102c686eb942bd0aad6a5629",
       "release_date": "2026-12-16",
       "status": "RESEARCH_ESTIMATE",
@@ -1894,7 +1894,7 @@
       "unit": "thousand_homes_saar",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "619d1e4de49c4e6e8543b0d6256969e2755c0932b8e7eca2c331a68708e9daa1",
       "release_date": "2026-12-23",
       "status": "RESEARCH_ESTIMATE",
@@ -2091,7 +2091,7 @@
       "unit": "usd_billions",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/BOPGSTB",
-      "source_retrieved_at": "2026-12-23T15:30:35Z",
+      "source_retrieved_at": "2026-12-23T17:30:32Z",
       "source_sha256": "87d776f40ead64d5cd036d9faaaada5837e8534d0715fb438339a426054eb222",
       "release_date": "2026-12-08",
       "status": "STALE",
@@ -3822,17 +3822,13 @@
       "frequency": "weekly",
       "basis": "st_louis_fed_index",
       "status": "OK",
-      "observed_at": "2026-12-11",
-      "value": -0.2243,
-      "change": 0.2272,
+      "observed_at": "2026-12-18",
+      "value": -0.2358,
+      "change": -0.01150000000000001,
       "history": [
         {
-          "date": "2025-10-24",
-          "value": -0.5004
-        },
-        {
           "date": "2025-10-31",
-          "value": -0.4585
+          "value": -0.4586
         },
         {
           "date": "2025-11-07",
@@ -3844,7 +3840,7 @@
         },
         {
           "date": "2025-11-21",
-          "value": -0.1236
+          "value": -0.1237
         },
         {
           "date": "2025-11-28",
@@ -3856,7 +3852,7 @@
         },
         {
           "date": "2025-12-12",
-          "value": -0.3528
+          "value": -0.3527
         },
         {
           "date": "2025-12-19",
@@ -3868,23 +3864,23 @@
         },
         {
           "date": "2026-01-02",
-          "value": -0.5545
+          "value": -0.5546
         },
         {
           "date": "2026-01-09",
-          "value": -0.654
+          "value": -0.6541
         },
         {
           "date": "2026-01-16",
-          "value": -0.6409
+          "value": -0.6411
         },
         {
           "date": "2026-01-23",
-          "value": -0.7057
+          "value": -0.7059
         },
         {
           "date": "2026-01-30",
-          "value": -0.6662
+          "value": -0.6664
         },
         {
           "date": "2026-02-06",
@@ -3892,15 +3888,15 @@
         },
         {
           "date": "2026-02-13",
-          "value": -0.602
+          "value": -0.6022
         },
         {
           "date": "2026-02-20",
-          "value": -0.4756
+          "value": -0.4758
         },
         {
           "date": "2026-02-27",
-          "value": -0.4307
+          "value": -0.4309
         },
         {
           "date": "2026-03-06",
@@ -3916,11 +3912,11 @@
         },
         {
           "date": "2026-03-27",
-          "value": -0.1768
+          "value": -0.1766
         },
         {
           "date": "2026-04-03",
-          "value": -0.2246
+          "value": -0.2245
         },
         {
           "date": "2026-04-10",
@@ -3928,23 +3924,23 @@
         },
         {
           "date": "2026-04-17",
-          "value": -0.744
+          "value": -0.7441
         },
         {
           "date": "2026-04-24",
-          "value": -0.6697
+          "value": -0.6698
         },
         {
           "date": "2026-05-01",
-          "value": -0.6674
+          "value": -0.6675
         },
         {
           "date": "2026-05-08",
-          "value": -0.7552
+          "value": -0.7553
         },
         {
           "date": "2026-05-15",
-          "value": -0.7372
+          "value": -0.7373
         },
         {
           "date": "2026-05-22",
@@ -3952,11 +3948,11 @@
         },
         {
           "date": "2026-05-29",
-          "value": -0.6721
+          "value": -0.6723
         },
         {
           "date": "2026-06-05",
-          "value": -0.8627
+          "value": -0.8628
         },
         {
           "date": "2026-06-12",
@@ -3968,23 +3964,23 @@
         },
         {
           "date": "2026-06-26",
-          "value": -0.6398
+          "value": -0.6399
         },
         {
           "date": "2026-07-03",
-          "value": -0.7205
+          "value": -0.7206
         },
         {
           "date": "2026-07-10",
-          "value": -0.8821
+          "value": -0.8822
         },
         {
           "date": "2026-07-17",
-          "value": -0.6979
+          "value": -0.698
         },
         {
           "date": "2026-07-24",
-          "value": -0.826
+          "value": -0.8261
         },
         {
           "date": "2026-07-31",
@@ -3992,35 +3988,35 @@
         },
         {
           "date": "2026-08-07",
-          "value": -0.7659
+          "value": -0.766
         },
         {
           "date": "2026-08-14",
-          "value": -0.826
+          "value": -0.8261
         },
         {
           "date": "2026-08-21",
-          "value": -0.8085
+          "value": -0.8087
         },
         {
           "date": "2026-08-28",
-          "value": -0.8486
+          "value": -0.8488
         },
         {
           "date": "2026-09-04",
-          "value": -0.7896
+          "value": -0.7897
         },
         {
           "date": "2026-09-11",
-          "value": -0.8482
+          "value": -0.8483
         },
         {
           "date": "2026-09-18",
-          "value": -0.7008
+          "value": -0.701
         },
         {
           "date": "2026-09-25",
-          "value": -0.8065
+          "value": -0.8066
         },
         {
           "date": "2026-10-02",
@@ -4028,7 +4024,7 @@
         },
         {
           "date": "2026-10-09",
-          "value": -0.7197
+          "value": -0.7198
         },
         {
           "date": "2026-10-16",
@@ -4040,7 +4036,7 @@
         },
         {
           "date": "2026-10-30",
-          "value": -0.5208
+          "value": -0.5209
         },
         {
           "date": "2026-11-06",
@@ -4048,7 +4044,7 @@
         },
         {
           "date": "2026-11-13",
-          "value": -0.8658
+          "value": -0.8657
         },
         {
           "date": "2026-11-20",
@@ -4056,15 +4052,19 @@
         },
         {
           "date": "2026-11-27",
-          "value": -0.1422
+          "value": -0.1424
         },
         {
           "date": "2026-12-04",
-          "value": -0.4515
+          "value": -0.4534
         },
         {
           "date": "2026-12-11",
           "value": -0.2243
+        },
+        {
+          "date": "2026-12-18",
+          "value": -0.2358
         }
       ]
     }
