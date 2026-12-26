@@ -1,7 +1,7 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-26T14:21:35Z",
-  "valid_until_utc": "2026-12-29T16:21:35Z",
+  "generated_at": "2026-12-26T15:00:20Z",
+  "valid_until_utc": "2026-12-29T17:00:20Z",
   "dts_asof": "2026-12-23",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
