@@ -195,6 +195,21 @@ class ScoreboardDoorTests(unittest.TestCase):
             (root / "reviewed.json").write_text(json.dumps({"snapshots": [{"file": "2027-01-07/old.json", "sha256": "x", "eligible": True}]}))
             self.assertIn("FILE_CHANGED", [s for *_, s in forecast_archive.audit(root)])
 
+    def test_a_new_review_only_adds_and_never_approves_a_change(self):
+        import forecast_archive as fa, json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); (root / "2026-12-03").mkdir(); (root / "2026-12-28").mkdir()
+            old = {"issued_at": "2026-12-03T10:00:00Z", "card": {"id": "nfp", "reference_period": "2026-11", "forecast": {"point": 50}}}
+            path = root / "2026-12-03" / "nfp-2026-11.json"; path.write_text(json.dumps(old)); lost = root / "2026-12-03" / "cpi-2026-11.json"
+            lost.write_text(json.dumps(dict(old, card={"id": "cpi", "reference_period": "2026-11"})))
+            save = lambda: (root / "reviewed.json").write_text(json.dumps({"snapshots": fa.extend_review(root)[0]}))
+            save(); first = json.loads((root / "reviewed.json").read_text())["snapshots"]
+            old["card"]["forecast"]["point"] = 999; path.write_text(json.dumps(old)); lost.unlink()
+            (root / "2026-12-28" / "nfp-2026-12.json").write_text(json.dumps({"issued_at": "2026-12-28T10:00:00Z", "card": {"id": "nfp", "reference_period": "2026-12"}}))
+            self.assertEqual([x["file"] for x in fa.extend_review(root)[1]], ["2026-12-28/nfp-2026-12.json"])
+            save(); self.assertEqual(json.loads((root / "reviewed.json").read_text())["snapshots"][:2], first)
+            self.assertEqual({n: s for n, _, s in fa.audit(root)}, {"2026-12-03/nfp-2026-11.json": "FILE_CHANGED", "2026-12-03/cpi-2026-11.json": "FILE_MISSING", "2026-12-28/nfp-2026-12.json": "SCORABLE"})
+
 class CardClockTests(unittest.TestCase):
     def test_one_release_does_not_shorten_the_others(self):
         until = dt.datetime(2027, 1, 9, tzinfo=U); f = {"point": 1}

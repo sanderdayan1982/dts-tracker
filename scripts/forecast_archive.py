@@ -35,6 +35,14 @@ def review_legacy(root):
                     "eligible": ok, "reason": "ISSUED_BEFORE_RELEASE" if ok else "AFTER_RELEASE" if at else "NO_RELEASE_DATE"})
     return out
 
+def extend_review(root):
+    """The approved entries stay exactly as they are; only files that are not on the list are reviewed and added.
+    A file changed after its approval keeps the old fingerprint, so it stays FILE_CHANGED until someone edits its entry on purpose."""
+    listing = Path(root) / "reviewed.json"
+    kept = json.loads(listing.read_text())["snapshots"] if listing.exists() else []
+    known = {x["file"] for x in kept}; added = [x for x in review_legacy(root) if x["file"] not in known]
+    return sorted(kept + added, key=lambda x: x["file"]), added
+
 def audit(root):
     """[(relative path, snapshot, status)] for every forecast, listed ones that are gone included."""
     root = Path(root); listing = root / "reviewed.json"
@@ -63,7 +71,8 @@ def scorable(root):
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "data" / "forecast_archive"
     if "--review" in sys.argv:
-        rows = review_legacy(root)
+        rows, added = extend_review(root)
+        for x in added: print("ADDED", x["file"], x["issued_at"], x["verified_release_at"], x["reason"])
         (root / "reviewed.json").write_text(json.dumps({"schema": "forecast-archive-reviewed-1.0", "checked": dt.date.today().isoformat(), "count": len(rows), "eligible": sum(x["eligible"] for x in rows),
             "rule": "Closed list. A forecast written before the archive carried its own verdict is scored only if it is here, unchanged and eligible.", "snapshots": rows}, indent=1) + "\n")
     from collections import Counter

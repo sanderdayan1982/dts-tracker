@@ -79,8 +79,8 @@ export function briefLines(data,cardList,lang='es',now=Date.now(),consensusCount
   if(next){
     const name=targets[next.id]?.[lang]?.[0]??next.id;
     const active=isActive(next,now),edge=!next.forecast?c.briefNextBlocked:!active?c.briefNextClosed:hasEdge(next)?c.briefNextEdge:c.briefNextNoEdge;
-    const con=sharedConsensus(next.consensus,next,now);
-    lines.push({tone:active&&hasEdge(next)?'teal':'',text:fill(c.briefNext,{name,date:[next.release_date,releaseClock(next)].filter(Boolean).join(' · '),edge})+(con&&active?' '+fill(c.briefNextConsensus,{c:fmtv(con.value),e:fmtv(estimateOf(next).point)}):'')});
+    const con=consensusOf(next,now);
+    lines.push({tone:active&&hasEdge(next)?'teal':'',text:fill(c.briefNext,{name,date:[next.release_date,releaseClock(next)].filter(Boolean).join(' · '),edge})+(con&&active?' '+fill(c.briefNextConsensus,{c:fmtv(con.value),e:fmtv(estimateOf(next).point),o:con.origin}):'')});
   }
   if(pulse&&!pulseExpired(pulse,now)&&pulse.verdicts){
     const words=c.pulseWords,names=c.pulseThemes;
@@ -120,6 +120,12 @@ export function sharedConsensus(entry,card,now=Date.now()){
     &&Number.isFinite(captured)&&Number.isFinite(release)&&captured<=now&&now<release&&now-captured<=7*86400000?entry:null;
 }
 
+/** The one consensus of an event, for every section: the typed one if valid, else the automatic one, else none. */
+export function consensusOf(card,now=Date.now()){
+  const typed=localConsensus(card?.typed_consensus,card,now),entry=typed??sharedConsensus(card?.consensus,card,now);
+  return entry?{...entry,origin:typed?'MANUAL':'AUTO'}:null;
+}
+
 export function fiscalDriverText(card,dts,lang='en',now=Date.now()){
   if(!['nfp','claims','retail','trade'].includes(card.id))return null;
   const ready=!cashBlocked(dts,now)&&card.dts_driver_asof===dts.asof&&Date.parse(card.dts_driver_expires)>now&&card.dts_driver_status==='AVAILABLE';
@@ -139,7 +145,7 @@ const pill=(label,cls='')=>`<span class="pill ${cls}">${e(label)}</span>`;
 const sourceLink=(id,label=t('source'))=>`<a href="https://fred.stlouisfed.org/series/${encodeURIComponent(id)}" target="_blank" rel="noopener">${e(label)} ↗</a>`;
 const signal=key=>({STRONGER:'stronger',WEAKER:'weaker',HOTTER:'hotter',COOLER:'cooler',SIMILAR:'similar'}[key]??'unavailable');
 const unit=c=>unitNames[state.lang][c.unit]??c.unit??'';
-function cards(){return(state.radar?.cards??Object.keys(targets).map(id=>({id,status:'UNAVAILABLE',group:['cpi','pce','core_cpi','core_pce'].includes(id)?'inflation':['nfp','claims','unemployment'].includes(id)?'labor':'growth'}))).map(c=>effectiveCard(c,state.radar));}
+function cards(){return(state.radar?.cards??Object.keys(targets).map(id=>({id,status:'UNAVAILABLE',group:['cpi','pce','core_cpi','core_pce'].includes(id)?'inflation':['nfp','claims','unemployment'].includes(id)?'labor':'growth'}))).map(c=>({...effectiveCard(c,state.radar),typed_consensus:state.consensus[c.id]}));}
 
 async function fetchFile(name){
   const urls=location.hostname==='127.0.0.1'||location.hostname==='localhost'?[`data/${name}`]:[RAW+name,`data/${name}`];
@@ -176,13 +182,12 @@ function renderHeader(){
   const zOk=!blocked&&!state.data?.dq?.calendar_miss&&!state.data?.dq?.calendar_warmup;
   const metric=(v,label)=>numeric(v)?label:'NO DATA';
   const metrics=[['cash',metric(m.ntf_total,blocked?'—':signed(m.ntf_total/1000)),t('billion')+' · '+t('cashSub')],['reserve',metric(m.reserves_impact,blocked?'—':signed(m.reserves_impact/1000)),t('billion')+' · '+t('reserveSub')],['z',metric(m.z_ntf_ex_exp_weekday_100bd,zOk?signed(m.z_ntf_ex_exp_weekday_100bd):'—'),t('zSub')],['coverage',`${available} / ${cards().length}`,t('coverageSub')]];
-  const cs=cards(),brief=state.loading?[]:briefLines(state.data,cs,state.lang,Date.now(),cs.filter(c=>isActive(c)&&consensusFor(c)).length,state.pulse);
+  const cs=cards(),brief=state.loading?[]:briefLines(state.data,cs,state.lang,Date.now(),cs.filter(c=>isActive(c)&&consensusOf(c)).length,state.pulse);
   $('brief').innerHTML=brief.length?`<div class="brief-head"><span class="eyebrow">${e(t('briefTitle'))}</span><span class="muted">${e(t('briefNote'))}</span></div><ul>${brief.map(l=>`<li class="${l.tone}">${e(l.text)}</li>`).join('')}</ul>`:'';
   $('kpis').innerHTML=metrics.map(([key,value,sub])=>`<article class="kpi"><div class="label">${e(t(key))}</div><div class="value">${e(value)}${key==='z'&&/\d/.test(value)?' '+est():''}</div><div class="sub">${e(sub)}</div></article>`).join('');
 }
-function consensusFor(c){return localConsensus(state.consensus[c.id],c)??sharedConsensus(c.consensus,c)??null;}
 function cardHTML(c){
-  const desc=targets[c.id]?.[state.lang]??[c.id,'',''];const f=c.forecast;const con=consensusFor(c);
+  const desc=targets[c.id]?.[state.lang]??[c.id,'',''];const f=c.forecast;const con=consensusOf(c);
   const pub=estimateOf(c),bridge=bridgeState(c),bridgePrimary=pub?.model==='DTS_BRIDGE';
   const edge=hasEdge(c)||bridgePrimary,noEdge=!!f&&!edge;
   const cls=noEdge?'flat':c.signal==='HOTTER'?'hot':c.signal==='WEAKER'?'weak':'';
@@ -200,7 +205,7 @@ function cardHTML(c){
   ${fiscalLine?`<p class="unit" data-dts-driver="${e(c.id)}">DTS · ${e(fiscalLine)}${c.dts_driver_asof?' · '+e(c.dts_driver_asof):''}</p>`:''}
   ${bridge?`<div class="bridge ${bridge.edge==='DEMONSTRATED'?'edge':''}" data-bridge="${e(c.id)}"><div class="bridge-top"><span>${e(t('bridgeTitle'))}</span>${pill(t(bridge.edge==='DEMONSTRATED'?'bridgeEdge':'bridgeNoEdge'),bridge.edge==='DEMONSTRATED'?'teal':'')}</div><div class="bridge-row"><strong>${n(bridge.point)} ${est()}</strong><span>${e(t('bridgeContribution'))} <b>${signed(bridge.dts_contribution)}</b> ${est()}</span></div>${bridge.status==='PRELIMINARY'?`<div class="unit">${e(t('bridgePrelim').replace('{n}',bridge.dts_sessions_missing??'—').replace('{d}',bridge.dts_cutoff_scheduled??'—'))}</div>`:''}</div>`:''}
   <div class="range">${e(t('range'))}<strong>${pub?n(pub.range80[0])+' → '+n(pub.range80[1])+' '+est():'—'}</strong></div>
-  ${spark(c.history)}<p class="explain">${e(desc[1])}</p><div class="consensus"><span>${e(t('consensus'))}<br><strong>${con?n(con.value):e(t('missingConsensus'))}</strong>${con&&numeric(con.yoy)?`<span class="unit"> · ${n(con.yoy)}% y/y</span>`:''}</span>${con?`<span class="unit">${e(con.source??'')}${con.calendar_verified===false||!c.release_at?' · '+e(t('consensusUnverified')):''}${con.captured_at?' · '+e(date(con.captured_at,true)):''}</span>`:''}${f?`<button type="button" class="linkbutton" data-consensus="${e(c.id)}">${e(t('enter'))}</button>`:''}</div>${gap}
+  ${spark(c.history)}<p class="explain">${e(desc[1])}</p><div class="consensus"><span>${e(t('consensus'))}<br><strong>${con?n(con.value):e(t('missingConsensus'))}</strong>${con?` <span class="unit">${con.origin}</span>`:''}${con&&numeric(con.yoy)?`<span class="unit"> · ${n(con.yoy)}% y/y</span>`:''}</span>${con?`<span class="unit">${e(con.source??'')}${con.calendar_verified===false||!c.release_at?' · '+e(t('consensusUnverified')):''}${con.captured_at?' · '+e(date(con.captured_at,true)):''}</span>`:''}${f?`<button type="button" class="linkbutton" data-consensus="${e(c.id)}">${e(t('enter'))}</button>`:''}</div>${gap}
   <details><summary>${e(t('evidence'))}</summary><p>${e(desc[2])}</p>${fiscalEvidence}
   ${f?`<p>${e(t('method'))}: ${e(t(f.method))}.<br>${e(t('mae'))}: <strong>${n(pub?.mae)}</strong> ${e(unit(c))}.<br>${e(t('holdout'))}: ${n(validation?.holdout_n,0)}.<br>${e(t('improvement'))}: ${n(validation?.improvement_pct,1)}%.</p><p>${e(t(edge?'hasEdge':'noEdge'))}</p>${f.demoted_on_holdout?`<p>${e(t('demoted'))}</p>`:''}<p>${e(t('rangeNote'))}</p>`:`<p>${e(t('notReady'))} · ${e(statusText(c.status))}</p>`}
   ${bridge?`<p><strong>${e(t('bridgeTitle'))}</strong> · ${e(state.lang==='es'?bridge.driver_es:bridge.driver_en)}.<br>${e(t('bridgeTest').replace('{n}',bridge.validation?.n??'—').replace('{a}',bridge.validation?.first??'—').replace('{b}',bridge.validation?.last??'—').replace('{i}',n(bridge.validation?.improvement_pct,1)).replace('{p}',n(bridge.validation?.dm_p_one_sided,3)).replace('{v}',n(bridge.validation?.added_value_pct,1)).replace('{q}',n(bridge.validation?.added_value_dm_p,3)))}</p>`:''}<p>${e(t('revised'))}</p><p>${e(t('probability'))}</p><p>${e(t('observed'))}: ${e(c.observed_period??'—')}<br>${e(t('lastUpdated'))}: ${e(date(c.source_retrieved_at,true))}</p></details>
@@ -252,7 +257,7 @@ function render(){
   const openDetails=[...document.querySelectorAll('[data-card] details[open]')].map(el=>el.closest('[data-card]').dataset.card);
   const cashDetails=[...document.querySelectorAll('#treasury details')].map(el=>[el.id,el.open]);
   const cashScroll=new Map([...document.querySelectorAll('#treasury [data-scroll-id]')].map(el=>[el.dataset.scrollId,el.scrollLeft]));
-  renderHeader();$('pulseRoot').innerHTML=pulseHTML(state.pulse,cards().map(k=>({...k,_name:targets[k.id]?.[state.lang]?.[0],_release:releaseLabel(k),_estimate:estimateOf(k)?.point,_closed:estimateClosed(k),_consensus:consensusFor(k)?.value})),state.lang);$('treasury').innerHTML=treasuryHTML(state.book,state.data,{lang:state.lang,mode:state.cashMode,year:state.cashYear,cutoff:state.cashDate,days:state.cashDays,dailyBars:state.cashDaily,ntfWidth:Math.max(300,$('treasury').clientWidth-46)});
+  renderHeader();$('pulseRoot').innerHTML=pulseHTML(state.pulse,cards().map(k=>({...k,_name:targets[k.id]?.[state.lang]?.[0],_release:releaseLabel(k),_estimate:estimateOf(k)?.point,_closed:estimateClosed(k),_consensus:consensusOf(k)})),state.lang);$('treasury').innerHTML=treasuryHTML(state.book,state.data,{lang:state.lang,mode:state.cashMode,year:state.cashYear,cutoff:state.cashDate,days:state.cashDays,dailyBars:state.cashDaily,ntfWidth:Math.max(300,$('treasury').clientWidth-46)});
   for(const [id,open] of cashDetails){const el=document.getElementById(id);if(el)el.open=open;}
   for(const el of document.querySelectorAll('#treasury [data-scroll-id]'))el.scrollLeft=cashScroll.get(el.dataset.scrollId)??Math.max(0,el.scrollWidth-el.clientWidth);
   $('view').innerHTML=({radar:radarHTML,fiscal:cashHTML,liquidity:liquidityHTML,guide:guideHTML}[state.tab])();
@@ -263,7 +268,7 @@ function editConsensus(id){
   const c=cards().find(x=>x.id===id);if(!c)return;state.edit=c;
   for(const[id,key]of [['dialogTitle','consensusTitle'],['dialogHelp','consensusHelp'],['valueLabel','value'],['sourceLabel','provider'],['saveConsensus','save'],['cancelConsensus','cancel'],['removeConsensus','remove']])$(id).textContent=t(key);
   $('dialogTarget').textContent=`${targets[c.id][state.lang][0]} · ${c.reference_period??'—'} · ${unit(c)}`;
-  const con=consensusFor(c);$('consensusValue').value=con?.value??'';$('consensusSource').value=con?.source??'';$('dialogError').textContent='';
+  const con=consensusOf(c);$('consensusValue').value=con?.value??'';$('consensusSource').value=con?.source??'';$('dialogError').textContent='';
   $('consensusDialog').showModal();
 }
 function download(value,name){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);}

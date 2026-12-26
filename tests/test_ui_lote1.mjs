@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines,estimateClosed,isActive,sharedConsensus} from '../assets/app.mjs';
+import {consensusOf,localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines,estimateClosed,isActive,sharedConsensus} from '../assets/app.mjs';
 import {pulseHTML} from '../assets/pulse.mjs';
 import {copy} from '../assets/content.mjs';
 const nfp={id:'nfp',reference_period:'2026-12',unit:'thousand_jobs',release_date:'2027-01-08',release_at:'2027-01-08T13:30:00Z',forecast:{point:47,range80:[-90,190],edge:'NONE'}};
@@ -85,4 +85,23 @@ test('missing sessions and lack of data are said in words',()=>{
 test('the highlighted release shows no figure once its estimate is closed',async()=>{
   const {readFile}=await import('node:fs/promises');const src=await readFile(new URL('../assets/app.mjs',import.meta.url),'utf8');
   assert.match(src,/shown=estimateClosed\(next,now\)\?null:f/);assert.match(src,/f&&!shown\?e\(t\('closedShort'\)\)/);
+});
+
+test('every section reads the same consensus: typed first, then automatic, then none',()=>{
+  const base={reference_period:'2026-12',unit:nfp.unit,captured_at:'2027-01-07T12:00:00Z',release_at:nfp.release_at};
+  const card={...nfp,status:'RESEARCH_ESTIMATE',guard_at:nfp.release_at,consensus:{...base,value:60,source:'RadarNews'},typed_consensus:{...base,value:40,source:'desk'}};
+  const at=Date.parse('2027-01-08T13:00:00Z'),end=Date.parse(nfp.release_at);
+  const base2={status:'OK',valid_until_utc:'2027-01-20T00:00:00Z',themes:{labor:{en:'L',feeds_en:'R'}},verdicts:{labor:{verdict:'neutral',summary_en:'s'}},indicators:[{id:'dol',theme:'labor',en:'D',kind:'pct',good:'down',state:'stable',judged_on:'fytd',note_en:'n',reading_en:'r',monthly:[],fytd:{change:1,real_change:null},mtd:{change:null,sessions:4}}]};
+  const brief=(c,now)=>briefLines(null,[c],'en',now,0,null).map(l=>l.text).join(' | ');
+  const pulse=(c,now)=>pulseHTML(base2,[{...c,_consensus:consensusOf(c,now)}],'en',now);
+  assert.deepEqual([consensusOf(card,at).value,consensusOf(card,at).origin],[40,'MANUAL']);
+  assert.match(brief(card,at),/Consensus 40 vs estimate 47 \(EST\) · MANUAL consensus/);assert.match(pulse(card,at),/Consensus 40\.00 MANUAL/);
+  const auto={...card,typed_consensus:undefined};
+  assert.match(brief(auto,at),/Consensus 60 vs estimate 47 \(EST\) · AUTO consensus/);assert.match(pulse(auto,at),/Consensus 60\.00 AUTO/);
+  for(const c of [card,auto]){assert.equal(consensusOf(c,end),null);assert.doesNotMatch(pulse(c,end),/Consensus (40|60)/);assert.doesNotMatch(brief(c,end),/Consensus (40|60)/);}
+});
+test('no section looks for a consensus on its own',async()=>{
+  const {readFile}=await import('node:fs/promises'),read=f=>readFile(new URL('../assets/'+f,import.meta.url),'utf8');
+  assert.doesNotMatch(await read('pulse.mjs'),/\.consensus\b/);
+  const app=await read('app.mjs');assert.equal((app.match(/localConsensus\(|sharedConsensus\(/g)||[]).length,4);   // two definitions and consensusOf
 });

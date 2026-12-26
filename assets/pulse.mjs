@@ -59,7 +59,7 @@ export function pulseHTML(pulse,cards,lang='es',now=Date.now()){
   const byId=Object.fromEntries((cards||[]).map(x=>[x.id,x]));
   const blocks=Object.entries(pulse.themes||{}).map(([key,th])=>{
     const items=pulse.indicators.filter(x=>x.theme===key);const v=pulse.verdicts?.[key]??{};
-    const links=(LINKS[key]||[]).map(id=>byId[id]).filter(Boolean).map(k=>`<div class="pulse-link"><b>${e(k._name??k.id)}</b><span>${c.prev} ${nf(k.last,2)}</span><span>${c.est} ${nf(k._estimate??k.forecast?.point,2)}${k.forecast?EST:''}${k._closed?` · ${c.closed}`:''}</span><span>${c.cons} ${nf(k._consensus??k.consensus?.value,2)}</span><span>${e(k._release??`${c.release} ${k.release_date??'—'}`)}</span></div>`).join('');
+    const links=(LINKS[key]||[]).map(id=>byId[id]).filter(Boolean).map(k=>`<div class="pulse-link"><b>${e(k._name??k.id)}</b><span>${c.prev} ${nf(k.last,2)}</span><span>${c.est} ${nf(k._estimate??k.forecast?.point,2)}${k.forecast?EST:''}${k._closed?` · ${c.closed}`:''}</span><span>${c.cons} ${nf(k._consensus?.value,2)}${k._consensus?` ${k._consensus.origin}`:''}</span><span>${e(k._release??`${c.release} ${k.release_date??'—'}`)}</span></div>`).join('');
     const rows=items.map(x=>{
       const cls=STATE_CLASS[x.state]||'flat',net=x.kind==='net',f=x.fytd;
       // The large figure is always the one that decided the colour; the cumulative figure goes below when it did not.
