@@ -91,10 +91,52 @@ class ArchiveTests(unittest.TestCase):
         self.assertIsNone(m.archive_snapshot(self.card(before), at))
     def test_unsure_dates_are_kept_but_never_scored(self):
         now = dt.datetime(2027, 1, 11, 12, tzinfo=U)
-        self.assertEqual(m.archive_snapshot(self.card(now, "2027-01-15"), now)["evaluation"], {"eligible": False, "reason": "DATE_NOT_VERIFIED"})
+        self.assertEqual(m.archive_snapshot(self.card(now, "2027-01-15"), now)["evaluation"], {"eligible": False, "reason": "DATE_NOT_VERIFIED", "calendar_confirmed": False})
         self.assertEqual(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 5, tzinfo=U))["evaluation"]["eligible"], True)
         self.assertIsNone(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 7, tzinfo=U)))
         self.assertEqual(m.archive_snapshot(dict(self.card(NOW), source_retrieved_at=None), NOW)["evaluation"]["reason"], "SOURCE_TIME_UNKNOWN")
+
+class ConflictMemoryTests(unittest.TestCase):
+    """Astra's stress test: a source once said 6 January for the 8 January payrolls."""
+    AT = staticmethod(lambda d, h=14: dt.datetime(2027, 1, d, h, tzinfo=U))
+    def run_day(self, now, fred, store, bea=None, key="nfp", period="2026-12"):
+        e = c.resolve(key, period, now, fred, bea, store.get(f"{key}:{period}")); changed = c.remember_conflict(store, e, now)
+        return e, changed, c.evaluation_gate(e, now, "2027-01-02T00:00:00Z")
+    def test_a_closed_forecast_does_not_reopen_the_next_day(self):
+        store = {}
+        e, changed, gate = self.run_day(self.AT(5), "2027-01-06", store); self.assertEqual((changed, gate[0]), (True, True))
+        self.assertFalse(self.run_day(self.AT(5, 20), "2027-01-06", store)[1])          # nothing new: the file is not rewritten
+        self.assertEqual(self.run_day(self.AT(6), "2027-01-06", store)[2], (False, "AFTER_RELEASE"))
+        for fred in ("2027-01-06", None, "2027-02-05"):
+            e, _, gate = self.run_day(self.AT(7), fred, store)
+            self.assertEqual((gate, e["calendar_status"], e["guard_at"], e["release_date"]), ((False, "AFTER_RELEASE"), "RESCHEDULE_UNVERIFIED", "2027-01-06T13:30:00Z", "2027-01-08"), fred)
+        self.assertEqual(store["nfp:2026-12"]["state"], "OPEN")
+    def test_only_the_same_source_or_the_agency_settles_it(self):
+        store = {}; self.run_day(self.AT(5), "2027-01-06", store)
+        e, changed, gate = self.run_day(self.AT(7), "2027-01-08", store)
+        self.assertEqual((changed, gate[0], e["calendar_status"], store["nfp:2026-12"]["state"]), (True, True, "OFFICIAL_SCHEDULE", "SETTLED_OFFICIAL_DATE_CONFIRMED"))
+        self.assertEqual(store["nfp:2026-12"]["other_dates"], ["2027-01-06"])              # the history stays
+        store = {}; name = "U.S. International Trade in Goods and Services"
+        self.run_day(self.AT(4), "2027-01-06", store, None, "trade", "2026-11"); self.assertEqual(store["trade:2026-11"]["state"], "OPEN")
+        self.run_day(self.AT(5), None, store, {name: {"release_dates": ["2027-01-07T13:30:00+00:00", "2027-02-04T13:30:00+00:00"]}}, "trade", "2026-11")
+        self.assertEqual(store["trade:2026-11"]["state"], "SETTLED_OFFICIAL_DATE_CONFIRMED")
+    def test_two_doubts_keep_the_earliest_limit(self):
+        store = {}; self.run_day(self.AT(4), "2027-01-07", store); self.run_day(self.AT(4, 20), "2027-01-12", store)
+        self.assertEqual((store["nfp:2026-12"]["guard_at"], store["nfp:2026-12"]["other_dates"]), ("2027-01-07T13:30:00Z", ["2027-01-07", "2027-01-12"]))
+        self.assertEqual(self.run_day(self.AT(8, 10), "2027-01-12", store)[2][1], "AFTER_RELEASE")
+
+class ScoreboardDoorTests(unittest.TestCase):
+    def test_excluded_and_ineligible_snapshots_never_come_out(self):
+        import forecast_archive, json, tempfile
+        real = forecast_archive.scorable(Path(__file__).resolve().parents[1] / "data" / "forecast_archive")
+        names = {n for n, _ in real}; self.assertNotIn("2026-12-04/nfp-2026-11.json", names); self.assertIn("2026-12-03/nfp-2026-11.json", names)
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); (root / "2027-01-07").mkdir()
+            for name, ok in (("a", True), ("b", False)): (root / "2027-01-07" / f"{name}.json").write_text(json.dumps({"issued_at": "2027-01-07T00:00:00Z", "evaluation": {"eligible": ok}}))
+            (root / "2027-01-07" / "old.json").write_text(json.dumps({"issued_at": "2027-01-07T00:00:00Z"}))
+            with self.assertRaises(FileNotFoundError): forecast_archive.scorable(root)
+            (root / "exclusions.json").write_text(json.dumps({"checked": "2026-12-26", "excluded": []}))
+            self.assertEqual([n for n, _ in forecast_archive.scorable(root)], ["2027-01-07/a.json"])
 
 class CardClockTests(unittest.TestCase):
     def test_one_release_does_not_shorten_the_others(self):
@@ -115,5 +157,7 @@ class ConsensusClockTests(unittest.TestCase):
         self.assertIsNone(self.check("2027-01-08T15:00:00Z", dt.datetime(2027, 1, 8, 14, tzinfo=U)))
         self.assertIsNone(self.check("2027-01-11T13:30:00Z"))                      # another day: blocked
         self.assertIsNone(self.check("2027-01-08T13:30:00Z", fred="2027-01-06"))   # it may already be out
+        entry = {"nfp": {"value": 60, "reference_period": "2028-06", "unit": "thousand_jobs", "source": "x", "captured_at": "2027-01-05T12:00:00Z", "release_at": "2027-01-08T13:30:00Z"}}
+        self.assertFalse(m.verified_consensus(entry, "nfp", "2028-06", "thousand_jobs", self.NOW, c.resolve("nfp", "2028-06", NOW))["calendar_verified"])
 
 if __name__ == "__main__": unittest.main()

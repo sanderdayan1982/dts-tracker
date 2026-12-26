@@ -84,6 +84,18 @@ class CoverageAndOfficialCheck(unittest.TestCase):
         self.assertEqual((p["coverage"]["missing"], x["state"], x["year12"]), (["2026-09-15"], "incomplete", None))
         self.assertIn("INCOMPLETE WINDOW", x["reading_en"]); self.assertEqual(p["verdicts"]["growth"]["better"] + p["verdicts"]["growth"]["worse"], 0)
         self.assertIsNone(next(m for m in x["monthly"] if m["month"] == "2026-09")["change"])
+        # Both growth lines unusable: that is missing information, not a neutral economy.
+        self.assertEqual(p["verdicts"]["growth"]["verdict"], "insufficient"); self.assertTrue(p["verdicts"]["growth"]["summary_en"].startswith("INSUFFICIENT DATA"))
+    def test_a_lost_session_does_not_shift_the_year_or_fake_the_official_check(self):
+        amount = lambda n, d: 10.0 + (d - dt.date(2024, 10, 1)).days % 7
+        mts = {"through": "2026-11", "fiscal_year_start": "2026-10", "refunds": {"current_bn": 1.0, "prior_bn": 1.0, "change": 0.0}}
+        whole = item(build_pulse(book(amount), CPI, NOW, mts), "refunds"); self.assertEqual(whole["official_check"]["sessions_missing"], 0)
+        for day in ("2026-10-28", "2025-11-25"):
+            b = book(amount); b["rows"] = [r for r in b["rows"] if r["d"] != day]; p = build_pulse(b, CPI, NOW, mts); x = item(p, "refunds")
+            self.assertEqual((x["official_check"]["daily_cash_change"], x["official_check"]["sessions_missing"]), (None, 1), day)
+            self.assertEqual((x["fytd"]["change"], p["compare_fytd_date"]), (whole["fytd"]["change"], "2025-12-23"), day)
+        b = book(amount); b["rows"] = [r for r in b["rows"] if r["d"] != "2025-12-23"]      # the very session to compare with
+        self.assertIsNone(item(build_pulse(b, CPI, NOW, mts), "refunds")["fytd"]["change"])
     def test_non_withheld_is_not_only_the_self_employed(self):
         from fiscal_pulse import INDICATORS
         x = next(i for i in INDICATORS if i["id"] == "self_employed")

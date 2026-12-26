@@ -144,20 +144,23 @@ def missing_sessions(rows):
         d += dt.timedelta(days=1)
     return out
 
-def official_check(rows, parts, line, mts):
-    """MTS figure next to our daily cash over the same months. Ours is None if a month is missing or partial."""
+def official_check(rows, parts, line, mts, gaps=()):
+    """MTS figure next to our daily cash over the same months. Ours is None if a month is partial or any session of either year is lost."""
     if not line: return None
     start, through = mts["fiscal_year_start"], mts["through"]
     def cash(shift):
         lo, hi = (f"{int(k[:4]) - shift}{k[4:]}" for k in (start, through))
         first = rows[0]["d"]
-        if first[:7] > lo or (first[:7] == lo and first[8:] > "05") or rows[-1]["d"][:7] <= hi: return None
+        if first[:7] > lo or (first[:7] == lo and first[8:] > "05") or rows[-1]["d"][:7] <= hi or any(lo <= d[:7] <= hi for d in gaps): return None
         vals = [value(r, parts, "today") for r in rows if lo <= r["d"][:7] <= hi]
         return sum(vals) / 1000 if vals and all(finite(v) for v in vals) else None
     cur, old = cash(0), cash(1)
     keys = [start, through] if start != through else [start]
     return {"source": "Monthly Treasury Statement, Table 4", "period_en": month_names(keys, "en").replace(", ", "-"), "period_es": month_names(keys, "es").replace(", ", "-"),
-            **line, "daily_cash_change": round(100 * (cur / old - 1), 2) if finite(cur) and finite(old) and old > 0 else None}
+            **line, "sessions_missing": len([d for d in gaps if any(f"{int(start[:4]) - k}{start[4:]}" <= d[:7] <= f"{int(through[:4]) - k}{through[4:]}" for k in (0, 1))]),
+            # Statement minus our cash, USD bn. A gap that moves between years is what separates the two growth rates.
+            "gap_bn": round(line["current_bn"] - cur, 2) if finite(cur) else None, "prior_gap_bn": round(line["prior_bn"] - old, 2) if finite(old) else None,
+            "daily_cash_change": round(100 * (cur / old - 1), 2) if finite(cur) and finite(old) and old > 0 else None}
 
 def monthly_yoy(rows, parts, net=False, months=13, events=(), gaps=()):
     """Calendar-month totals from daily DTS amounts; change vs the same month a year earlier.
@@ -204,16 +207,19 @@ def rolling_year(rows, parts, gaps=()):
         sums.append(sum(vals))
     return 100 * (sums[0] / sums[1] - 1) if sums[1] > 0 else None
 
-def session_index(rows, i, key):
-    k = key(rows[i]); n = 0
-    for r in rows[: i + 1]:
-        if key(r) == k: n += 1
-    return n
+def session_index(rows, i, key, gaps=()):
+    """Position of a session in its period. A lost session still occupies its place."""
+    k = key(rows[i])
+    return sum(key(r) == k for r in rows[: i + 1]) + sum(key(_blank(d)) == k for d in gaps)
 
-def same_session(rows, key_value, key, n):
-    """n-th DTS session of a period (fiscal year or month); never a calendar-day substitute."""
-    hits = [r for r in rows if key(r) == key_value]
-    return hits[n - 1] if 0 < n <= len(hits) else None
+def same_session(rows, key_value, key, n, gaps=()):
+    """n-th DTS session of a period (fiscal year or month); never a calendar-day substitute. None if that very session is lost."""
+    hits = sorted([r for r in rows if key(r) == key_value] + [_blank(d) for d in gaps if key(_blank(d)) == key_value], key=lambda r: r["d"])
+    hit = hits[n - 1] if 0 < n <= len(hits) else None
+    return hit if hit and "components" in hit else None
+
+def _blank(day):
+    return {"d": day, "fy": int(day[:4]) + (int(day[5:7]) >= 10)}
 
 def cpi_yoy(cpi_obs):
     obs = {o["date"]: o["value"] for o in cpi_obs or [] if finite(o.get("value"))}
@@ -249,14 +255,14 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
     if not rows: return out
     i = len(rows) - 1; last = rows[i]
     fy_key = lambda r: r["fy"]; mo_key = lambda r: r["d"][:7]
-    n_fy = session_index(rows, i, fy_key); n_mo = session_index(rows, i, mo_key)
-    prior_fy = same_session(rows, last["fy"] - 1, fy_key, n_fy)
+    gaps = missing_sessions(rows)
+    n_fy = session_index(rows, i, fy_key, gaps); n_mo = session_index(rows, i, mo_key, gaps)
+    prior_fy = same_session(rows, last["fy"] - 1, fy_key, n_fy, gaps)
     y, m = int(last["d"][:4]), last["d"][5:7]
-    prior_mo = same_session(rows, f"{y-1}-{m}", mo_key, n_mo)
+    prior_mo = same_session(rows, f"{y-1}-{m}", mo_key, n_mo, gaps)
     inflation, inflation_period = cpi_yoy(cpi_obs)
     out.update(status="OK", sessions_fytd=n_fy, sessions_mtd=n_mo, compare_fytd_date=prior_fy and prior_fy["d"],
                compare_mtd_date=prior_mo and prior_mo["d"], cpi_yoy_pct=inflation, cpi_period=inflation_period)
-    gaps = missing_sessions(rows)
     out["coverage"] = {"from": rows[0]["d"], "to": last["d"], "sessions": len(rows), "missing": gaps}
     for spec in INDICATORS:
         net = spec.get("kind") == "net"
@@ -336,7 +342,7 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
             "reading_en": lead[1] + (text[1] if incomplete else "NO DATA" if basis is None else text[1] if state not in ("stable", "distorted") else "No material change versus last year"),
             "chart": {"current": to_bn(cur_path), "prior": to_bn(old_path)},
             "monthly": monthly, "trend3": trend3, "trend3_months": trend3_months, "year12": year12,
-            "judged_on": judged, "official_check": official_check(rows, spec["parts"], (mts or {}).get(spec["id"]), mts), "estimated": bool(spec.get("estimated")), **gross})
+            "judged_on": judged, "official_check": official_check(rows, spec["parts"], (mts or {}).get(spec["id"]), mts, gaps), "estimated": bool(spec.get("estimated")), **gross})
     # Theme verdicts: count indicators better/worse than a year ago (pressure lines are reported, not scored).
     verdicts = {}
     for theme in THEMES:
@@ -344,16 +350,19 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
         better = sum(x["state"] == "better" for x in items); worse = sum(x["state"] == "worse" for x in items)
         pressure = sum(x["state"].startswith("pressure_up") for x in items)
         relief = sum(x["state"] == "pressure_down" for x in items)
-        if better + worse == 0: verdict = "pressure" if pressure else "relief" if relief else "neutral"
+        # No usable reading is not a neutral economy. Where some lines are scored, only those can speak for the block.
+        scored = [x for x in items if x["good"] != "none"] or items
+        if all(x["state"] in ("na", "incomplete", "distorted") for x in scored): verdict = "insufficient"
+        elif better + worse == 0: verdict = "pressure" if pressure else "relief" if relief else "neutral"
         elif better > worse: verdict = "stronger"
         elif worse > better: verdict = "weaker"
         else: verdict = "mixed"
         def names(state_set, lang):
             return ", ".join(f"{x[lang]} ({fmt_change(x, lang)})" for x in items if x["state"] in state_set)
         lead_es = {"stronger": "Mejor que hace un año", "weaker": "Peor que hace un año", "mixed": "Señales mixtas",
-                   "pressure": "Importe mayor que hace un año", "relief": "Importe menor que hace un año", "neutral": "Sin cambio relevante"}[verdict]
+                   "pressure": "Importe mayor que hace un año", "relief": "Importe menor que hace un año", "neutral": "Sin cambio relevante", "insufficient": "DATOS INSUFICIENTES"}[verdict]
         lead_en = {"stronger": "Better than a year ago", "weaker": "Worse than a year ago", "mixed": "Mixed signals",
-                   "pressure": "Higher amount than a year ago", "relief": "Lower amount than a year ago", "neutral": "No material change"}[verdict]
+                   "pressure": "Higher amount than a year ago", "relief": "Lower amount than a year ago", "neutral": "No material change", "insufficient": "INSUFFICIENT DATA"}[verdict]
         parts_es, parts_en = [], []
         for st, es, en in ((("better",), "a favor", "supporting"), (("worse",), "en contra", "against"),
                            (("pressure_up",), "importe mayor", "higher amount"), (("pressure_down",), "importe menor", "lower amount"),

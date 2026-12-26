@@ -41,7 +41,12 @@ export function releaseTime(card){
 }
 /** Earliest moment at which the figure can be out. From then on the estimate is closed and no consensus is accepted. */
 export function guardTime(card){const at=Date.parse(card?.guard_at);return Number.isFinite(at)?at:Date.parse(card?.release_at);}
-export const estimateClosed=(card,now=Date.now())=>!!card?.forecast&&now>=guardTime(card);
+export function estimateClosed(card,now=Date.now()){
+  const limits=[guardTime(card),Date.parse(card?.forecast_valid_until)].filter(Number.isFinite);
+  return !!card?.forecast&&limits.length>0&&now>=Math.min(...limits);
+}
+/** A closed estimate stays readable on its card but leaves every count, summary and headline. */
+export const isActive=(card,now=Date.now())=>!!card?.forecast&&!estimateClosed(card,now);
 export const upcoming=(cardList,now=Date.now())=>cardList.filter(c=>releaseTime(c)>now).sort((a,b)=>releaseTime(a)-releaseTime(b));
 const clock=(at,zone)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(at);
 export function releaseClock(card){
@@ -73,18 +78,19 @@ export function briefLines(data,cardList,lang='es',now=Date.now(),consensusCount
   const next=upcoming(cardList,now)[0];
   if(next){
     const name=targets[next.id]?.[lang]?.[0]??next.id;
-    const edge=!next.forecast?c.briefNextBlocked:hasEdge(next)?c.briefNextEdge:c.briefNextNoEdge;
+    const active=isActive(next,now),edge=!next.forecast?c.briefNextBlocked:!active?c.briefNextClosed:hasEdge(next)?c.briefNextEdge:c.briefNextNoEdge;
     const con=sharedConsensus(next.consensus,next,now);
-    lines.push({tone:hasEdge(next)?'teal':'',text:fill(c.briefNext,{name,date:[next.release_date,releaseClock(next)].filter(Boolean).join(' · '),edge})+(con&&next.forecast?' '+fill(c.briefNextConsensus,{c:fmtv(con.value),e:fmtv(estimateOf(next).point)}):'')});
+    lines.push({tone:active&&hasEdge(next)?'teal':'',text:fill(c.briefNext,{name,date:[next.release_date,releaseClock(next)].filter(Boolean).join(' · '),edge})+(con&&active?' '+fill(c.briefNextConsensus,{c:fmtv(con.value),e:fmtv(estimateOf(next).point)}):'')});
   }
   if(pulse&&!pulseExpired(pulse,now)&&pulse.verdicts){
     const words=c.pulseWords,names=c.pulseThemes;
     const parts=['labor','consumption','growth','trade','rates','fiscal'].filter(k=>pulse.verdicts[k]).map(k=>`${names[k]} ${words[pulse.verdicts[k].verdict]??'—'}`);
     lines.push({tone:'',text:fill(c.briefPulse,{list:parts.join(' · ')})});
   }
-  const bridges=cardList.map(bridgeState).filter(Boolean);
+  const activeCards=cardList.filter(x=>isActive(x,now));
+  const bridges=activeCards.map(bridgeState).filter(Boolean);
   if(bridges.length)lines.push({tone:bridges.some(b=>b.edge==='DEMONSTRATED')?'teal':'',text:fill(c.briefBridge,{n:bridges.filter(b=>b.edge==='DEMONSTRATED').length,total:bridges.length})});
-  const withEdge=cardList.filter(hasEdge).length,live=cardList.filter(x=>x.forecast).length;
+  const withEdge=activeCards.filter(hasEdge).length,live=activeCards.length;
   lines.push({tone:withEdge?'':'amber',text:fill(c.briefEdgeCount,{n:withEdge,total:live})+' '+fill(c.briefConsensus,{n:consensusCount,total:live})});
   return lines;
 }
@@ -162,7 +168,7 @@ function renderHeader(){
   document.documentElement.lang=state.lang;
   for(const[id,key]of [['brandTitle','brand'],['brandSub','subtitle'],['eyebrow','eyebrow'],['pageTitle','title'],['pageIntro','intro'],['contract','contract'],['refreshText','refresh'],['footerText','footer'],['argosLink','argos'],['docsLink','docs']])$(id).textContent=t(key);
   $('nav').innerHTML=['radar','fiscal','liquidity','guide'].map(key=>`<button data-tab="${key}" class="${state.tab===key?'active':''}" aria-pressed="${state.tab===key}">${e(t(key))}</button>`).join('');
-  const blocked=cashBlocked(state.data),available=cards().filter(c=>c.forecast).length;
+  const blocked=cashBlocked(state.data),available=cards().filter(c=>isActive(c)).length;
   const msg=state.loading?t('loading'):state.error?t('failed'):`${t('cashSource')}: ${blocked?t('expired'):t('fresh')} · ${t('asof')} ${state.data?.asof??'—'}`;
   $('status').className='statusbar'+(blocked||state.error?' warn':'');
   $('status').innerHTML=`<span><span class="dot"></span>${e(msg)}</span><span>${e(t('updated'))}: ${e(date(state.radar?.generated_at??state.data?.generated_at,true))}</span>`;
@@ -170,7 +176,7 @@ function renderHeader(){
   const zOk=!blocked&&!state.data?.dq?.calendar_miss&&!state.data?.dq?.calendar_warmup;
   const metric=(v,label)=>numeric(v)?label:'NO DATA';
   const metrics=[['cash',metric(m.ntf_total,blocked?'—':signed(m.ntf_total/1000)),t('billion')+' · '+t('cashSub')],['reserve',metric(m.reserves_impact,blocked?'—':signed(m.reserves_impact/1000)),t('billion')+' · '+t('reserveSub')],['z',metric(m.z_ntf_ex_exp_weekday_100bd,zOk?signed(m.z_ntf_ex_exp_weekday_100bd):'—'),t('zSub')],['coverage',`${available} / ${cards().length}`,t('coverageSub')]];
-  const cs=cards(),brief=state.loading?[]:briefLines(state.data,cs,state.lang,Date.now(),cs.filter(c=>c.forecast&&consensusFor(c)).length,state.pulse);
+  const cs=cards(),brief=state.loading?[]:briefLines(state.data,cs,state.lang,Date.now(),cs.filter(c=>isActive(c)&&consensusFor(c)).length,state.pulse);
   $('brief').innerHTML=brief.length?`<div class="brief-head"><span class="eyebrow">${e(t('briefTitle'))}</span><span class="muted">${e(t('briefNote'))}</span></div><ul>${brief.map(l=>`<li class="${l.tone}">${e(l.text)}</li>`).join('')}</ul>`:'';
   $('kpis').innerHTML=metrics.map(([key,value,sub])=>`<article class="kpi"><div class="label">${e(t(key))}</div><div class="value">${e(value)}${key==='z'&&/\d/.test(value)?' '+est():''}</div><div class="sub">${e(sub)}</div></article>`).join('');
 }
@@ -194,7 +200,7 @@ function cardHTML(c){
   ${fiscalLine?`<p class="unit" data-dts-driver="${e(c.id)}">DTS · ${e(fiscalLine)}${c.dts_driver_asof?' · '+e(c.dts_driver_asof):''}</p>`:''}
   ${bridge?`<div class="bridge ${bridge.edge==='DEMONSTRATED'?'edge':''}" data-bridge="${e(c.id)}"><div class="bridge-top"><span>${e(t('bridgeTitle'))}</span>${pill(t(bridge.edge==='DEMONSTRATED'?'bridgeEdge':'bridgeNoEdge'),bridge.edge==='DEMONSTRATED'?'teal':'')}</div><div class="bridge-row"><strong>${n(bridge.point)} ${est()}</strong><span>${e(t('bridgeContribution'))} <b>${signed(bridge.dts_contribution)}</b> ${est()}</span></div>${bridge.status==='PRELIMINARY'?`<div class="unit">${e(t('bridgePrelim').replace('{n}',bridge.dts_sessions_missing??'—').replace('{d}',bridge.dts_cutoff_scheduled??'—'))}</div>`:''}</div>`:''}
   <div class="range">${e(t('range'))}<strong>${pub?n(pub.range80[0])+' → '+n(pub.range80[1])+' '+est():'—'}</strong></div>
-  ${spark(c.history)}<p class="explain">${e(desc[1])}</p><div class="consensus"><span>${e(t('consensus'))}<br><strong>${con?n(con.value):e(t('missingConsensus'))}</strong>${con&&numeric(con.yoy)?`<span class="unit"> · ${n(con.yoy)}% y/y</span>`:''}</span>${con?`<span class="unit">${e(con.source??'')}${con.captured_at?' · '+e(date(con.captured_at,true)):''}</span>`:''}${f?`<button type="button" class="linkbutton" data-consensus="${e(c.id)}">${e(t('enter'))}</button>`:''}</div>${gap}
+  ${spark(c.history)}<p class="explain">${e(desc[1])}</p><div class="consensus"><span>${e(t('consensus'))}<br><strong>${con?n(con.value):e(t('missingConsensus'))}</strong>${con&&numeric(con.yoy)?`<span class="unit"> · ${n(con.yoy)}% y/y</span>`:''}</span>${con?`<span class="unit">${e(con.source??'')}${con.calendar_verified===false||!c.release_at?' · '+e(t('consensusUnverified')):''}${con.captured_at?' · '+e(date(con.captured_at,true)):''}</span>`:''}${f?`<button type="button" class="linkbutton" data-consensus="${e(c.id)}">${e(t('enter'))}</button>`:''}</div>${gap}
   <details><summary>${e(t('evidence'))}</summary><p>${e(desc[2])}</p>${fiscalEvidence}
   ${f?`<p>${e(t('method'))}: ${e(t(f.method))}.<br>${e(t('mae'))}: <strong>${n(pub?.mae)}</strong> ${e(unit(c))}.<br>${e(t('holdout'))}: ${n(validation?.holdout_n,0)}.<br>${e(t('improvement'))}: ${n(validation?.improvement_pct,1)}%.</p><p>${e(t(edge?'hasEdge':'noEdge'))}</p>${f.demoted_on_holdout?`<p>${e(t('demoted'))}</p>`:''}<p>${e(t('rangeNote'))}</p>`:`<p>${e(t('notReady'))} · ${e(statusText(c.status))}</p>`}
   ${bridge?`<p><strong>${e(t('bridgeTitle'))}</strong> · ${e(state.lang==='es'?bridge.driver_es:bridge.driver_en)}.<br>${e(t('bridgeTest').replace('{n}',bridge.validation?.n??'—').replace('{a}',bridge.validation?.first??'—').replace('{b}',bridge.validation?.last??'—').replace('{i}',n(bridge.validation?.improvement_pct,1)).replace('{p}',n(bridge.validation?.dm_p_one_sided,3)).replace('{v}',n(bridge.validation?.added_value_pct,1)).replace('{q}',n(bridge.validation?.added_value_dm_p,3)))}</p>`:''}<p>${e(t('revised'))}</p><p>${e(t('probability'))}</p><p>${e(t('observed'))}: ${e(c.observed_period??'—')}<br>${e(t('lastUpdated'))}: ${e(date(c.source_retrieved_at,true))}</p></details>
@@ -205,13 +211,13 @@ function releaseLabel(c){
   if(!c.release_date)return t('notAnnounced');
   const when=[date(c.release_date),releaseClock(c)].filter(Boolean).join(' · ');
   const doubt=c.calendar_status==='RESCHEDULED'?t('dateMoved').replace('{d}',date(c.replaced_date)):c.calendar_status==='SOURCE_DATE'?t('dateSource')
-    :c.calendar_status==='RESCHEDULE_UNVERIFIED'?(c.alternative_date?t('dateOther').replace('{s}','FRED / BEA').replace('{d}',date(c.alternative_date)):t('dateMovedDoubt').replace('{d}',date(c.replaced_date))):'';
+    :c.calendar_status==='RESCHEDULE_UNVERIFIED'?(c.alternative_date?t('dateOther').replace('{s}',c.alternative_source??'FRED').replace('{d}',date(c.alternative_date)):t('dateMovedDoubt').replace('{d}',date(c.replaced_date))):'';
   return `${releaseTime(c)>Date.now()?t('release'):t('overdue')}: ${when}${doubt?' · '+doubt:''}`;
 }
 function statusText(status){return t(({OK:'fresh',RESEARCH_ESTIMATE:'research',DATA_GAP:'missing',FETCH_FAIL:'fetchFail',STALE:'stale',INSUFFICIENT_HISTORY:'notReady',UNAVAILABLE:'missing'})[status]??'blocked');}
 function radarHTML(){
   const cs=cards(),now=Date.now(),next=upcoming(cs,now)[0],f=estimateOf(next);
-  const spotlight=next?`<section class="spotlight"><div><div class="eyebrow">${e(t('upcoming'))} · ${e([date(next.release_date),releaseClock(next)].filter(Boolean).join(' · '))}</div><h2>${e(targets[next.id][state.lang][0])}</h2><p>${e(next.forecast&&!hasEdge(next)?t('noEdgeShort'):t(signal(next.signal)))} · ${e(t('target'))}: ${e(next.reference_period??'—')}</p><p>${e(t('calendarFrom'))}: ${next.calendar_url?`<a href="${e(next.calendar_url)}" target="_blank" rel="noopener">${e(next.calendar_source??t('calendarSource'))} ↗</a>`:sourceLink(next.series_id,t('calendarSource'))}</p></div><div class="focus-values"><div><small>${e(t('previous'))}</small><strong>${n(next.last)}</strong></div><div><small>${e(t('estimate'))}</small><strong style="color:${f&&!hasEdge(next)?'var(--muted)':'var(--teal)'}">${n(f?.point)}${f?' '+est():''}</strong></div></div></section>`:`<section class="spotlight"><div><div class="eyebrow">${e(t('radar'))}</div><h2>${e(t('noUpcoming'))}</h2><p>${e(t('noUpcomingText'))}</p></div></section>`;
+  const spotlight=next?`<section class="spotlight"><div><div class="eyebrow">${e(t('upcoming'))} · ${e([date(next.release_date),releaseClock(next)].filter(Boolean).join(' · '))}</div><h2>${e(targets[next.id][state.lang][0])}</h2><p>${e(next.forecast&&!isActive(next)?t('closedPill'):next.forecast&&!hasEdge(next)?t('noEdgeShort'):t(signal(next.signal)))} · ${e(t('target'))}: ${e(next.reference_period??'—')}</p><p>${e(t('calendarFrom'))}: ${next.calendar_url?`<a href="${e(next.calendar_url)}" target="_blank" rel="noopener">${e(next.calendar_source??t('calendarSource'))} ↗</a>`:sourceLink(next.series_id,t('calendarSource'))}</p></div><div class="focus-values"><div><small>${e(t('previous'))}</small><strong>${n(next.last)}</strong></div><div><small>${e(t('estimate'))}</small><strong style="color:${f&&!hasEdge(next)?'var(--muted)':'var(--teal)'}">${n(f?.point)}${f?' '+est():''}</strong></div></div></section>`:`<section class="spotlight"><div><div class="eyebrow">${e(t('radar'))}</div><h2>${e(t('noUpcoming'))}</h2><p>${e(t('noUpcomingText'))}</p></div></section>`;
   const filtered=cs.filter(c=>state.filter==='all'||state.filter===c.group||(state.filter==='week'&&releaseTime(c)>now&&releaseTime(c)<=now+7*86400000));
   return `<div class="section-head"><div><h2>${e(t('radarTitle'))}</h2><p>${e(t('radarSub'))}</p></div><div class="filters">${['all','labor','inflation','growth','week'].map(g=>`<button data-filter="${g}" aria-pressed="${state.filter===g}">${e(t(g))}</button>`).join('')}</div></div>${spotlight}<div class="grid">${filtered.map(cardHTML).join('')}</div>${!filtered.length?`<div class="empty">${e(t('noneWeek'))}</div>`:''}<div class="note">${e(t('contract'))}</div>`;
 }
@@ -246,7 +252,7 @@ function render(){
   const openDetails=[...document.querySelectorAll('[data-card] details[open]')].map(el=>el.closest('[data-card]').dataset.card);
   const cashDetails=[...document.querySelectorAll('#treasury details')].map(el=>[el.id,el.open]);
   const cashScroll=new Map([...document.querySelectorAll('#treasury [data-scroll-id]')].map(el=>[el.dataset.scrollId,el.scrollLeft]));
-  renderHeader();$('pulseRoot').innerHTML=pulseHTML(state.pulse,cards().map(k=>({...k,_name:targets[k.id]?.[state.lang]?.[0],_release:releaseLabel(k),_estimate:estimateOf(k)?.point,_consensus:consensusFor(k)?.value})),state.lang);$('treasury').innerHTML=treasuryHTML(state.book,state.data,{lang:state.lang,mode:state.cashMode,year:state.cashYear,cutoff:state.cashDate,days:state.cashDays,dailyBars:state.cashDaily,ntfWidth:Math.max(300,$('treasury').clientWidth-46)});
+  renderHeader();$('pulseRoot').innerHTML=pulseHTML(state.pulse,cards().map(k=>({...k,_name:targets[k.id]?.[state.lang]?.[0],_release:releaseLabel(k),_estimate:estimateOf(k)?.point,_closed:estimateClosed(k),_consensus:consensusFor(k)?.value})),state.lang);$('treasury').innerHTML=treasuryHTML(state.book,state.data,{lang:state.lang,mode:state.cashMode,year:state.cashYear,cutoff:state.cashDate,days:state.cashDays,dailyBars:state.cashDaily,ntfWidth:Math.max(300,$('treasury').clientWidth-46)});
   for(const [id,open] of cashDetails){const el=document.getElementById(id);if(el)el.open=open;}
   for(const el of document.querySelectorAll('#treasury [data-scroll-id]'))el.scrollLeft=cashScroll.get(el.dataset.scrollId)??Math.max(0,el.scrollWidth-el.clientWidth);
   $('view').innerHTML=({radar:radarHTML,fiscal:cashHTML,liquidity:liquidityHTML,guide:guideHTML}[state.tab])();

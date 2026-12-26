@@ -218,7 +218,8 @@ def verified_consensus(config, target, period, unit, now, event=None):
            and entry.get("source") and captured is not None and release is not None
            and captured<=now<release and captured<release and now-captured<=dt.timedelta(days=7))
     official=parse_time((event or {}).get("release_at"))
-    if not valid or official is None: return entry if valid else None
+    if not valid: return None
+    if official is None: return dict(entry,calendar_verified=False) if event is not None else entry
     if release.astimezone(release_calendar.NY).date()!=official.astimezone(release_calendar.NY).date(): return None
     limit=min(release,parse_time(event.get("guard_at")) or official)
     if now>=limit: return None
@@ -295,7 +296,7 @@ def apply_consensus(card,entry):
     if "NOT_MARKET_CONSENSUS" in card["flags"]:card["flags"].remove("NOT_MARKET_CONSENSUS")
     return card
 
-def make_card(key,spec,source,now,consensus,bea=None):
+def make_card(key,spec,source,now,consensus,bea=None,conflicts=None):
     observations=source.get("observations",[])
     rows=transform(observations,spec)
     card={"id":key,"group":spec["group"],"series_id":spec["id"],"agency":spec["agency"],"unit":spec["unit"],
@@ -310,7 +311,7 @@ def make_card(key,spec,source,now,consensus,bea=None):
     card.update(last=last["value"],observed_period=last["date"],
                 reference_period=month_step(last["date"])[:7] if spec["frequency"]=="monthly" else (day+dt.timedelta(days=7)).isoformat())
     # One event = series + reference period. Its date comes from the official calendar, never from a stale cache.
-    event=release_calendar.resolve(key,card["reference_period"],now,source.get("next_release_date"),bea)
+    event=release_calendar.resolve(key,card["reference_period"],now,source.get("next_release_date"),bea,(conflicts or {}).get(f"{key}:{card['reference_period']}"))
     card.update(event)
     observation_age=(now.date()-day).days
     retrieved=parse_time(source.get("retrieved_at"))
@@ -442,7 +443,7 @@ def archive_snapshot(card,issued):
     eligible,reason=release_calendar.evaluation_gate(card,issued,card.get("source_retrieved_at"))
     if reason=="AFTER_RELEASE": return None
     return {"issued_at":iso(issued),"event_id":card.get("event_id"),"release_at":card.get("release_at"),
-            "evaluation":{"eligible":eligible,"reason":reason},"model_version":model_version(),"card":card}
+            "evaluation":{"eligible":eligible,"reason":reason,"calendar_confirmed":card.get("calendar_status") in ("OFFICIAL_SCHEDULE","WEEKLY_RULE","RESCHEDULED")},"model_version":model_version(),"card":card}
 
 def main(offline=False):
     now=utcnow()
@@ -461,7 +462,12 @@ def main(offline=False):
     if not offline:
         try: bea=json.loads(request_text(release_calendar.BEA_URL))
         except Exception as exc: print("BEA calendar unavailable:",type(exc).__name__)
-    cards=[make_card(k,spec,sources[k],now,consensus,bea) for k,spec in SERIES.items()]
+    # Stored doubts about release dates: a forecast closed by one of them stays closed on the following days.
+    conflicts_path=DATA/"calendar_conflicts.json"
+    conflicts=json.loads(conflicts_path.read_text()) if conflicts_path.exists() else {}
+    cards=[make_card(k,spec,sources[k],now,consensus,bea,conflicts) for k,spec in SERIES.items()]
+    changed=[release_calendar.remember_conflict(conflicts,c,now) for c in cards]
+    if any(changed) and not offline: atomic_json(conflicts_path,conflicts)
     # File entries take precedence; otherwise the desk's RadarNews feed supplies the consensus automatically.
     auto={} if offline else radar_news_consensus(cards,now)
     for card in cards:
@@ -476,7 +482,8 @@ def main(offline=False):
     attach_bridge(cards,now,offline)
     valid_until=radar_valid_until(now)
     set_card_clocks(cards,valid_until)
-    payload={"schema":"macro-radar-1.0","generated_at":iso(now),"valid_until_utc":iso(valid_until),
+    payload={"schema":"macro-radar-1.1","generated_at":iso(now),"valid_until_utc":iso(valid_until),
+             "validity_contract":"PER_CARD: a forecast is active only before its own forecast_valid_until; valid_until_utc covers the file as a whole",
              "mode":"cached_replay" if offline else "live_fetch", "cards":cards,"context":context,
              "dts_asof":dts.get("asof"),"dts_status":dts.get("dq",{}).get("status"),
              "research_policy":"NO_AUTOTRADE_NO_SURPRISE_PROBABILITY_BEFORE_FIRST_RELEASE_VALIDATION"}

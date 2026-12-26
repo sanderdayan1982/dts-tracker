@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines,estimateClosed,sharedConsensus} from '../assets/app.mjs';
+import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines,estimateClosed,isActive,sharedConsensus} from '../assets/app.mjs';
 import {pulseHTML} from '../assets/pulse.mjs';
 import {copy} from '../assets/content.mjs';
 const nfp={id:'nfp',reference_period:'2026-12',unit:'thousand_jobs',release_date:'2027-01-08',release_at:'2027-01-08T13:30:00Z',forecast:{point:47,range80:[-90,190],edge:'NONE'}};
@@ -62,4 +62,23 @@ test('an incomplete window is never shown as a percentage, and the official chec
     official_check:{period_en:'Oct-Nov 2026',change:-37.01,daily_cash_change:-41.3}};
   const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',coverage:{missing:['2026-09-15']},themes:{growth:{en:'Growth',feeds_en:'GDP'}},verdicts:{growth:{verdict:'neutral',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
   assert.match(html,/pulse-big"> INCOMPLETE/);assert.match(html,/1 missing/);assert.match(html,/Oct-Nov 2026: <b>−37\.0&nbsp;%/);assert.match(html,/same months: −41\.3&nbsp;%/);
+});
+
+test('a closed estimate leaves every count and headline but stays on its card',()=>{
+  const card={...nfp,status:'RESEARCH_ESTIMATE',guard_at:nfp.release_at,forecast_valid_until:nfp.release_at,last:-6,dts_bridge:{status:'PRELIMINARY',point:78,edge:'NONE'}},at=Date.parse(nfp.release_at);
+  const text=now=>briefLines(null,[card],'en',now,0,null).map(l=>l.text).join(' | ');
+  assert.match(text(at-1000),/0 of 1/);assert.match(text(at),/0 of 0/);assert.doesNotMatch(text(at),/0 of 1/);
+  assert.equal(isActive(card,at-1),true);assert.equal(isActive(card,at),false);
+  // The per-card limit counts even when it is earlier than the release itself.
+  assert.equal(isActive({...card,forecast_valid_until:'2027-01-06T13:30:00Z'},at-3600000),false);
+  // A doubt about the date closes the estimate before the official day: the headline says so.
+  assert.match(text.call(null,at-3600000),/simple reference/);
+  assert.match(briefLines(null,[{...card,guard_at:'2027-01-06T13:30:00Z'}],'en',at-3600000,0,null).map(l=>l.text).join(' '),/estimate closed/);
+});
+test('missing sessions and lack of data are said in words',()=>{
+  const x={id:'refunds',theme:'consumption',en:'Refunds',kind:'pct',good:'up',state:'better',judged_on:'fytd',note_en:'n',reading_en:'r',monthly:[],fytd:{change:32.7,real_change:null},mtd:{change:null,sessions:4},official_check:{period_en:'Oct-Nov 2026',change:5.65,daily_cash_change:null,sessions_missing:1}};
+  const base={status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',coverage:{missing:['2026-10-28']},themes:{consumption:{en:'C',feeds_en:'R'}},verdicts:{consumption:{verdict:'insufficient',summary_en:'s'}},indicators:[x]},now=Date.parse('2027-01-01T00:00:00Z');
+  const html=pulseHTML(base,[],'en',now);assert.match(html,/not comparable \(DTS sessions missing: 1\)/);assert.match(html,/Insufficient data/);
+  const full=pulseHTML({...base,indicators:[{...x,official_check:{...x.official_check,daily_cash_change:22.46,gap_bn:.65,prior_gap_bn:4.67,sessions_missing:0}}]},[],'en',now);
+  assert.match(full,/Gap statement − cash: \+0\.7 USD bn \(\+4\.7 a year ago\)/);
 });
