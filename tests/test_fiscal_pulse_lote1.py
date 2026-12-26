@@ -74,4 +74,31 @@ class Lote1Pulse(unittest.TestCase):
         self.assertAlmostEqual(yoy, 2.97, places=2); self.assertEqual((vintage, released), ("2026-11", "2026-12-04"))
         self.assertIsNone(automatic_ahe({"observations": []}))
 
+class CoverageAndOfficialCheck(unittest.TestCase):
+    CORP = staticmethod(lambda n, d: 1000.0 if n == "CORP_INCOME" and d.month in (4, 6, 9, 12) and d.day == 15 else 10.0)
+    def test_a_lost_session_blocks_the_twelve_month_reading(self):
+        b = book(self.CORP); p = build_pulse(b, CPI, NOW)
+        self.assertEqual(p["coverage"]["missing"], []); self.assertEqual(item(p, "corporate")["judged_on"], "year12")
+        b["rows"] = [r for r in b["rows"] if r["d"] != "2026-09-15"]
+        p = build_pulse(b, CPI, NOW); x = item(p, "corporate")
+        self.assertEqual((p["coverage"]["missing"], x["state"], x["year12"]), (["2026-09-15"], "incomplete", None))
+        self.assertIn("INCOMPLETE WINDOW", x["reading_en"]); self.assertEqual(p["verdicts"]["growth"]["better"] + p["verdicts"]["growth"]["worse"], 0)
+        self.assertIsNone(next(m for m in x["monthly"] if m["month"] == "2026-09")["change"])
+    def test_non_withheld_is_not_only_the_self_employed(self):
+        from fiscal_pulse import INDICATORS
+        x = next(i for i in INDICATORS if i["id"] == "self_employed")
+        self.assertEqual(x["en"], "Non-withheld individual income taxes"); self.assertIn("capital gains", x["up_en"])
+    def test_official_monthly_check(self):
+        import mts_check
+        row = lambda line, **k: dict({"record_date": "2026-11-30", "classification_desc": line}, **k)
+        doc = {"data": [row("Customs Duties", current_fytd_net_rcpt_amt="39120452732.52", prior_fytd_net_rcpt_amt="62109453101.52"),
+                        row("Total -- Individual Income Taxes", current_fytd_refund_amt="31887794078.25", prior_fytd_refund_amt="30181406895.80"),
+                        dict(row("Customs Duties", current_fytd_net_rcpt_amt="1", prior_fytd_net_rcpt_amt="1"), record_date="2026-10-31")]}
+        mts = mts_check.parse(doc)
+        self.assertEqual((mts["through"], mts["fiscal_year_start"], mts["customs"]["change"], mts["refunds"]["change"]), ("2026-11", "2026-10", -37.01, 5.65))
+        self.assertEqual(mts_check.parse({"data": []}), {}); self.assertEqual(mts_check.parse({"data": [row("Customs Duties", current_fytd_net_rcpt_amt="null", prior_fytd_net_rcpt_amt="2")]}).get("customs"), None)
+        x = item(build_pulse(book(lambda n, d: 20.0 if n == "INDIV_REFUNDS_EFT" and d.isoformat() >= "2026-10-01" else 10.0), CPI, NOW, mts), "refunds")["official_check"]
+        self.assertEqual(x["period_en"], "Oct-Nov 2026"); self.assertGreater(x["daily_cash_change"], 40)
+        self.assertIsNone(item(build_pulse(book(lambda n, d: 10.0), CPI, NOW), "refunds")["official_check"])
+
 if __name__ == "__main__": unittest.main()

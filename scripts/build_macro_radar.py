@@ -22,6 +22,7 @@ import urllib.request
 from pathlib import Path
 from argos_dts import dts_summary, attach_dts_drivers
 import dts_bridge
+import mts_check
 import release_calendar
 from fiscal_pulse import build_pulse, pulse_contract
 from institutional_core import atomic_json, cash_contract, finite, iso, parse_time, radar_valid_until, utcnow
@@ -209,13 +210,19 @@ def estimate(values, mode):
             "first_release_verified":False},
             "probability_above_consensus":None}
 
-def verified_consensus(config, target, period, unit, now):
+def verified_consensus(config, target, period, unit, now, event=None):
+    """The entry dies at the earliest of its own hour and the official one; a different release day blocks it."""
     entry=config.get(target,{})
     captured=parse_time(entry.get("captured_at")); release=parse_time(entry.get("release_at"))
     valid=(finite(entry.get("value")) and entry.get("reference_period")==period and entry.get("unit")==unit
            and entry.get("source") and captured is not None and release is not None
            and captured<=now<release and captured<release and now-captured<=dt.timedelta(days=7))
-    return entry if valid else None
+    official=parse_time((event or {}).get("release_at"))
+    if not valid or official is None: return entry if valid else None
+    if release.astimezone(release_calendar.NY).date()!=official.astimezone(release_calendar.NY).date(): return None
+    limit=min(release,parse_time(event.get("guard_at")) or official)
+    if now>=limit: return None
+    return entry if limit==release else dict(entry,release_at=iso(limit),source_release_at=entry["release_at"])
 
 # Market consensus from the desk's own RadarNews feed (ForexFactory calendar, refreshed every 5 min).
 RADAR_NEWS_URL="https://raw.githubusercontent.com/sanderdayan1982/g8-radar-news/main/public/data/radar_news_full.json"
@@ -342,7 +349,7 @@ def make_card(key,spec,source,now,consensus,bea=None):
     if any(v is None for v in dense):card["flags"].append("HISTORICAL_GAPS_SKIPPED_NOT_IMPUTED")
     if observation_age>age_limit:card["flags"].append("RELEASE_PENDING")
     set_published_estimate(card)
-    entry=verified_consensus(consensus,key,card["reference_period"],spec["unit"],now)
+    entry=verified_consensus(consensus,key,card["reference_period"],spec["unit"],now,card)
     if entry:
         card["consensus"]=entry
         card["model_minus_consensus"]=card["published_estimate"]["point"]-entry["value"]
@@ -407,6 +414,36 @@ def argos_contract(summary, valid_until, now, pulse):
                             "verdicts":{k:v["verdict"] for k,v in (pulse.get("verdicts") or {}).items()},
                             "indicators":{x["id"]:{"fytd_change":x["fytd"]["change"],"real":x["fytd"]["real_change"],"state":x["state"],"judged_on":x.get("judged_on"),"estimated":bool(x.get("estimated"))} for x in pulse.get("indicators",[])}}}
 
+def load_mts(offline=False):
+    """Latest MTS cross-check; the saved copy if the download fails. It always carries its own month."""
+    path=DATA/"sources"/"MTS4.json"
+    if not offline:
+        try:
+            parsed=mts_check.parse(json.loads(request_text(mts_check.URL)))
+            if parsed: atomic_json(path,parsed,compact=True); return parsed
+        except Exception as exc: print("MTS check unavailable:",type(exc).__name__)
+    return json.loads(path.read_text()) if path.exists() else {}
+
+def set_card_clocks(cards,valid_until):
+    """Three clocks: the radar as a whole, each forecast (its own release) and each consensus (release_at).
+    One release closes its own card only; the others stay valid."""
+    for card in cards:
+        guard=parse_time(card.get("guard_at"))
+        card["forecast_valid_until"]=iso(min(valid_until,guard) if guard else valid_until) if card.get("forecast") else None
+
+def model_version():
+    """Fingerprint of the code that produced the forecast, so two models are never scored as one."""
+    code=b"".join((ROOT/"scripts"/name).read_bytes() for name in ("build_macro_radar.py","dts_bridge.py"))
+    return hashlib.sha256(code).hexdigest()[:16]
+
+def archive_snapshot(card,issued):
+    """What enters the forward archive. After its own release nothing is saved: that is no longer a forecast."""
+    if card.get("status")!="RESEARCH_ESTIMATE": return None
+    eligible,reason=release_calendar.evaluation_gate(card,issued,card.get("source_retrieved_at"))
+    if reason=="AFTER_RELEASE": return None
+    return {"issued_at":iso(issued),"event_id":card.get("event_id"),"release_at":card.get("release_at"),
+            "evaluation":{"eligible":eligible,"reason":reason},"model_version":model_version(),"card":card}
+
 def main(offline=False):
     now=utcnow()
     specs={**SERIES,**CONTEXT}
@@ -429,7 +466,7 @@ def main(offline=False):
     auto={} if offline else radar_news_consensus(cards,now)
     for card in cards:
         if not card.get("consensus") and card["id"] in auto:
-            apply_consensus(card,verified_consensus(auto,card["id"],card.get("reference_period"),card["unit"],now))
+            apply_consensus(card,verified_consensus(auto,card["id"],card.get("reference_period"),card["unit"],now,card))
     context=[context_card(k,spec,sources[k],now) for k,spec in CONTEXT.items()]
     dts_path=DATA/"dts_nowcast.json"
     dts=json.loads(dts_path.read_text()) if dts_path.exists() else {}
@@ -438,9 +475,7 @@ def main(offline=False):
     attach_dts_drivers(cards,summary)
     attach_bridge(cards,now,offline)
     valid_until=radar_valid_until(now)
-    for card in cards:
-        if card.get("consensus"):
-            valid_until=min(valid_until,parse_time(card["consensus"]["release_at"]))
+    set_card_clocks(cards,valid_until)
     payload={"schema":"macro-radar-1.0","generated_at":iso(now),"valid_until_utc":iso(valid_until),
              "mode":"cached_replay" if offline else "live_fetch", "cards":cards,"context":context,
              "dts_asof":dts.get("asof"),"dts_status":dts.get("dq",{}).get("status"),
@@ -449,7 +484,7 @@ def main(offline=False):
     # Fiscal pulse: DTS cash vs the same session last year (reading of direction, not a release forecast).
     try:
         book=json.loads((DATA/"treasury_book.json").read_text()) if (DATA/"treasury_book.json").exists() else {}
-        pulse=pulse_contract(build_pulse(book,sources.get("cpi",{}).get("observations",[]),now),now)
+        pulse=pulse_contract(build_pulse(book,sources.get("cpi",{}).get("observations",[]),now,load_mts(offline)),now)
     except Exception as exc:
         print("fiscal pulse failed:",type(exc).__name__,exc); pulse={"schema":"fiscal-pulse-1.0","status":"UNAVAILABLE","indicators":[]}
     atomic_json(DATA/"fiscal_pulse.json",pulse,compact=True)
@@ -457,9 +492,9 @@ def main(offline=False):
     if not offline:
         archive=DATA/"forecast_archive"/now.strftime("%Y-%m-%d")
         for c in cards:
-            if c["status"]=="RESEARCH_ESTIMATE":
-                path=archive/f"{c['id']}-{c['reference_period']}.json"
-                if not path.exists(): atomic_json(path,{"issued_at":iso(now),"card":c},compact=True)
+            path=archive/f"{c['id']}-{c.get('reference_period')}.json"
+            snapshot=archive_snapshot(c,utcnow())
+            if snapshot and not path.exists(): atomic_json(path,snapshot,compact=True)
     # Compact ARGOS contract: cash and fiscal pulse only. Event cards stay on the radar for IRIS.
     compact=argos_contract(summary, valid_until, now, pulse)
     atomic_json(DATA/"argos_summary.json",compact,compact=True)

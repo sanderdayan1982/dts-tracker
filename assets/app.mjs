@@ -39,6 +39,9 @@ export function releaseTime(card){
   const at=Date.parse(card?.release_at);if(Number.isFinite(at))return at;
   return card?.release_date?Date.parse(card.release_date+'T23:59:59Z'):NaN;
 }
+/** Earliest moment at which the figure can be out. From then on the estimate is closed and no consensus is accepted. */
+export function guardTime(card){const at=Date.parse(card?.guard_at);return Number.isFinite(at)?at:Date.parse(card?.release_at);}
+export const estimateClosed=(card,now=Date.now())=>!!card?.forecast&&now>=guardTime(card);
 export const upcoming=(cardList,now=Date.now())=>cardList.filter(c=>releaseTime(c)>now).sort((a,b)=>releaseTime(a)-releaseTime(b));
 const clock=(at,zone)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:zone}).format(at);
 export function releaseClock(card){
@@ -95,14 +98,18 @@ export function localConsensus(entry,card,now=Date.now()){
   const captured=Date.parse(entry?.captured_at);
   // The entry lives until the exact release instant (7 days at most) and dies when the period changes.
   // Without an exact instant the old conservative limits stay: midnight UTC of the release date and 24 hours.
-  const exact=Date.parse(card.release_at),known=Number.isFinite(exact);
+  const exact=guardTime(card),known=Number.isFinite(exact);
   const release=known?exact:card.release_date?Date.parse(card.release_date+'T00:00:00Z'):Infinity,life=(known?7:1)*86400000;
   return entry&&numeric(entry.value)&&entry.reference_period===card.reference_period&&entry.unit===card.unit&&entry.source
     &&Number.isFinite(captured)&&captured<=now&&now-captured<life&&now<release?entry:null;
 }
 
 export function sharedConsensus(entry,card,now=Date.now()){
-  const captured=Date.parse(entry?.captured_at),release=Date.parse(entry?.release_at);
+  const captured=Date.parse(entry?.captured_at),stated=Date.parse(entry?.release_at),official=Date.parse(card?.release_at);
+  const day=at=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(at);
+  // A different release day is an unresolved conflict: the entry is blocked. Same day: the earliest hour wins.
+  if(Number.isFinite(official)&&Number.isFinite(stated)&&day(official)!==day(stated))return null;
+  const release=Number.isFinite(official)?Math.min(stated,guardTime(card)):stated;
   return entry&&numeric(entry.value)&&entry.reference_period===card.reference_period&&entry.unit===card.unit&&entry.source
     &&Number.isFinite(captured)&&Number.isFinite(release)&&captured<=now&&now<release&&now-captured<=7*86400000?entry:null;
 }
@@ -182,7 +189,7 @@ function cardHTML(c){
   }
   let gap='';
   if(con&&f){const diff=pub.point-con.value;const within=con.value>=pub.range80[0]&&con.value<=pub.range80[1];gap=`<p><strong>${e(t('gap'))}: ${signed(diff)} ${est()}</strong><br>${e(t(within?'gapSmall':'gapLarge'))}</p>`;}
-  return `<article class="card" data-card="${e(c.id)}"><div class="card-top"><div><h3>${e(desc[0])}</h3><div class="meta">${e(c.agency??'')} · ${e(c.reference_period??'—')}</div></div>${pill(t(!f?'blocked':edge?'beatsSimple':'noEdgePill'),!f?'red':edge?'amber':'')}</div>
+  return `<article class="card" data-card="${e(c.id)}"><div class="card-top"><div><h3>${e(desc[0])}</h3><div class="meta">${e(c.agency??'')} · ${e(c.reference_period??'—')}</div></div>${pill(t(!f?'blocked':estimateClosed(c)?'closedPill':edge?'beatsSimple':'noEdgePill'),!f?'red':edge||estimateClosed(c)?'amber':'')}</div>
   <div class="reading ${cls}">${e(noEdge?t('noEdgeShort')+' · '+t(signal(c.signal)).toLowerCase():t(signal(c.signal)))}</div><div class="numbers"><div><div class="label">${e(t('previous'))}</div><div class="big">${n(c.last)}</div></div><div><div class="label">${e(t(bridgePrimary?'bridgeEstimate':'estimate'))}</div><div class="big estimate${noEdge?' noedge':''}">${n(pub?.point)}${pub?' '+est():''}</div></div></div><div class="unit">${e(unit(c))}</div>
   ${fiscalLine?`<p class="unit" data-dts-driver="${e(c.id)}">DTS · ${e(fiscalLine)}${c.dts_driver_asof?' · '+e(c.dts_driver_asof):''}</p>`:''}
   ${bridge?`<div class="bridge ${bridge.edge==='DEMONSTRATED'?'edge':''}" data-bridge="${e(c.id)}"><div class="bridge-top"><span>${e(t('bridgeTitle'))}</span>${pill(t(bridge.edge==='DEMONSTRATED'?'bridgeEdge':'bridgeNoEdge'),bridge.edge==='DEMONSTRATED'?'teal':'')}</div><div class="bridge-row"><strong>${n(bridge.point)} ${est()}</strong><span>${e(t('bridgeContribution'))} <b>${signed(bridge.dts_contribution)}</b> ${est()}</span></div>${bridge.status==='PRELIMINARY'?`<div class="unit">${e(t('bridgePrelim').replace('{n}',bridge.dts_sessions_missing??'—').replace('{d}',bridge.dts_cutoff_scheduled??'—'))}</div>`:''}</div>`:''}
@@ -197,7 +204,9 @@ function cardHTML(c){
 function releaseLabel(c){
   if(!c.release_date)return t('notAnnounced');
   const when=[date(c.release_date),releaseClock(c)].filter(Boolean).join(' · ');
-  return `${releaseTime(c)>Date.now()?t('release'):t('overdue')}: ${when}`;
+  const doubt=c.calendar_status==='RESCHEDULED'?t('dateMoved').replace('{d}',date(c.replaced_date)):c.calendar_status==='SOURCE_DATE'?t('dateSource')
+    :c.calendar_status==='RESCHEDULE_UNVERIFIED'?(c.alternative_date?t('dateOther').replace('{s}','FRED / BEA').replace('{d}',date(c.alternative_date)):t('dateMovedDoubt').replace('{d}',date(c.replaced_date))):'';
+  return `${releaseTime(c)>Date.now()?t('release'):t('overdue')}: ${when}${doubt?' · '+doubt:''}`;
 }
 function statusText(status){return t(({OK:'fresh',RESEARCH_ESTIMATE:'research',DATA_GAP:'missing',FETCH_FAIL:'fetchFail',STALE:'stale',INSUFFICIENT_HISTORY:'notReady',UNAVAILABLE:'missing'})[status]??'blocked');}
 function radarHTML(){

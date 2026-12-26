@@ -33,8 +33,21 @@ class CalendarTests(unittest.TestCase):
         self.assertIsNone(r["release_date"]); self.assertEqual(r["release_state"], "NOT_ANNOUNCED")
         self.assertEqual(c.resolve("nfp", "2027-12", dt.datetime(2027, 12, 20, tzinfo=U), "2028-01-07")["calendar_status"], "SOURCE_DATE")
     def test_rescheduled_by_the_source(self):
-        moved = c.resolve("nfp", "2026-12", NOW, "2027-01-13")
-        self.assertEqual((moved["release_date"], moved["calendar_status"]), ("2027-01-13", "RESCHEDULED"))
+        moved = c.resolve("trade", "2026-11", NOW, None, {"U.S. International Trade in Goods and Services": {"release_dates": ["2027-01-12T13:30:00+00:00", "2027-02-04T13:30:00+00:00"]}})
+        self.assertEqual((moved["release_date"], moved["calendar_status"], moved["replaced_date"]), ("2027-01-12", "RESCHEDULED", "2027-01-07"))
+    def test_a_near_date_without_period_is_only_a_doubt(self):
+        doubt = c.resolve("nfp", "2026-12", NOW, "2027-01-06")
+        self.assertEqual((doubt["release_date"], doubt["calendar_status"], doubt["alternative_date"]), ("2027-01-08", "RESCHEDULE_UNVERIFIED", "2027-01-06"))
+        self.assertEqual(doubt["guard_at"], "2027-01-06T13:30:00Z")
+        after = c.resolve("nfp", "2026-12", dt.datetime(2027, 1, 11, 12, tzinfo=U), "2027-01-15")
+        self.assertEqual((after["release_date"], after["calendar_status"], after["replaced_date"]), ("2027-01-15", "RESCHEDULE_UNVERIFIED", "2027-01-08"))
+        # BEA list without the next event on its day: the list itself is in doubt.
+        odd = c.resolve("trade", "2026-11", NOW, None, {"U.S. International Trade in Goods and Services": {"release_dates": ["2027-01-12T13:30:00+00:00"]}})
+        self.assertEqual(odd["calendar_status"], "RESCHEDULE_UNVERIFIED")
+    def test_end_of_the_table_does_not_borrow_the_next_event(self):
+        r = c.resolve("nfp", "2027-11", dt.datetime(2027, 12, 3, 13, 35, tzinfo=U), "2028-01-07")
+        self.assertEqual((r["release_date"], r["release_state"], r["replaced_date"]), ("2027-12-03", "RELEASE_DAY", None))
+    def test_late_date_is_checked_against_the_next_event(self):
         late = c.resolve("nfp", "2026-12", dt.datetime(2027, 1, 12, tzinfo=U), "2027-02-05")   # that is January's release
         self.assertEqual((late["release_date"], late["release_state"]), ("2027-01-08", "OVERDUE"))
         self.assertEqual(c.resolve("trade", "2026-11", NOW, None, BEA)["calendar_status"], "OFFICIAL_SCHEDULE")
@@ -65,5 +78,42 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual(card["published_estimate"]["range80"], [120, 180]); self.assertEqual(card["model_minus_consensus"], 60); self.assertEqual(card["signal"], "STRONGER")
         card = self.card("STATISTICAL"); m.set_published_estimate(card)
         self.assertEqual(card["published_estimate"]["point"], 50); self.assertEqual(card["model_minus_consensus"], -40); self.assertEqual(card["signal"], "WEAKER")
+
+class ArchiveTests(unittest.TestCase):
+    def card(self, now, fred=None, period="2026-12"):
+        return dict(c.resolve("nfp", period, now, fred), id="nfp", status="RESEARCH_ESTIMATE", reference_period=period, source_retrieved_at="2026-12-26T00:00:00Z")
+    def test_nothing_issued_after_the_release_enters(self):
+        before, at = dt.datetime(2027, 1, 8, 13, 29, tzinfo=U), dt.datetime(2027, 1, 8, 13, 30, tzinfo=U)
+        good = m.archive_snapshot(self.card(before), before)
+        self.assertEqual((good["evaluation"]["eligible"], good["event_id"], len(good["model_version"])), (True, "nfp:2026-12", 16))
+        for now in (at, at + dt.timedelta(seconds=40), at + dt.timedelta(days=3)): self.assertIsNone(m.archive_snapshot(self.card(now), now))
+        # The run started before the release but finished after it: the clock that counts is the writing one.
+        self.assertIsNone(m.archive_snapshot(self.card(before), at))
+    def test_unsure_dates_are_kept_but_never_scored(self):
+        now = dt.datetime(2027, 1, 11, 12, tzinfo=U)
+        self.assertEqual(m.archive_snapshot(self.card(now, "2027-01-15"), now)["evaluation"], {"eligible": False, "reason": "DATE_NOT_VERIFIED"})
+        self.assertEqual(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 5, tzinfo=U))["evaluation"]["eligible"], True)
+        self.assertIsNone(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 7, tzinfo=U)))
+        self.assertEqual(m.archive_snapshot(dict(self.card(NOW), source_retrieved_at=None), NOW)["evaluation"]["reason"], "SOURCE_TIME_UNKNOWN")
+
+class CardClockTests(unittest.TestCase):
+    def test_one_release_does_not_shorten_the_others(self):
+        until = dt.datetime(2027, 1, 9, tzinfo=U); f = {"point": 1}
+        cards = [dict(c.resolve("nfp", "2026-12", NOW), forecast=f, consensus={"release_at": "2027-01-08T13:30:00Z"}), dict(c.resolve("cpi", "2026-12", NOW), forecast=f), {"forecast": None}]
+        m.set_card_clocks(cards, until)
+        self.assertEqual([x["forecast_valid_until"] for x in cards], ["2027-01-08T13:30:00Z", "2027-01-09T00:00:00Z", None])
+
+class ConsensusClockTests(unittest.TestCase):
+    NOW = dt.datetime(2027, 1, 7, 12, tzinfo=U)
+    def check(self, release_at, now=None, fred=None):
+        entry = {"nfp": {"value": 60, "reference_period": "2026-12", "unit": "thousand_jobs", "source": "x", "captured_at": "2027-01-05T12:00:00Z", "release_at": release_at}}
+        return m.verified_consensus(entry, "nfp", "2026-12", "thousand_jobs", now or self.NOW, c.resolve("nfp", "2026-12", NOW, fred))
+    def test_official_hour_rules(self):
+        self.assertEqual(self.check("2027-01-08T13:30:00Z")["value"], 60)
+        late = self.check("2027-01-08T15:00:00Z")
+        self.assertEqual((late["release_at"], late["source_release_at"]), ("2027-01-08T13:30:00Z", "2027-01-08T15:00:00Z"))
+        self.assertIsNone(self.check("2027-01-08T15:00:00Z", dt.datetime(2027, 1, 8, 14, tzinfo=U)))
+        self.assertIsNone(self.check("2027-01-11T13:30:00Z"))                      # another day: blocked
+        self.assertIsNone(self.check("2027-01-08T13:30:00Z", fred="2027-01-06"))   # it may already be out
 
 if __name__ == "__main__": unittest.main()

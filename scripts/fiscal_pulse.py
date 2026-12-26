@@ -7,7 +7,7 @@ never calendar sums. Income-type lines are also shown net of CPI inflation.
 """
 from __future__ import annotations
 import datetime as dt
-from institutional_core import finite, iso, parse_time
+from institutional_core import business_day, finite, iso, parse_time
 
 # kind: pct (YoY %), net (level difference in USD bn). good: up | down | none (pressure/context)
 INDICATORS = [
@@ -41,8 +41,8 @@ INDICATORS = [
    "es": "Devoluciones de impuestos a hogares (transferencia + cheque)", "en": "Individual tax refunds (EFT + checks)",
    "up_es": "Más devoluciones: más liquidez para consumo a corto plazo o ahorro", "down_es": "Menos devoluciones: menos liquidez extra para los hogares",
    "up_en": "More refunds: more cash for near-term spending or saving", "down_en": "Fewer refunds: less extra cash for households",
-   "note_es": "Total de la Tabla V. El IRS está pasando de cheque a transferencia: mirar solo las transferencias exagera la subida. Muy estacional (febrero-abril).",
-   "note_en": "Table V total. The IRS is moving from checks to EFT, so EFT alone overstates the rise. Highly seasonal (Feb-Apr).",
+   "note_es": "Total de la Tabla V. El IRS está pasando de cheque a transferencia: mirar solo las transferencias exagera la subida. Muy estacional (febrero-abril). El estado mensual contabiliza de otra forma: si no coinciden, vale la dirección, no el tamaño.",
+   "note_en": "Table V total. The IRS is moving from checks to EFT, so EFT alone overstates the rise. Highly seasonal (Feb-Apr). The monthly statement books refunds differently: when both disagree, trust the direction, not the size.",
    "feeds": ["retail"]},
   {"id": "tsp_in", "theme": "consumption", "parts": ["TSP_DEP"], "good": "none",
    "es": "Plan de ahorro federal TSP · aportaciones", "en": "Thrift Savings Plan · contributions",
@@ -63,14 +63,14 @@ INDICATORS = [
    "note_es": "Pagos trimestrales (15 de abril, junio, septiembre y diciembre): se juzga con los últimos 12 meses, que contienen cada vencimiento una vez.",
    "note_en": "Quarterly payments (15 Apr, Jun, Sep, Dec): judged on the last 12 months, which hold every due date once.", "feeds": ["gdp"]},
   {"id": "self_employed", "theme": "growth", "parts": ["NON_WITHHELD_ELEC", "NON_WITHHELD_OTHER"], "good": "up", "real": True, "lumpy": True,
-   "es": "Renta no retenida / SECA (autónomos)", "en": "Non-withheld income / SECA (self-employed)",
-   "up_es": "Más ingresos de autónomos y rentas no salariales", "down_es": "Menos ingresos de autónomos y rentas no salariales",
-   "up_en": "Higher self-employment and non-wage income", "down_en": "Lower self-employment and non-wage income",
-   "note_es": "Suma electrónico + otros. Pagos trimestrales (15 de enero, abril, junio y septiembre) y liquidación de abril: se juzga con los últimos 12 meses, que contienen cada vencimiento una vez.",
-   "note_en": "Electronic + other. Quarterly payments (15 Jan, Apr, Jun, Sep) and April settlement: judged on the last 12 months, which hold every due date once.", "feeds": ["gdp"]},
+   "es": "Impuestos individuales sin retención", "en": "Non-withheld individual income taxes",
+   "up_es": "Más impuestos por rentas no salariales: autónomos, plusvalías, dividendos, intereses o alquileres; el DTS no distingue", "down_es": "Menos impuestos por rentas no salariales; el DTS no distingue de cuál",
+   "up_en": "More tax on non-wage income: self-employment, capital gains, dividends, interest or rents; DTS cannot tell which", "down_en": "Less tax on non-wage income; DTS cannot tell which",
+   "note_es": "No son solo autónomos: una ganancia de bolsa también entra aquí. Suma electrónico + otros. Pagos trimestrales (15 de enero, abril, junio y septiembre) y liquidación de abril: se juzga con los últimos 12 meses, que contienen cada vencimiento una vez.",
+   "note_en": "Not only the self-employed: a stock-market gain also lands here. Electronic + other. Quarterly payments (15 Jan, Apr, Jun, Sep) and April settlement: judged on the last 12 months, which hold every due date once.", "feeds": ["gdp"]},
   # ---- External sector -> trade balance, imports
   {"id": "customs", "theme": "trade", "parts": ["CUSTOMS_DUTIES", "-CBP_WD"], "gross": ["CUSTOMS_DUTIES"], "paid_back": ["CBP_WD"], "estimated": True, "good": "none",
-   "es": "Aduanas netas de lo que devuelve CBP", "en": "Customs duties net of CBP payments",
+   "es": "Caja neta de aduanas (aproximación)", "en": "Customs net cash proxy (duties − CBP payments)",
    "up_es": "Más aduanas netas que hace un año: aranceles, importaciones o menos devoluciones; el DTS no distingue", "down_es": "Menos aduanas netas que hace un año: devoluciones de aranceles, tipos más bajos o menos importaciones; el DTS no distingue",
    "up_en": "More net customs cash than a year ago: tariff rates, imports or fewer refunds; DTS cannot tell which", "down_en": "Less net customs cash than a year ago: tariff refunds, lower rates or fewer imports; DTS cannot tell which",
    "note_es": "Desde mayo de 2026 CBP devuelve los aranceles anulados por los tribunales. Su línea de pagos también incluye su gasto normal (1 a 3 mil millones al mes): por eso el neto es EST. La línea de ingresos cambió de nombre y contenido el 10-11-2025 (diferencia aproximada del 3 %).",
@@ -135,7 +135,31 @@ def value(row, parts, mode):
     vals = [_value(row, p, mode) for p in parts]
     return sum(vals) if vals and all(finite(v) for v in vals) else None
 
-def monthly_yoy(rows, parts, net=False, months=13, events=()):
+def missing_sessions(rows):
+    """Business days with no DTS row at all, between the first and the last session. A lost row is not an empty line."""
+    if not rows: return []
+    have = {r["d"] for r in rows}; d, end, out = dt.date.fromisoformat(rows[0]["d"]), dt.date.fromisoformat(rows[-1]["d"]), []
+    while d <= end:
+        if business_day(d) and d.isoformat() not in have: out.append(d.isoformat())
+        d += dt.timedelta(days=1)
+    return out
+
+def official_check(rows, parts, line, mts):
+    """MTS figure next to our daily cash over the same months. Ours is None if a month is missing or partial."""
+    if not line: return None
+    start, through = mts["fiscal_year_start"], mts["through"]
+    def cash(shift):
+        lo, hi = (f"{int(k[:4]) - shift}{k[4:]}" for k in (start, through))
+        first = rows[0]["d"]
+        if first[:7] > lo or (first[:7] == lo and first[8:] > "05") or rows[-1]["d"][:7] <= hi: return None
+        vals = [value(r, parts, "today") for r in rows if lo <= r["d"][:7] <= hi]
+        return sum(vals) / 1000 if vals and all(finite(v) for v in vals) else None
+    cur, old = cash(0), cash(1)
+    keys = [start, through] if start != through else [start]
+    return {"source": "Monthly Treasury Statement, Table 4", "period_en": month_names(keys, "en").replace(", ", "-"), "period_es": month_names(keys, "es").replace(", ", "-"),
+            **line, "daily_cash_change": round(100 * (cur / old - 1), 2) if finite(cur) and finite(old) and old > 0 else None}
+
+def monthly_yoy(rows, parts, net=False, months=13, events=(), gaps=()):
     """Calendar-month totals from daily DTS amounts; change vs the same month a year earlier.
     A month counts only if every DTS session in it reported the item (missing is never zero).
     The current month is partial and flagged as such."""
@@ -144,6 +168,7 @@ def monthly_yoy(rows, parts, net=False, months=13, events=()):
         k = r["d"][:7]; v = value(r, parts, "today")
         totals[k] = totals.get(k, 0.0) + (v if finite(v) else 0.0)
         complete[k] = complete.get(k, True) and finite(v)
+    for d in gaps: complete[d[:7]] = False
     keys = sorted(totals); current = rows[-1]["d"][:7] if rows else None
     out = []
     for k in keys[-months:]:
@@ -167,11 +192,11 @@ def month_names(keys, lang):
         out.append(MONTHS[lang][int(k[5:7]) - 1] + (f" {k[:4]}" if last_of_year else ""))
     return ", ".join(out)
 
-def rolling_year(rows, parts):
-    """Last 12 months to the latest session vs the 12 months before. None if any session lacks the line."""
+def rolling_year(rows, parts, gaps=()):
+    """Last 12 months to the latest session vs the 12 months before. None if a session is lost or lacks the line."""
     end = dt.date.fromisoformat(rows[-1]["d"])
     back = lambda n: dt.date(end.year - n, end.month, min(end.day, 28) if end.month == 2 else end.day).isoformat()
-    if rows[0]["d"] > back(2): return None
+    if rows[0]["d"] > back(2) or any(d > back(2) for d in gaps): return None
     sums = []
     for lo, hi in ((back(1), end.isoformat()), (back(2), back(1))):
         vals = [value(r, parts, "today") for r in rows if lo < r["d"] <= hi]
@@ -215,7 +240,7 @@ def fmt_change(x, lang="es"):
     text = f"{v:+.1f}{unit}" + (" real" if real else "") + (" EST" if real or x.get("estimated") else "")
     return (text.replace(".", ",") if lang == "es" else text) + window
 
-def build_pulse(book, cpi_obs=None, now=None):
+def build_pulse(book, cpi_obs=None, now=None, mts=None):
     rows = (book or {}).get("rows", [])
     out = {"schema": "fiscal-pulse-1.0", "asof": (book or {}).get("asof"), "generated_at": iso(now) if now else None,
            "valid_until_utc": (book or {}).get("valid_until_utc"), "unit": "USD_billions",
@@ -231,6 +256,8 @@ def build_pulse(book, cpi_obs=None, now=None):
     inflation, inflation_period = cpi_yoy(cpi_obs)
     out.update(status="OK", sessions_fytd=n_fy, sessions_mtd=n_mo, compare_fytd_date=prior_fy and prior_fy["d"],
                compare_mtd_date=prior_mo and prior_mo["d"], cpi_yoy_pct=inflation, cpi_period=inflation_period)
+    gaps = missing_sessions(rows)
+    out["coverage"] = {"from": rows[0]["d"], "to": last["d"], "sessions": len(rows), "missing": gaps}
     for spec in INDICATORS:
         net = spec.get("kind") == "net"
         def compare_parts(row, prior, parts, mode):
@@ -246,7 +273,7 @@ def build_pulse(book, cpi_obs=None, now=None):
         base_end = prior_fy and prior_fy["d"]
         events = [ev for ev in BASE_EVENTS if spec["id"] in ev["affects"] and base_start and base_end
                   and ev["start"] <= base_end and ev["end"] >= base_start]
-        monthly = monthly_yoy(rows, spec["parts"], net, events=[ev for ev in BASE_EVENTS if spec["id"] in ev["affects"]])
+        monthly = monthly_yoy(rows, spec["parts"], net, events=[ev for ev in BASE_EVENTS if spec["id"] in ev["affects"]], gaps=gaps)
         clean = [m for m in monthly if m["change"] is not None and not m["partial"] and not m["base_event"]][-3:]
         trend3_months = [m["month"] for m in clean] if len(clean) == 3 else None
         # Three months added together, not the mean of three percentages: one tiny base month cannot decide the reading.
@@ -260,11 +287,14 @@ def build_pulse(book, cpi_obs=None, now=None):
             # The cumulative base is not comparable: judge the indicator on its last 3 comparable months instead.
             state = classify(spec, trend3) if trend3 is not None else "distorted"
         # Quarterly tax lines: any shorter window compares months with and without a due date.
-        year12 = rolling_year(rows, spec["parts"]) if spec.get("lumpy") else None
+        year12 = rolling_year(rows, spec["parts"], gaps) if spec.get("lumpy") else None
         if year12 is not None:
             year12 = round(year12 - inflation if spec.get("real") and finite(inflation) else year12, 2)
             state = classify(spec, year12)
-        judged = "year12" if year12 is not None else "trend3" if events and trend3 is not None else "fytd"
+        # Without two complete years a quarterly line is not classified: one lost due date would change the sign.
+        incomplete = bool(spec.get("lumpy")) and year12 is None and f_chg is not None
+        if incomplete: state = "incomplete"
+        judged = "year12" if year12 is not None or incomplete else "trend3" if events and trend3 is not None else "fytd"
         # Charts: cumulative FYTD path by session, this fiscal year vs the previous one (USD bn).
         cur_path = [value(r, spec["parts"], "fytd") for r in rows if r["fy"] == last["fy"]]
         old_path = [value(r, spec["parts"], "fytd") for r in rows if r["fy"] == last["fy"] - 1]
@@ -283,7 +313,9 @@ def build_pulse(book, cpi_obs=None, now=None):
         lead = (lead[0] + shown.replace(".", ",", 1).replace("%", " %"), lead[1] + shown) if shown else ("", "")
         # A missing basis is not a down reading. A real zero still selects the down copy,
         # and the stable/distorted states below keep that zero on its current sentence.
-        if basis is None:
+        if incomplete:
+            text = ("VENTANA INCOMPLETA: faltan sesiones del DTS en los dos últimos años; no se clasifica", "INCOMPLETE WINDOW: DTS sessions missing in the last two years; not classified")
+        elif basis is None:
             text = ("NO DATA", "NO DATA")
         elif basis > 0:
             text = (spec["up_es"], spec["up_en"])
@@ -300,11 +332,11 @@ def build_pulse(book, cpi_obs=None, now=None):
                     "sessions": n_mo, "reliable": n_mo >= MIN_MTD_SESSIONS},
             "base_effects": [{"id": ev["id"], "es": ev["es"], "en": ev["en"]} for ev in events],
             "state": state,
-            "reading_es": lead[0] + ("NO DATA" if basis is None else text[0] if state not in ("stable", "distorted") else "Sin cambio relevante frente al año pasado"),
-            "reading_en": lead[1] + ("NO DATA" if basis is None else text[1] if state not in ("stable", "distorted") else "No material change versus last year"),
+            "reading_es": lead[0] + (text[0] if incomplete else "NO DATA" if basis is None else text[0] if state not in ("stable", "distorted") else "Sin cambio relevante frente al año pasado"),
+            "reading_en": lead[1] + (text[1] if incomplete else "NO DATA" if basis is None else text[1] if state not in ("stable", "distorted") else "No material change versus last year"),
             "chart": {"current": to_bn(cur_path), "prior": to_bn(old_path)},
             "monthly": monthly, "trend3": trend3, "trend3_months": trend3_months, "year12": year12,
-            "judged_on": judged, "estimated": bool(spec.get("estimated")), **gross})
+            "judged_on": judged, "official_check": official_check(rows, spec["parts"], (mts or {}).get(spec["id"]), mts), "estimated": bool(spec.get("estimated")), **gross})
     # Theme verdicts: count indicators better/worse than a year ago (pressure lines are reported, not scored).
     verdicts = {}
     for theme in THEMES:
@@ -325,7 +357,8 @@ def build_pulse(book, cpi_obs=None, now=None):
         parts_es, parts_en = [], []
         for st, es, en in ((("better",), "a favor", "supporting"), (("worse",), "en contra", "against"),
                            (("pressure_up",), "importe mayor", "higher amount"), (("pressure_down",), "importe menor", "lower amount"),
-                           (("stable",), "sin cambio", "unchanged"), (("distorted",), "efecto base (excluido)", "base effect (excluded)")):
+                           (("stable",), "sin cambio", "unchanged"), (("distorted",), "efecto base (excluido)", "base effect (excluded)"),
+                           (("incomplete",), "ventana incompleta (excluido)", "incomplete window (excluded)")):
             if names(st, "es"): parts_es.append(f"{es}: {names(st, 'es')}"); parts_en.append(f"{en}: {names(st, 'en')}")
         verdicts[theme] = {"verdict": verdict, "better": better, "worse": worse, "pressure": pressure, "n": len(items),
                            "summary_es": f"{lead_es}. " + "; ".join(parts_es).capitalize()[:1] + "; ".join(parts_es)[1:] + "." if parts_es else lead_es + ".",

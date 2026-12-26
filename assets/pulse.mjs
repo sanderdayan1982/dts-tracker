@@ -1,5 +1,5 @@
 // Fiscal pulse panel: DTS cash vs the same session of the previous fiscal year.
-const STATE_CLASS={better:'good',worse:'bad',pressure_up:'warn',pressure_down:'warn',stable:'flat',na:'flat',distorted:'flat'};
+const STATE_CLASS={better:'good',worse:'bad',pressure_up:'warn',pressure_down:'warn',stable:'flat',na:'flat',distorted:'flat',incomplete:'flat'};
 const COPY={
  es:{eyebrow:'PULSO FISCAL → ECONOMÍA',title:'¿La economía va mejor o peor que hace un año? Lo dice la caja del Tesoro',
   intro:'Cada indicador compara lo acumulado en el año fiscal (FYTD) con el mismo número de sesiones del año pasado. Verde: mejor que hace un año. Rojo: peor. Ámbar: importe mayor o menor, sin lectura buena o mala. Gris: sin cambio relevante (menos de ±3 %). Los ingresos se comparan también descontando la inflación. Es una lectura de tendencia, no la cifra exacta del próximo dato.',
@@ -8,7 +8,7 @@ const COPY={
   verdict:{stronger:'Más fuerte que hace un año',weaker:'Más débil que hace un año',mixed:'Señales mixtas',pressure:'Importe mayor que hace un año',relief:'Importe menor que hace un año',neutral:'Sin cambio relevante'},
   na:'Sin datos todavía: se incorpora con la próxima descarga del DTS',blocked:'El pulso fiscal está caducado o no disponible: no usar como lectura vigente.',
   net:'Diferencia frente al año pasado',bn:'mil M USD',release:'Publica',prev:'Anterior',est:'Estimación',cons:'Consenso',session:'Sesión',
-  year12:'Últimos 12 meses vs los 12 anteriores',trend3:'3 meses comparables vs año pasado',notComparable:'no comparable',gross:'Entra',paidBack:'Paga CBP',macroTitle:'Datos que alimenta este bloque'},
+  year12:'Últimos 12 meses vs los 12 anteriores',trend3:'3 meses comparables vs año pasado',notComparable:'no comparable',gross:'Entra (observado)',paidBack:'Paga CBP (observado)',official:'Estado mensual oficial (MTS)',daily:'Nuestra caja diaria, mismos meses',incomplete:'INCOMPLETO',coverage:'Sesiones del DTS',covOk:'completas',covMiss:'faltan',macroTitle:'Datos que alimenta este bloque'},
  en:{eyebrow:'FISCAL PULSE → ECONOMY',title:'Is the economy running hotter or colder than a year ago? Treasury cash says',
   intro:'Each indicator compares the fiscal-year-to-date total with the same number of sessions last year. Green: better than a year ago. Red: worse. Amber: a larger or smaller amount, with no good or bad reading. Grey: no material change (under ±3%). Income lines are also shown net of inflation. A trend reading, not the exact next release figure.',
   compared:'Compared with',sessions:'sessions',cpi:'Inflation removed (CPI y/y)',feeds:'Feeds',fytd:'Fiscal YTD vs last year',real:'real',mtd:'This month vs last year',
@@ -16,7 +16,7 @@ const COPY={
   verdict:{stronger:'Stronger than a year ago',weaker:'Weaker than a year ago',mixed:'Mixed signals',pressure:'Higher amount than a year ago',relief:'Lower amount than a year ago',neutral:'No material change'},
   na:'No data yet: added with the next DTS download',blocked:'The fiscal pulse is expired or unavailable: do not use as a current reading.',
   net:'Difference vs last year',bn:'USD bn',release:'Release',prev:'Previous',est:'Estimate',cons:'Consensus',session:'Session',
-  year12:'Last 12 months vs the 12 before',trend3:'3 comparable months vs last year',notComparable:'not comparable',gross:'Received',paidBack:'Paid out by CBP',macroTitle:'Releases this block feeds'}};
+  year12:'Last 12 months vs the 12 before',trend3:'3 comparable months vs last year',notComparable:'not comparable',gross:'Received (observed)',paidBack:'Paid out by CBP (observed)',official:'Official monthly statement (MTS)',daily:'Our daily cash, same months',incomplete:'INCOMPLETE',coverage:'DTS sessions',covOk:'complete',covMiss:'missing',macroTitle:'Releases this block feeds'}};
 const EST=' <span class="est">EST</span>';
 const VERDICT_CLASS={stronger:'good',weaker:'bad',mixed:'warn',pressure:'warn',relief:'flat',neutral:'flat'};
 const LINKS={labor:['nfp','unemployment','claims'],consumption:['retail'],trade:['trade'],growth:[],rates:[],fiscal:[]};
@@ -53,7 +53,7 @@ export function pulseHTML(pulse,cards,lang='es',now=Date.now()){
   const sg=(v,d=1)=>Number.isFinite(v)?(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d):'NO DATA';
   if(!pulse)return '';
   const head=`<div class="pulse-head"><div><div class="eyebrow">${c.eyebrow}</div><h2>${c.title}</h2><p>${c.intro}</p></div>
-  <div class="pulse-meta"><span>${c.compared}: <b>${e(pulse.compare_fytd_date??'—')}</b> · ${pulse.sessions_fytd??'—'} ${c.sessions}</span><span>${c.cpi}: <b>${sg(pulse.cpi_yoy_pct)} %</b> (${e(pulse.cpi_period??'—')})</span>
+  <div class="pulse-meta"><span>${c.compared}: <b>${e(pulse.compare_fytd_date??'—')}</b> · ${pulse.sessions_fytd??'—'} ${c.sessions}</span><span>${c.cpi}: <b>${sg(pulse.cpi_yoy_pct)} %</b> (${e(pulse.cpi_period??'—')})</span>${pulse.coverage?`<span>${c.coverage}: <b>${pulse.coverage.missing.length?`${pulse.coverage.missing.length} ${c.covMiss}`:c.covOk}</b></span>`:''}
   <span class="pulse-legend">${c.legendBars} <i style="background:${BAR.good}"></i>${c.lgGood} <i style="background:${BAR.bad}"></i>${c.lgBad} <i style="background:${BAR.warn}"></i>${c.lgWarn} <i style="background:${BAR.flat}"></i>${c.lgFlat}</span></div></div>`;
   if(pulseExpired(pulse,now))return `<section class="pulse">${head}<div class="note">${c.blocked}</div></section>`;
   const byId=Object.fromEntries((cards||[]).map(x=>[x.id,x]));
@@ -65,13 +65,14 @@ export function pulseHTML(pulse,cards,lang='es',now=Date.now()){
       // The large figure is always the one that decided the colour; the cumulative figure goes below when it did not.
       const window=['year12','trend3'].includes(x.judged_on)&&Number.isFinite(x[x.judged_on])?x.judged_on:null;
       const main=window?x[window]:f.change,show=v=>net?`${sg(v,0)} ${c.bn}`:`${sg(v)} %`;
-      const big=f.change==null?'NO DATA':show(main)+(window&&f.real_change!=null?` ${c.real}`:'');
-      const arrow=f.change==null?'':main>0?'▲':main<0?'▼':'■';
+      const big=f.change==null?'NO DATA':x.state==='incomplete'?c.incomplete:show(main)+(window&&f.real_change!=null?` ${c.real}`:'');
+      const arrow=f.change==null||x.state==='incomplete'?'':main>0?'▲':main<0?'▼':'■';
       const real=f.real_change!=null?`<span class="pulse-real">${c.real} ${sg(f.real_change)} %${EST}</span>`:'';
       const mtd=x.mtd.change!=null?(net?`${sg(x.mtd.change,0)} ${c.bn}`:`${sg(x.mtd.change)} %`):c.mtdWait.replace('{n}',x.mtd.sessions??'—');
       const fmt=v=>nf(v,0);
       return `<article class="pulse-item ${cls}" data-pulse-item="${e(x.id)}"><div class="pulse-top"><h4>${e(lang==='es'?x.es:x.en)}</h4><span class="pulse-big">${arrow} ${big}${f.change!=null&&(x.estimated||(window&&f.real_change!=null))?EST:''}</span></div>
       ${f.change==null?`<p class="muted small">${c.na}</p><p class="pulse-reading">${e(lang==='es'?x.reading_es:x.reading_en)}</p>`:`<div class="pulse-sub">${window?`<span><b>${c[window]}</b></span><span>${c.fytd}: ${show(f.change)} (${c.notComparable})</span>`:`<span>${net?c.net:c.fytd}</span>${real}`}<span>${c.mtd}: ${mtd}${x.estimated&&x.mtd.change!=null?EST:''}</span></div>${x.gross?`<div class="pulse-sub"><span>${c.gross}: ${nf(x.gross.current_bn)} ${c.bn} (${sg(x.gross.change)} %)</span><span>${c.paidBack}: ${nf(x.paid_back?.current_bn)} ${c.bn}</span></div>`:''}
+      ${x.official_check?`<div class="pulse-sub"><span>${c.official}, ${e(lang==='es'?x.official_check.period_es:x.official_check.period_en)}: <b>${sg(x.official_check.change)}&nbsp;%</b></span>${x.official_check.daily_cash_change!=null?`<span>${c.daily}: ${sg(x.official_check.daily_cash_change)}&nbsp;%${x.estimated?EST:''}</span>`:''}</div>`:''}
       ${(x.base_effects||[]).map(b=>`<p class="pulse-base">⚠ ${e(lang==='es'?b.es:b.en)}</p>`).join('')}<p class="pulse-reading">${e(lang==='es'?x.reading_es:x.reading_en)}</p>${chart(x,lang)}`}
       <p class="pulse-note">${e(lang==='es'?x.note_es:x.note_en)}</p></article>`;}).join('');
     return `<div class="pulse-block"><div class="pulse-block-head"><div><h3>${e(lang==='es'?th.es:th.en)}</h3><span class="muted small">${c.feeds}: ${e(lang==='es'?th.feeds_es:th.feeds_en)}</span></div><span class="pulse-verdict ${VERDICT_CLASS[v.verdict]||'flat'}">${c.verdict[v.verdict]||'—'}</span></div>

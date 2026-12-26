@@ -199,3 +199,21 @@ El productor de `data/argos_summary.json` publica `v` 2 (una unidad por encima d
 **`edge`.** Compara con el último valor o la media de 3 meses (`edge_basis`). No dice nada sobre el consenso del mercado.
 
 **EST.** Lo lleva todo número calculado por el panel. La página se muestra solo en inglés.
+
+### v9.1 — Correcciones tras la auditoría de Astra (26-dic-2026)
+
+**Archivo de previsiones.** Una previsión solo se guarda si se escribe antes de su publicación (`issued_at < guard_at`, con la hora de escritura, no la de arranque). Lleva `event_id`, `release_at`, `model_version` (huella del código) y `evaluation {eligible, reason}`. Si la fecha no está confirmada se guarda, pero nunca se puntúa. Revisadas las 428 anteriores: 12 se escribieron unos 40 segundos después del dato y quedan listadas en `data/forecast_archive/exclusions.json`; los originales no se tocan. En 91 la fecha guardada dentro de la ficha era la antigua: para evaluar se usa el calendario, no ese campo.
+
+**Cambio de fecha.** Una fecha cercana no prueba que sea el mismo periodo. `RESCHEDULED` exige la lista de la propia agencia (BEA): la fecha vieja ya no está y el evento siguiente sigue en su día. Lo demás es `RESCHEDULE_UNVERIFIED`: mientras la fecha oficial siga por delante se mantiene en pantalla y la otra queda en `alternative_date`. `guard_at` es la más temprana de las dos. Sin fecha del evento siguiente en la tabla solo vale una fecha a 20 días o menos.
+
+**Consenso.** El compartido caduca a la hora más temprana entre la suya y la oficial. Si el día no coincide, se bloquea.
+
+**Tres relojes.** Radar (`valid_until_utc`), cada previsión (`forecast_valid_until`) y cada consenso (`release_at`). Un dato cierra solo su ficha. Quien lea `macro_radar.json` debe mirar `forecast_valid_until` de la ficha, no solo la vigencia general. Se elimina así la pasada que saltaba a los 40 segundos del dato, cuando la fuente aún no lo tenía.
+
+**Cobertura.** Se comparan las sesiones recibidas con el calendario federal. Si falta alguna en los dos últimos años, sociedades e impuestos sin retención salen `INCOMPLETE` y no se clasifican. A 23-dic-2026 no falta ninguna de 547.
+
+**Impuestos individuales sin retención.** Antes «autónomos». Incluye también plusvalías, dividendos, intereses y alquileres.
+
+**Contraste oficial mensual** (`scripts/mts_check.py`, MTS Tabla 4). Se enseña junto a aduanas y devoluciones; no sustituye al dato diario. Octubre y noviembre de 2026: aduanas netas −37,0 % oficial y −41,4 % en caja diaria. Mes a mes desde mayo, los pagos de CBP superan a las devoluciones oficiales en 1,3 a 2,1 mil millones, que es gasto normal de CBP. Devoluciones individuales: +5,7 % oficial y +22,5 % en caja diaria; coincide la dirección, no el tamaño.
+
+**Pendiente de orden.** Deflactar con cociente en lugar de resta cambia 0,04 a 0,2 puntos y obliga a modificar una prueba anterior (`test_same_session_and_real_change`).

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines} from '../assets/app.mjs';
+import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines,estimateClosed,sharedConsensus} from '../assets/app.mjs';
 import {pulseHTML} from '../assets/pulse.mjs';
 import {copy} from '../assets/content.mjs';
 const nfp={id:'nfp',reference_period:'2026-12',unit:'thousand_jobs',release_date:'2027-01-08',release_at:'2027-01-08T13:30:00Z',forecast:{point:47,range80:[-90,190],edge:'NONE'}};
@@ -36,7 +36,7 @@ test('net customs show EST, gross receipts and payments',()=>{
   const x={id:'customs',theme:'trade',es:'a',en:'Customs net',kind:'pct',good:'none',state:'pressure_down',estimated:true,note_en:'n',reading_en:'r',monthly:[],
     fytd:{change:-36.3,real_change:null},mtd:{change:null,sessions:4},gross:{current_bn:79.6,change:-17},paid_back:{current_bn:21.1}};
   const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',themes:{trade:{en:'External sector',feeds_en:'x'}},verdicts:{trade:{verdict:'relief',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
-  assert.match(html,/−36\.3 % <span class="est">EST/);assert.match(html,/Received: 79\.6/);assert.match(html,/Paid out by CBP: 21\.1/);assert.match(html,/Lower amount than a year ago/);
+  assert.match(html,/−36\.3 % <span class="est">EST/);assert.match(html,/Received \(observed\): 79\.6/);assert.match(html,/Paid out by CBP \(observed\): 21\.1/);assert.match(html,/Lower amount than a year ago/);
 });
 test('the page has one language: English',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -46,4 +46,20 @@ test('the large figure is the one that decided the reading',()=>{
   const x={id:'corporate',theme:'growth',en:'Corporate',kind:'pct',good:'up',state:'stable',judged_on:'year12',year12:1.16,note_en:'n',reading_en:'r',monthly:[],fytd:{change:40.36,real_change:36.6},mtd:{change:null,sessions:4}};
   const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',themes:{growth:{en:'Growth',feeds_en:'GDP'}},verdicts:{growth:{verdict:'neutral',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
   assert.match(html,/pulse-big">▲ \+1\.2 % real <span class="est">EST/);assert.match(html,/Fiscal YTD vs last year: \+40\.4 % \(not comparable\)/);
+});
+
+test('one release closes its own card and a shared consensus obeys the official hour',()=>{
+  const card={...nfp,guard_at:nfp.release_at},at=Date.parse(nfp.release_at);
+  assert.equal(estimateClosed(card,at-1),false);assert.equal(estimateClosed(card,at),true);
+  assert.equal(estimateClosed({...card,guard_at:'2027-01-13T13:30:00Z'},at),false);
+  const con={value:60,reference_period:'2026-12',unit:'thousand_jobs',source:'x',captured_at:'2027-01-05T12:00:00Z',release_at:'2027-01-08T15:00:00Z'};
+  assert.equal(sharedConsensus(con,card,at-1),con);assert.equal(sharedConsensus(con,card,at),null);
+  assert.equal(sharedConsensus({...con,release_at:'2027-01-11T13:30:00Z'},card,at-1),null);
+  assert.equal(sharedConsensus(con,{...card,guard_at:'2027-01-06T13:30:00Z'},at-3600000),null);
+});
+test('an incomplete window is never shown as a percentage, and the official check is visible',()=>{
+  const x={id:'corporate',theme:'growth',en:'Corporate',kind:'pct',good:'up',state:'incomplete',judged_on:'year12',year12:null,note_en:'n',reading_en:'INCOMPLETE WINDOW',monthly:[],fytd:{change:40.36,real_change:36.6},mtd:{change:null,sessions:4},
+    official_check:{period_en:'Oct-Nov 2026',change:-37.01,daily_cash_change:-41.3}};
+  const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',coverage:{missing:['2026-09-15']},themes:{growth:{en:'Growth',feeds_en:'GDP'}},verdicts:{growth:{verdict:'neutral',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
+  assert.match(html,/pulse-big"> INCOMPLETE/);assert.match(html,/1 missing/);assert.match(html,/Oct-Nov 2026: <b>−37\.0&nbsp;%/);assert.match(html,/same months: −41\.3&nbsp;%/);
 });

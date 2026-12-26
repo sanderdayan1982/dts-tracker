@@ -3,7 +3,8 @@
 An event is a series plus its reference period (``nfp:2026-12``), never a bare date.
 Order of evidence for the date of one event:
   1. The agency's own 2027 schedule (table below), keyed by reference period.
-  2. A later correction from the BEA release file or from FRED's "Next Release Date".
+  2. A later correction from the BEA release file. FRED's "Next Release Date" has no reference
+     period, so on its own it can only raise a doubt (RESCHEDULE_UNVERIFIED).
   3. For weekly claims, the DOL rule: Thursday, or the previous business day on a holiday.
   4. With no schedule for that period, a future date from BEA or FRED.
 A date that has already passed is never offered as the next release. If the figure is
@@ -49,7 +50,7 @@ SOURCES = {"nfp": ("BLS", "https://www.bls.gov/schedule/2027/home.htm"), "unempl
            "pce": ("BEA", "https://www.bea.gov/news/schedule"), "core_pce": ("BEA", "https://www.bea.gov/news/schedule"),
            "trade": ("BEA / Census", "https://www.bea.gov/news/schedule")}
 BEA_RELEASE = {"trade": "U.S. International Trade in Goods and Services", "pce": "Personal Income and Outlays", "core_pce": "Personal Income and Outlays"}
-# Two consecutive monthly releases are never this close, so a nearer date is the same event moved.
+# Two consecutive monthly releases are never this close. Being near is necessary, not sufficient.
 SAME_EVENT_DAYS = 20
 SAME_EVENT_DAYS_WEEKLY = 3
 
@@ -84,29 +85,55 @@ def bea_dates(card_id, document):
     return sorted(out)
 
 def resolve(card_id, period, now, fred_date=None, bea=None):
-    """Identity, date, instant and state of the next release of one card."""
+    """Identity, date, instant and state of the next release of one card.
+
+    A nearby date does not prove that it is the same event. Only the agency's own list can move one
+    (RESCHEDULED): the old date is gone and the next event is still listed on its day. Any other
+    different date is RESCHEDULE_UNVERIFIED. While the official date is still ahead it stays on screen
+    and the other one is kept as alternative_date; ``guard_at`` is the earlier of the two.
+    """
     today = now.astimezone(NY).date()
     agency, url = SOURCES.get(card_id, (None, None))
     try: fred = dt.date.fromisoformat(fred_date) if fred_date else None
     except ValueError: fred = None
     base = scheduled_date(card_id, period)
-    announced = [(d, "BEA") for d in bea_dates(card_id, bea) if d >= today] + ([(fred, "FRED")] if fred and fred >= today else [])
+    listed = bea_dates(card_id, bea)
+    announced = [(d, "BEA") for d in listed if d >= today] + ([(fred, "FRED")] if fred and fred >= today else [])
     day, status, source = base, "WEEKLY_RULE" if card_id == "claims" else "OFFICIAL_SCHEDULE", agency
+    replaced = alternative = None
     if base and not any(d == base for d, _ in announced):
+        passed = now >= release_instant(card_id, base)
         near = SAME_EVENT_DAYS_WEEKLY if card_id == "claims" else SAME_EVENT_DAYS
         following = None if card_id == "claims" else scheduled_date(card_id, next_period(period))
         for other, name in announced:
-            moved = other != base and abs((other - base).days) <= near
-            # The date passed without the figure: any newly announced date that is not the next event is the new one.
-            late = card_id != "claims" and base < today and other != following and other < (following or dt.date.max)
-            if moved or late:
-                day, status, source = other, "RESCHEDULED", name; break
+            # From the next event's day on, a date belongs to the next event. Without that day in the table, only a near date counts.
+            if following and other >= following: continue
+            if abs((other - base).days) > near and not (passed and following): continue
+            window = [d for d in listed if abs((d - base).days) <= near and (not following or d < following)]
+            if name == "BEA" and following in listed and window == [other]:
+                day, status, source, replaced = other, "RESCHEDULED", name, base
+            elif passed: day, status, source, replaced = other, "RESCHEDULE_UNVERIFIED", name, base
+            else: status, alternative = "RESCHEDULE_UNVERIFIED", other
+            break
     elif not base and announced:
         day, source = announced[0]; status = "SOURCE_DATE"
     if day is None:
-        return {"event_id": f"{card_id}:{period}" if period else None, "release_date": None, "release_at": None,
-                "calendar_status": "NOT_ANNOUNCED", "calendar_source": None, "calendar_url": url, "release_state": "NOT_ANNOUNCED"}
+        return {"event_id": f"{card_id}:{period}" if period else None, "release_date": None, "release_at": None, "guard_at": None,
+                "calendar_status": "NOT_ANNOUNCED", "calendar_source": None, "calendar_url": url, "release_state": "NOT_ANNOUNCED",
+                "replaced_date": None, "alternative_date": None}
     at = release_instant(card_id, day)
+    guard = min(at, release_instant(card_id, alternative)) if alternative else at
     state = "SCHEDULED" if now < at else "RELEASE_DAY" if day == today else "OVERDUE"
-    return {"event_id": f"{card_id}:{period}", "release_date": day.isoformat(), "release_at": iso(at),
-            "calendar_status": status, "calendar_source": source, "calendar_url": url, "release_state": state}
+    return {"event_id": f"{card_id}:{period}", "release_date": day.isoformat(), "release_at": iso(at), "guard_at": iso(guard),
+            "calendar_status": status, "calendar_source": source, "calendar_url": url, "release_state": state,
+            "replaced_date": replaced and replaced.isoformat(), "alternative_date": alternative and alternative.isoformat()}
+
+def evaluation_gate(event, issued_at, retrieved_at):
+    """(eligible, reason): may this forecast ever be scored? Only if it was surely issued before its own release."""
+    guard, retrieved = parse_time(event.get("guard_at")), parse_time(retrieved_at)
+    if guard is None: return False, "NO_RELEASE_DATE"
+    if issued_at >= guard: return False, "AFTER_RELEASE"
+    if event.get("calendar_status") not in ("OFFICIAL_SCHEDULE", "WEEKLY_RULE", "RESCHEDULED") and not event.get("alternative_date"):
+        return False, "DATE_NOT_VERIFIED"
+    if retrieved is None or retrieved > issued_at: return False, "SOURCE_TIME_UNKNOWN"
+    return True, "ISSUED_BEFORE_RELEASE"
