@@ -96,6 +96,25 @@ class CoverageAndOfficialCheck(unittest.TestCase):
             self.assertEqual((x["fytd"]["change"], p["compare_fytd_date"]), (whole["fytd"]["change"], "2025-12-23"), day)
         b = book(amount); b["rows"] = [r for r in b["rows"] if r["d"] != "2025-12-23"]      # the very session to compare with
         self.assertIsNone(item(build_pulse(b, CPI, NOW, mts), "refunds")["fytd"]["change"])
+    def test_a_book_that_starts_late_or_repeats_a_day_shows_no_false_figure(self):
+        amount = lambda n, d: 10.0 + (d - dt.date(2024, 10, 1)).days % 7
+        mts = {"through": "2026-11", "fiscal_year_start": "2026-10", "refunds": {"current_bn": 1.0, "prior_bn": 1.0, "change": 0.0}}
+        whole = build_pulse(book(amount), CPI, NOW, mts); good = item(whole, "refunds"); self.assertIsNotNone(good["official_check"]["daily_cash_change"])
+        b = book(amount); b["rows"] = [r for r in b["rows"] if r["d"] >= "2025-10-02"]; p = build_pulse(b, CPI, NOW, mts); x = item(p, "refunds")
+        self.assertEqual((x["official_check"]["daily_cash_change"], x["official_check"]["sessions_missing"]), (None, 1))
+        self.assertEqual((x["fytd"]["change"], p["compare_fytd_date"]), (good["fytd"]["change"], whole["compare_fytd_date"]))
+        b = book(amount); b["rows"].append(dict(next(r for r in b["rows"] if r["d"] == "2026-10-28")))          # exact copy, out of order
+        self.assertEqual(item(build_pulse(b, CPI, NOW, mts), "refunds"), good)
+        b["rows"][-1] = dict(b["rows"][-1], components={}); p = build_pulse(b, CPI, NOW, mts)                     # two versions of one day: none is trusted
+        self.assertEqual((p["coverage"]["missing"], item(p, "refunds")["official_check"]["daily_cash_change"]), (["2026-10-28"], None))
+    def test_the_friday_before_a_saturday_holiday_is_a_session(self):
+        from fiscal_pulse import missing_sessions
+        self.assertEqual(missing_sessions([{"d": "2026-07-02"}, {"d": "2026-07-06"}], None, "reserve_bank"), ["2026-07-03"])
+        import json
+        real = json.loads((Path(__file__).resolve().parents[1] / "data" / "treasury_book.json").read_text()); rows = real["rows"]
+        if real.get("session_calendar") and any(r["d"] == "2026-07-03" for r in rows):
+            real["rows"] = [r for r in rows if r["d"] != "2026-07-03"]
+            self.assertIn("2026-07-03", build_pulse(real, None, NOW)["coverage"]["missing"])
     def test_non_withheld_is_not_only_the_self_employed(self):
         from fiscal_pulse import INDICATORS
         x = next(i for i in INDICATORS if i["id"] == "self_employed")

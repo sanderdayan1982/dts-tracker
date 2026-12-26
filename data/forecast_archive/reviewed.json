@@ -1,0 +1,3861 @@
+{
+ "schema": "forecast-archive-reviewed-1.0",
+ "checked": "2026-12-26",
+ "count": 428,
+ "eligible": 416,
+ "rule": "Closed list. A forecast written before the archive carried its own verdict is scored only if it is here, unchanged and eligible.",
+ "snapshots": [
+  {
+   "file": "2026-11-05/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "59138fbc97ca823e6688acc1785154645a4e4ea5aea60952de985be167f01ffa",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-05T18:22:28Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "3380825cdf691a5909c98a0dadb7e82b434c1e9320ee54922b465fe0b80ad84b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "525755db2b2c44cccb2b4a83145e590463c58eecd0abee28826bcc74a66499ac",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-05T18:22:28Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "28534a4b9804ebc28c1a7fb84b83cbb8fcadbf6a62ce58499a2b6c11dbbadb06",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "7310f3d3824430ce29d0d4ebe89a798718daf3726cc2e296d72830f6d267dbe6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/nfp-2026-10.json",
+   "event_id": "nfp:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-06T13:30:00Z",
+   "sha256": "9b77a39de37ffefa90215c0c576c3770f5296d8b8f1b7b3679b61346caee3768",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "081c5372731570ffd8b5ed77d6a1b7474c996534789338f0e5ca1f6abb1bdb0f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "16d3d0477c32424c46f29181d220923fbfe774bfff50a3bbecc10fe194992beb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-05T18:05:27Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "c00ef03c8e3068e279a64f5578d37f861bbbdbb5024e58148f60089ca1d04db0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-05/unemployment-2026-10.json",
+   "event_id": "unemployment:2026-10",
+   "issued_at": "2026-11-05T18:22:28Z",
+   "verified_release_at": "2026-11-06T13:30:00Z",
+   "sha256": "de231da928a3ede8d226244f7943d9c61dc3d818af3db6241c6cf6b843299458",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "ceeaab7eee7cb7bdb5e0aa5471cbf3c67e9949d4cd2f008b90bd2147c064c653",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "c0b0b052221cf25d6af20bc11aa12a4c3398f2ee37be4ff057f333f05a6fd0e9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "ce0d3ee8694a89fd0fcd0800e5a3319da15666be93f40e211b658a401028b1fc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "8d6a585eaa5e419621c545cba675a6771f466a212aba4d037870a6737b53d16a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "198a7e152ac78e39893772a6caaa77a39d85cefb1a916125b0fb3be64c462c2b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/nfp-2026-10.json",
+   "event_id": "nfp:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-06T13:30:00Z",
+   "sha256": "3cc5cdbe1baf84d14f587d8e364e5fd76c382757843fcaf2adf3a8eeaff34e40",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-06T20:06:46Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "0deed65859eaee43e105f88b28f896157939407a030d23d62245d96c1231e63d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "a774e5afe5fc9403aa96a8e6f90c86d1a08a9af198eb26ee1d586a72cf30d516",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "4b1ff04c35921e1f39377ab75a171cb79851b2af4c9348b78968c9a1458409ed",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "e1b2e7066ee547e710cd54bad53c5cebebb38b5b8a62c2e364f1cf35c81988f9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/unemployment-2026-10.json",
+   "event_id": "unemployment:2026-10",
+   "issued_at": "2026-11-06T01:35:21Z",
+   "verified_release_at": "2026-11-06T13:30:00Z",
+   "sha256": "4a35444a2e03270db6daf40e9779797a2c8d4556bdf0902b39caa62b2be63fc6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-06/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-06T20:06:46Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "45b4f796324786104247418939929bf43954cec3752c49b00c519d50c9cef11f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "691489aa16f9455d1b9a568956d6e599edf6c5db685d00440586c43f9e103d07",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "43dbd8b4cbc2c496fefca3951bc237916047108c651d16e1cc92971db553388d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "8fc73a2bc0e80f8c5962a6827ffc6b82d84e0df560e49904a377b904d4b77be0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "82b334631fd360fdd7c68154d6db639cb2546971a67a3e06d1c6535cfbdadb74",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "288d285457100bfcfbe55c9eb0491c13aa943a529d4dd55f33dfec1c65089b78",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "e46a32ec12d04639f1e975d3cfefa4fbb5e559b8009065649fa694a033ea57dd",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "9a58b20b0422a59942462df2000416f5ea88de6ff479e7ba4a4dba2d81bcdc84",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "973209d1fc480adbc05173f519184d893de54526da43fae0d121256baf589f2f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "8a3267c7405fde44ac5591608aaf3d9331d6b5bfeab25fc5b3e03baa30080f1d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-07/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-07T00:58:18Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "a59c4147c76b0a6ef1ab5153a0296754f8b7c0629c3757ec6757cbebfec7fec6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "a42994a6b4d7bd051b18161968dcbebecd95ba5aa1676a959250163ec2c61f60",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "f58cde319e01c8f2a0be797019a79eef90290fc4f99131e3c9aaf5a8c7848d59",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "8cb81e098bc74615690e8b2a58fd98c50534e1bdc697b107579d3f82c1d54430",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "87ed46039176d139a02e598d3cf2347f5fea01f64566f96711e993e0c3a73e0b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "5ccbba9d31ccaee31ef3ee1b881b92062729af6efcdf62a7c838c1d65b349d40",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "c05f62cd68663a100405332df8704ab880f655596a1c7acd81c597508117385d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "d8f9d0e70969287793d2f883d827c12d6977a5ec03f16d48b3c5e7df561fca8d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "c55e2f5bec527aa192ae174b62414adc7a437fcad71582066deac05b681e0d23",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "903175c937a6fcc7a8bed317e24be0b6344197a6483f11cc09e9947feccb7736",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-08/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-08T00:58:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "57c0b3874ad50bdf399a9fb428db9f3e8fb2a2db33415fe2ab72a8205e1c12b7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "36d6e182bba3fc1a24ebb958f0b039b11e0c9138ab8deb89fc3d1a538446c104",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "632f861a8c60b380a8b6af0b078b6c533bc61e2e9eba181cf8bc3d8082ab4920",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "3eb74834288b1c99009a781a69930f7cc3d39634952c5375f76b3971f4a4d9b1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "4e3d9756974a26f7939c6fe0aa96aa21cb857a2fcedea20806cea37a59bdda10",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "0480d628788f77c682dbafa9dde3c2f8861fc299f8dbaf0b2375d27d5ceea939",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "71eac106940cd3914ae5ef73a42aa269936bdda57bd2441692a7c460e54194bc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "ab21ad6580ed498f9c95cacfaf0a5a592d77ada069536429d6c323dead297941",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "586ef29249c0720d7fbda1d5c9ecf345e90cef7d561c19aa495a98a1280b4d4e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "6251011a19a4ba073f8c31232fde313d764599036a5d798d46cbf1a15e40abcf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-09/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-09T21:57:36Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "8260eeee29d44eb83ed7fca4bcaad1251c5a540259d4e530ae06ae536b4d0b2f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "439373534d2efc41950f3fa50fc9945040e5f2edfee4bf8578a3d661cb950632",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/core_cpi-2026-10.json",
+   "event_id": "core_cpi:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "b43c8709220a6e991f92519036ed4b25f42a55f413a819c65488f3e3c6a882e5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-10T20:37:26Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "7f0cd8a99300a6bcf38b0bf25aeefc00e292fc045e495e9a5769b681857a1f78",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "f30f0f3ef88451e042ff0851a1213f7319fe9aa1ad251ebe80c9ad72da477393",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/cpi-2026-10.json",
+   "event_id": "cpi:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-10T13:30:00Z",
+   "sha256": "9b3f8a7665229f7eb24c9d8ae1ccb4725ba3a0afe8d20e2ada51cf897e6ea270",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-10T20:37:26Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "67d7259b605c88b9d758f1d3a486fbada40fbe5aef0688f8b8962e294053d5fa",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "18a8910c08a06c65dee3099343975dc00669d2af02b6873d96aaf53150dc39a2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "d6dba634ca7d2301bab6aba832be763bc33149e649a152ac3f91923aba04c283",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "397b4fb0688ee3689ef76d14e5e3aad0724fa457820768a861049918be33846f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "0a5b7a29c480ae47a6ec1e661101148bc26b9fceae0c0e729231006bd7b3d977",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "647228a1d00580d2ab5d138f61c672348c6b89138aa0f6b6e32d78b59e0a8240",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-10/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-10T03:36:32Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "6b1a55c76f46e25bf97542b57c48c8acf44e244c99a3e8478d9987ef4dee5055",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "891b028739d7e41220bd961bb7d3852f0690f41c36be46aa8aa502d5416f7b8b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "e224e37e3084a0571c8880eb050b57bbf41d2cfe5684b301df17c91eda85f709",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "7d814e291fbeb3d1f3850ec549e5f91c2105ee296299e64a46274380752348a9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "23227cd691883d2b3060b84cfcdf293ee8be684b86da3529f5375f6a72996cc1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "fb1e9d3db44cbbac8fa9260b31811df3b5c7e7208776c2a30aa132ac34a1b52f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "3667ae8243a881f453600332e411bdf729208b1e9a34dc9cfe034226393bd540",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "a5e8597bf17ed7ae31fdbfbd613fe1ee9b0b924311220aa8a4e98a6c71bd8855",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "3a9b5d9a47aa35aa2285ac1848e27c24f46fa7f7150ed3bdeba0fa3e5133dfaa",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "76746e866e28e575eb4ec7716ccbe4ab21f06d580f7bf2e3bec44f49d42866ba",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-11/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-11T01:16:43Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "a3e4ff66dbe3c4ab381e9375cec7684219c3d603de0477daf99dd23fb33a508f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/claims-2026-11-07.json",
+   "event_id": "claims:2026-11-07",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-11-12T13:30:00Z",
+   "sha256": "14d1a5736ed8037740d3b1c7f51e1e634984300d383991a5fec364b5d7fe9120",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-12T21:07:13Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "60aded3c3001852586316073efb2ec3728b3c0c3a54a1a816366b1e84ada6377",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "ead7d8132420108651c2c96e73e3e59ffb2aebd86c2c07d966c5c5c55ee6ff1e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "b93c7f4c2c14ca16ebfb2cc0f806dc7904eb166fe2fc3f652e84ab0edbd65163",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "7eb19f4c5a4c4cdad630500aa8db153c75e5a5b00306f2277f28e05cdefb890b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "09e4de78e5e47385118ff7c8cfde34177af41b417f7174509e8aae37538ced1a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "0576ced6987ba02c050292c9d895649ee81f191600a9487ebc080090344b395f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "15d783a70f106e3783d86ca8faff01fdc6f6a4cdfbfa5261d49d87bbd0552a85",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "def43cba74a5d9883565cb54953cebd0eee4e3c79188b3e9ca3bab8f260e54de",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "5576ddd9cac3e9d26ff0beafb26495f104fd5110d306b3681547d04f38dc12d8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-12/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-12T02:17:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "0c9e1b4cf20f4ae6c07794998f0858ff65b25d5007a23438184655d1cd337560",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "ac41c6f42a98b1a85b3841f292466409bdbae49c44c5459b8fe4c2d06fa28741",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "b2ee93fa0cec004e14f4a6fbfd1c74a01df87986b34490fd5c28084ae6fa72c3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "72e2d5a7fda0aebacd9871d2ca21ad379d99fd604282f540db69539b297c7558",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "88fd698f4418e6589d7ca9a264cca023fbf13fe27dea5cb122fefc0200205c79",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "8f47103473d8a9cc4dcfc01d7e675ffbbd83c3dc8a28515412a723d07be1fec5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "a99c570b7d1e74b6afae8e1fc791bb2d0803bc6c7f194a94ff05c8f3b96f214f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "17f1041b219dc86a559a77cac208cfdc71ec7658616de81efd5ee4f4923695ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "123d60c5c0e28d8e9045dc9f2241b28351ae3eab7e43a3fa55006a7ea612f609",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "283c7f9eaa92c3bbd4a5e4c605b9a21c9490013dcf0d4c5ef6a66318d7659fab",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-13/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-13T01:52:09Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "2eb282ef7dd9010f97d87810093ec90d15cdcbd0005799535d9adbb6e65648fc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "07a861189560bb697b461607439f43a97422aed48c42fa516c0c068c7117fe93",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "273df86f95016181c0a51c7b597509ca8ea40a0ec0116f7f5c91e6a5f52fb4ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "8b6c5aff7bfae4267f52ee1c52ee37959fb23628ff01db5524d27b76505c6a66",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "387a21dbb7335c44b4a3a7292009035d9fcf3e981e5dd03c9c98c86182a62722",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "c8af96aed14b5ec949d41c640709a01c35777f300c13daa6a26ac1f593f14884",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "a97cfcd1c9e47629e9d76e22bcf07f2c4013c2ee4725c3ffd4192e8504f0fc20",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "de02684e108b31db382a41e7bed0a5867b038581481c7466ee5cabfab600021c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "6dedfd69dd65db5ccaece75867ebb10d21b42443452ac6737897564742f9d71c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "f6502ec26be5b997727b71a51726d1e188557e5859f522c6f4801053bc6558d0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-14/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-14T01:28:34Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "e4e50c2b8e0df833d43bdb8b542a52cd6619461076e282c2b3b506bb06ca877a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "03b7ab8a74064ca91b13b58cf9abda06771261f29af5b7d67602fb03ad4a2e94",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "dcc08951c5455c89fdc5174592b8451fa9733f6e2ff53c57665a63f229d427c5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "c88c1ae3c7c746d240e663b5131a6e478883c0fd2337636adba077e4bccf975e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "4b212813a56161af35fc8d6ee6efb2b61226bca803509e6b99eb2f7d3364a566",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "beba94b74e2d2db137b7a5fff514733ecca67e7abaaf8dcb5e76141a68bce2ab",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "c749ebbc1f6b3035ab99c370edddda43ebe42e10ee15c708574a02a072966245",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "7192f6dc969698b8d4b3f762b2042331bdd84df89c26bd9f58fccf45885fe50e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "d3e1cf958e1276dd5be77027594fa7d66e077fd8a1564730a1aeacfe6cc55bad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "1c7a7ab181448f9d0551d9e4a9ef089273b3c1a42a044cc8a785c21633bf1bac",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-16/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-16T23:02:34Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "84316bfaaa031ff651b7b9af08447e50944c3571a3faa56d030e70185a2b9a8a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "73921459a0b93a3c4a1ab88aca1b043d4239048b0e73a3e3948d87c2e569406f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "88fe05a46e7bc9a9be35f305e8d1985b81fd374899998bbdedc7f15f6c35d32c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "06d65a9fc2e6a86cce92237a5132784a0610dc8541517b463411f161876449fb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "4de5f078e172c4167cc808dfa33bfa7a6afa18b14bb31a02f92cf97161fd966c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "161f2485209db0273f3e2572a6f770138c50fe0d91dfa329b838535307437b0a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "ce4aacda9753ed5dbcf2d4204c97dbae35510f88ae9e49c1628a15401ca9fc3b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/production-2026-10.json",
+   "event_id": "production:2026-10",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-11-17T14:15:00Z",
+   "sha256": "9e60ab04f9ed6cc0e5fccf5e59dab49e67ed1bc6261dd09d4dc105836dacb30b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-17T21:55:04Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "285cf875de5a6585b2f9d893a9437f0c9cbd95fab4bc3febd8598389fe8ae052",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/retail-2026-10.json",
+   "event_id": "retail:2026-10",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-11-17T13:30:00Z",
+   "sha256": "5cff88d75558f83fe924cb8fafcc371afaccb54c08519bacd775757feaea6a71",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-17T21:55:04Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "d85f7565bbfed4c24c61d91c1ab6cffac6e82413b8e11e7849f8f63a3fb19216",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "26c8a06847b89779ce37529345c6f7f17b3ab4dcd0873ca5957ac317028c77a8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-17/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-17T03:55:53Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "c00efdde627ec4714050fe4e6b7e58ead1337346127be06d57ce761765f904ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "a2e3f457c8b1e92573e594a690bc549e89263b896e9bd10737bea86e8a4b5334",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "3a3a2ec9a12b62b2eb0948f552c210edf159800adbed7c95f470c0d63711e25f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "f4d88117565e24c3bb543a2efb80ec4a88e9ca90b89da7b5f3af8189f4e82ac1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "0131314caaf753ac1e8926591cede89182224c1da313ddd9d3be7d1b1d5bcfd3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/housing-2026-10.json",
+   "event_id": "housing:2026-10",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-11-18T13:30:00Z",
+   "sha256": "51a531905ddec888a2a40ae8cab72332ed1c349a1b9f50fa9cf4eb0ae9ec36d2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-18T21:36:51Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "60b2439de5de02389462e30883145f435c156a8c6f8a36583c56943ec89f9449",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "75a8fe5f14ff7190efd649ed37a208cdcf86b642ae40da815bc8025284f75838",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "04a3d401d301fe9c5d93a50836b0caec1f73d50bbf8890c17a73a4335fb8cbbc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "3863cf0318b57b5f84439a98d31fedd8ccfc85251bdfd77af4b95c6c49e2c333",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "530d107d0ead856697d87fa2c13a8df80f487dc509dfc139f393d11df8bde625",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-18/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-18T02:56:07Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "5bb11f0d7d531b56bc20c435d6110228f62e0f5dcfb55b7ae14c0c6505d2966e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/claims-2026-11-14.json",
+   "event_id": "claims:2026-11-14",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-11-19T13:30:00Z",
+   "sha256": "ae0a89f8cd9b76ad4945447540caa365183773467be81b630337eed0b40dc807",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/claims-2026-11-21.json",
+   "event_id": "claims:2026-11-21",
+   "issued_at": "2026-11-19T21:49:59Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "246bc7d27731cec66e64de11f42f5268d17a6f90ac6d968065c7bb5f5dd1daac",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "17d0117f7d806ba4a91ef26d1fbf7eac8aaf93a1a59ce1167dbbc223d04d870a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "2652b0cd766197fa5ffce2d268ece8a26970a9937b0bb4ebfa9dcf2faa91d8b2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "fda0594b0f32cf7839a98c73b6483c5f5abea805d1df712de08b114d19b0786d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "696c68c20816debced4358cc59c988a28912a4c72b694909914f58fd6f4f718c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "edbd581ba344d87047644d0576c9c3b0a78a8e420806153ecf03bba1ed15f77b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "50d0c13a18bdcc62c11ba7162e2e77c8c5926f5f0bc904922be0242ad36eaf13",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "0d3cfd2a7a315852574ea4bb9b756bfa7af662543cde9f120a54df96764faaf1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "1015a10c861593c3e714d1703bfbcc4de6ed7107d98479371731d9d4c93dbc49",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-19/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-19T02:36:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "d1ab9db01fead61fedd6c62dccb0ffff9bcc59f147055318894950e577009de9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/claims-2026-11-21.json",
+   "event_id": "claims:2026-11-21",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "5637658b28fe760bbcd4f4b365bdc88f8898de70f38d7cc39db51deacbf58f6c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "fc8eab7ba0f71a8fefc90fb7de1964add1c4af375141c83431eea18970ececbe",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "ce88369f959a85cb772024968cfddc34fcbebba6a9511ce52e21630c3b7c1d79",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "b94ef0485a0285ac2d9fb09c9bccca8d372df2f1ae385de16bc04ebcae27c5d7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "4f7310f5733001e146112152e49814deb4c3523878d1dc29a06a964624eee9ed",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "2bb0b3329167d17aa3382c1b4abf20ceb06f6fb30271b42d27822ca725043f97",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "16a503978aa7344952731bd30f117dc68291daedf9fe4a3a8e61fdc546cf8bcf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "f2dd764404e8091d7a5f4818c5265ed7b5fd854c189c8845a8dd4f6940898b42",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "2f972a34c522e99e64c6191fd6588c18646069a63b2f32f97598ccbc1a266144",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-20/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-20T02:21:25Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "71759a0867076925a9fe41c21830724931aa22ca5d181fc644cc4fef4c120f91",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/claims-2026-11-21.json",
+   "event_id": "claims:2026-11-21",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "8d1c7dab29d4f4eb3d3200906766bdd280e88de66510529d5cb45e4163170e18",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "227f4aca189447bb91969f630e03ee5176b112e1b4ec9438339d2547d69924e0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "9ae0d2bae1548ce9160157709f7846cd3b7c686bdecbdfbdb32f449205d2949c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "3368f7e6c1254da1a7d2ed7f532973732dcf2d98acdce852ac581133b2fbb1cf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "3bf4155e058bc90ee1e016f8924aab0936302135678d217e5c4314533cdbc794",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "be31d51c6844091b4c9ac000432be70ef9eab0e751e26e57085a063b8db001fc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "62bcfb43e16aacbe526dfa10a04d76eb102855e41e6bebd262b57b56c1dc9b6e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-21/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-21T02:19:15Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "51f34a60ce0e8643a4b0e409280557f0eaa85795bde9eacace71766a4f7827ed",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/claims-2026-11-21.json",
+   "event_id": "claims:2026-11-21",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "16ee13d7205787ab762fd515e5fe8d09f1c0e6b33e3be1055c0a3c9e74f3c095",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "9bee3037321c5c3cf58a5c22f6a577c1f9be219282a546be87e54de59c15e576",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "5b3fd66abe7e9d1110709ae7c7ce080cfe83aa542647c67e15a9e6a502598e32",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "77abac0af24566c3ba661dd97a1cfa1c182869fc4390d4d2037b1666f89bbe18",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "bca9d27cc88ee2119f1b630c3810c6c7badb0d910db7c7ddf083dab7b998b060",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "e606694d4afbbaf0774e2a23c047a9f20dd46fcdc581b384dd2d48f09fb6f9e0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "39b08c91eb8af7a1081fa383258b5a965b2de9b27b34e980a1fb2a6f01b341ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-24/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-24T01:14:07Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "52819bf6f656fa7aac903210d9b3f6a4e1fb1ebc41111d059b8ca2f5eb160b3e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/claims-2026-11-21.json",
+   "event_id": "claims:2026-11-21",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "7172e119782ca7b155a149a06dda69fb7f23aa1295423674232a3a10934b0e84",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-11-25T18:19:06Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "e1ecccb483819a32a59ce93a1d40b40c0af275fc533a9bb373499f2422626684",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "4af968966e38a1da4eff16a5ae5728275d7de74f04e4019d9ddb8a8833819a9a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/core_pce-2026-10.json",
+   "event_id": "core_pce:2026-10",
+   "issued_at": "2026-11-25T12:01:10Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "450ac6bd1b98174883abafd1cf045e494ef86548f35fc9e7e0476506e7c9cd06",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-11-25T18:19:06Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "3b86555eccc4c6f79361aae7208f6052766b2d1e8dd930caa9babd47691cef40",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "e4cdddb28ae3dc47ddd381aa475b3e606849aba54b6e0c7cac13413032773716",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "2982db8cc1e6271aa95cc3a76eb502a42a728c20aa1ce49b9369c6df97ca4717",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "7df1d96a70fe9fac8edd8b06d85a18bb6b9241d10fd99aa226356d6c92983e6f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/pce-2026-10.json",
+   "event_id": "pce:2026-10",
+   "issued_at": "2026-11-25T12:01:10Z",
+   "verified_release_at": "2026-11-25T13:30:00Z",
+   "sha256": "2f69db0c828284c49b06272c04a56a191fbca0b76c301b43e69dbd85b95b609b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-11-25T18:19:06Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "7e88d4ab07646a2ee38cb74537eb816d68c3a9447bc2562fc0ee57ff2d54733b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "a0ae82e58107029a2eb72eb503d68e24fc5137eb4b2e4371193ed266f284afdd",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "d3818e0ad953db41f958e1749a17130b4b2d09b8bba158ba543169d4f4e68089",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-25T12:01:10Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "4553c42206146e0442678d518d146655281c165c260ef51fe30dbeb63ee145fc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-25/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-25T04:14:47Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "619917d17c6f15541c87b8f8cd80066af72fd78b49c8e56cd59b1e22dce76ad9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "c18286ae60ca5d8b9297148c165f60731388978c503355e935c55fa8b156a276",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "215c1457c39d1a83a02a379bca92324a93e5b8c3b213e81a9b578aff3c2656eb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "2587c13d067208fc89a9794cc0cda7da148083325ea328633794dd2d1bfa2d16",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "7e1b7d3e8dd599c59d2987bc9cabd08ccf8181243510ba6fe3cfa9fac08de1dd",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "afb66358675979b403e6789d77997d2a167e474cd3939015b260f0b6e563fba1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "13fb8c7b713b8a3045c68d27fdeb82b6ba0efbd7bdfceebff3174ca005b080ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "0f1725484f0214ab72eb7287cac9177ea212d6700e94ea267b48d2b2facbf8f3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "21a52e4631b8803b96055a071adc39b90fb6af80875357073340683ef2fb0a02",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "79a501e11917675aa82aec9fa3a96b2c5c68bb5aa336cf93e38d6898e785eb80",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "098d2a574c527a02448bb33f18c07574656aa53d341f5677a13dfaf299175a07",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-26/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-26T01:20:40Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "e9ba5477c1238fcf2df6970ec9ddcdcd84fda87bfa70ac0389a030a460e23181",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "21a72d59187127ea8260f2056bbc5f9b92760a32e623da8ecadec5655e7681e2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "38241f6bcfb6ec9093ba16a5a31b1011eb05c239c337b512ffbd41bbd4d1a390",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "8a88e0ce3cc26e37e889d6b4d737ad08114b836a401884b288a2f83d0079ae6f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "68cf466a36335bcb9c8e36791ea9e92b3d86ae9befc511fb2fa7a78d8bd83fb7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "8d5e81f40e5c960f295dfe678cc039ada091e533bae31fef2ed4737234ec2dc8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "caee01b89b73aba62e15de450bfe145b1cc11fdace46d17659ff5a86a731adeb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "f47b3b39ef50f93aef2e8441f03c5f446798e8849be6a2b0097ec8a816b4b480",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "a0a4e89515b0860baf77e8c941cc947b2f6f5e3f38aa034c701b01307d55ad32",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "efdede99bd3794fd8cd50fc066666b0bee01b3fec7d86268c3811fb5f0adf26c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "bfcad216793f857523e1272aaec0a0eb78e75ce3b8f4c1f9cb17d3cf613a18cd",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-27/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-27T22:00:43Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "567f64be5c56138c598962278f5b98b3508be4a77abce01add157de921c765f9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "85a84ad036b977a21ba7a95457a12e9b015f6e3df8799ecda4d96effe835718f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "05c2b5609255a58f1dc07532ae7226f8a8eeba44ba266c0b2bfef7235c662823",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "b560d33e84afc3024c78dfd1d694755bd1929d74f9fa4f51d97f84d29a66a55c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "ee4cebb2f0df1000f78a59f8fab5a37394cc7added59e9f43a4936e54d7c2f51",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "91c9f0f3826b26184f1e71ba4a975acc928c906638e13a3f7fbaad88c8ba0a60",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "88874bb95b65a97509b7530fa357b968ebcfc9812ebd5a796611ea7db10cfb8e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "66adf17974ac3d540b4d511fdd011bbe4f849abf4b3e03a8c5bc553fd76507c0",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "666cefb5aba7202bc5798b67d1b506e1d330cf89a1f86d0030a74d8b3bd82c3b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "42c8642460248c7300a4d37030fe21c9733d680b04e3ed514443e617213bc05b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-11-30/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-11-30T22:00:44Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "de283960ea4c69159b527f00b1fe955c4f221f410442978a59660e06c08aa012",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "47c638787e2b8e9ff6dd8f4548643b95f01c28eb3cc92b0f9c0f0a262cb446d4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "51e234f93477c5339267e77f99f10a529c17c5b87181b29c6a5e777375b930e3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "e106ab6f09cedbf8ae5466149cd40e6e032369c8366f244a5c7104419c748437",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "a100a29d8f798a185ce57db7006c285fcb6bff48c6b24188cfc48b6ab36103ff",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "d244b0fc63c51e9c5737b18173a1ef52470a812473f43c59cfd79089e7d4be5f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "d2f43f3a364a4cdb3dfa068ecaf070f02dd19f3d1e4a2f60c1d301ee79ae6451",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "622cba3fa81309d68355a780a59ff413e53d62822b5b5ab04697022310a6ab05",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "45fadcc8baf0f3ec51e51061913ae48f37451137205edf734ce5d3c31afec3b5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "61e04b5293864bd1ea1c630f0893357948e5067fce0471cfe9acfe7fc8b5d676",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "e3255508e1617aada68389422a45ff0d1e5c604b95548abe2eae6c9df9d4c894",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-01/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-12-01T22:00:49Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "4c3ebd3b57ae696eb774b35ff0d1491c3728f581def295dbb7053ba2dd741c60",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "d3ad6bcc325239f09b6fb232be46578cefc1380c7592eb2aacb4ffbfa69c582e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "fde84d2dc1a5e1c95b97e4ec97b5090611dadee4bc2d6e647c87b5fb402895cb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "ba8a371d6d96168510ccfc0b4c3d9a206374c9b769c398ac444ec954105c76b3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "8b69c5edcf858d8ea1d05c80df073e7aef51d409d23ec13691c9fe373854213a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "b3a082c23a32a04ac0435b7f03825c8bec953b646d1204b3ad4ef548866c894d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "f4e44cf20c37a25ace3406d0b42d8e01cdbf697967d422442724e72ae6322943",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "eca2da9c7e6ed39f81dcef09198c891bf33c1c4ed433fee92ef1f178999deb41",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "f65c611dc0fb19a0995e301f508f8d652bfd8a142df82618b498c061e03241ef",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "48c25e18e4abb3f644bf6fca981520b0f683daa74178174952dae97b13f1e2cf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "4efa49d984b022392442ff14bd5dff138e57f71235d51f10e0cb858396854d88",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-02/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-12-02T22:00:41Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "785d108ab70647ebb43924e6be1b325bf68b410c4eaaf5c796f59c04ec305f6e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/claims-2026-11-28.json",
+   "event_id": "claims:2026-11-28",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-03T13:30:00Z",
+   "sha256": "0101936517b62b4b4f05d24ae4b2f3b6abb22c34d1f179b3850b0ab9c5665853",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-03/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-03T15:30:36Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "d596b274fcc238b0263d70eb34614d53a890cb3c87d673c4b4bd38b9d4399654",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "ae8422a32643aac93eb2537849806aeaa4b9536013859b82b5a37f86849e8a23",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "48a6a4de15594b69066f323e0d320331ada789fe5964be1eb65bb1986aa8d553",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "e409a04c63195371496d3af2b06c7795134a9c46b47f27672270db18737b37ea",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "f37e0d18198fdc4593e7ac51d6b3c9dd6e2ed67ae9e730f3f38d24e88a90f3a3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "2595fc3533e2270bafe82a2b21416ffca3f46378c8e67d0d74703b286f5c9a36",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "26a3d8c6ab573c61f0c69bd6b3994b73401e70930e9f13bbd126d840a4e2718e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "deb9486d5431dcc543f9ec319ca5c753d4f415b26034bbe1e9e09a858037495d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "b306d67f8c0f9db76fddaa931586b6b843abf228ff5f771572e98175f655eaa1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "cf36d16f65bd20f5d53a9628a3ed2d1b06717baad5483166d6082b707b498ca2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-03/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-12-03T13:30:42Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "7e9f8deec6a96a1388acb1dbca9f738ad71719134241d6a6bbb07c458cff6946",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "7e6dd83ea0c929e0e47f66269e640a71df7a4b9928e7fc91f9070501a4ba13a8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "e23ea04553e7ba9b0d5a9d5c68a4f4209df813b3e1f75a5ce1608ce58e7bb859",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "8da597189170b914697a8f3ae165b59c08f842c57c82004d2af93589f6a95a16",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "423203db0f85729a88de74574d2c5e8b8113fc9cea19662a1026c005797f3e7c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-04T13:45:37Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "63bd3faaa93d141cfb8871fc6dd1f446bed158c32244eb60e551216aa7f0e83e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/nfp-2026-11.json",
+   "event_id": "nfp:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "329380ac6532fc326a7f7b73fcf718fa0697a241497cc093f2520504faa54835",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-04/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-04T14:15:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "2fb355d47ad84700878db5db3e72f01fb8a19972a4d891d552edcb7bf0fb8488",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "9f4c49330e934e119ec51ca529c13379c8430f05020edfe2dd1b1740ad1e7dec",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "934f4e215ff34d1ac721b9ad2b8bbe4eb908231ccf197f6aff12812e2189999b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "ecc55c7daf7f3ad8e98d3d08b84590d9c17f3ba59ee751323ac8dce44a9ec758",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "ca029d9f773bc96ef5066b7ed9b58c183e7e3b63be3cd417d5957779d9b1bcde",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-04/unemployment-2026-11.json",
+   "event_id": "unemployment:2026-11",
+   "issued_at": "2026-12-04T13:30:38Z",
+   "verified_release_at": "2026-12-04T13:30:00Z",
+   "sha256": "ae764a05a30cb7c4a65281d6e2abf3ad1058874b8c20509ebc3d42e2cb37a499",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-04/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-04T14:15:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "60a9849aec07a476a8911d238b8981d6833b5c9e9bed59a9a4c94d9752e1c49a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "d424ab60506135c5960dc78c6065ffb52337e67c370664a1b965d83b46ac516a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "47a831860d09c38543666c51bd25cae9d23b82591e053e09e437c8bf4a121dd4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "efb2a3bfddadfa29cf8ff7156d1662a8d139b7cc7aeef430c17f8c56493ba44b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "dba926401eb2e1ee1b1605005061126802f0bbb68c3bedf4b4e42d73cc398a5c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "498d5f61d9875f4ac61a184c3b97e6fb12b0cbda3d34c51a055bad31c3ede526",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "4dc7f71a3c9b3a619d3036fe440eeff72af696a788ccda51f7694a9e214e6b7d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "d6aa479b7c10055c3fb8d8d03d9d56153e38df8ca1c4991016627c592db3d674",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "81c16c3a0a4fa7fcf8d6c0edbd3a783c449ca0dc399eecf78f1ea785df78b568",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "18bfd9df2e0247554e7e7380c87d6b2ee0d6795ee5a2d9b509fecc9fa908ee47",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "7d9e7bdc49b6391faa6826c18b8f94e804b3d3c624cfd37b1ad566e6d8b91605",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-07/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-07T22:00:43Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "3db910e56db7376df79bed982c8935e28b91d4f4ed80aed08255651145333703",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "307e609821ecbdc821824624b6eb788214d913a2de77a63fe9f1685fefaac686",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "c2834d515664079b4b633fdb029b55e528860334c7a37b1a849e9f6f6b164b1b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "6bd83ec38efe7ec79087b7c28e235ccc66033f33022db9cd50af5e2740cfd90c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "4ab43c23db008101d4a341b327aa4c6122da3e8f55a91a8c4cca160f562beea6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "d07bd826fcc8391b82395e667d82d7ff94402e1791f7ed86793505abc227719b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "ea477ad6e1b28a579520e6b5bc5973504b577022df1b04cbbd2ce2afe550d676",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "8a14f54d8941d26615edb86c818cc84ecf2d34eb09518c58351a3a013eb72ddb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "21cbd02b5615b799048c0a27b1d87c65c702a02374caccfd0d15c558c4233556",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "fc64ebd58fca3c154b5db415c4af1f300368f6cf61ba42c1063124f9a7e7f2ab",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/trade-2026-10.json",
+   "event_id": "trade:2026-10",
+   "issued_at": "2026-12-08T13:30:39Z",
+   "verified_release_at": "2026-12-08T13:30:00Z",
+   "sha256": "c6531e76a0010eb991da47c4d8baf0d87984e4098a6d41b6a4194d1d4884a3b3",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-08/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-08T14:15:37Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "0343ec9b8139ecdeb1512c90cd9042de22ed9cbe0b1a70c2d438040a3655d34e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-08/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-08T13:45:37Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "dd5664faa8cfd2643257fb8ede73c7beac341d5d433369adac7437234d19bd6c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "61318448e16e7d8c79c67ca196cc8c7ab7e1c81203b474a1d04f13e980a405ce",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "96646aa16efa1aeca087603530151ec40ee934af914784aef558bcc5d688a1c2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "b264a1594d43477f947cfd5a82e62a85b67d7f09b299e311b9d8496a1d3328dd",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "faa61ca5f9fcd78271a165dd10dee5973342b0b0d981d07197dd0095e5b86ef5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "0d9021ba75c7764d65428e93340f60d09c2c1bb39522fa55a0b38d76e70c1f39",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "b091d61a57f8fe8a916f306e9d7b3c79ed0eebb8c1343cab2033eb280118094e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "339d0706891b2ae561a21f126df347a4605d19f585d1981b8407b3d9a312c10d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "695c58c6474ced3ebaf5d43735482f42309b63c941bfa95555e6e3cb2ff25220",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "f6ce6869a1967e90eca56f7e8911e1949cc4037253ce07c4577d03f5d60ebd0f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "d251c04c9caeb5c384cc332e102c53d8e66d060be916e4f87007c0c089f9f7ed",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-09/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-09T22:00:57Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "a9f3d99a6b78d786fc74e943af9e7f599df65e9c7d4de541c226bb0c500c0ef5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/claims-2026-12-05.json",
+   "event_id": "claims:2026-12-05",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "6ddc5f2cdd98f1eb57d649537fa442b7f00dabc8099bf22cc4a4bdc52997933f",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-10/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-10T13:45:38Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "5973cd5ec2046d224390b623a7a1465779b37948175525f33eaac73dd097eba5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/core_cpi-2026-11.json",
+   "event_id": "core_cpi:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "bac0f7b463ca3f15fc1f3912a6627e927a4a32124bc21065c98826de94ffced6",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-10/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-10T14:15:40Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "8f3fc55a4562daa954e05a253c5e3cb84e3495de7881b8494314a614adb88e6f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "3c7432d8ad1302d372cb2c755f7a550d5b714658c682e40cb16526493461d567",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/cpi-2026-11.json",
+   "event_id": "cpi:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-10T13:30:00Z",
+   "sha256": "0c9f6dfc8a26110df75668db8ff839a0a795aa0ee20ff7d9db6994cba7595437",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-10/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-10T14:15:40Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "ffa82dbf75a1b63a82cb6493a985f00b59128675544b7909c7bff57ebe529f84",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "2aa2f946dc148f9373ef0feafb25b284df84a6c96cd7375f960188df396b175a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "c652b4741e1a6f3494d4632b9b6b4d0d7f5045a714674b3de83a090d0ad9a44c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "c9988aa7163dd0f2e56a6e4b65c6a89543eca3d141c19596d4224665f38e2fd6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "b76fd01d63252188e151662e4590fcef34c349ebfdff068a82f7e963379b5e46",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "293ccc7881a89fb39dd3c930b1c669267eede5cc9c9b118e8b0fe63e425b3945",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "d68d681ffbde9956f1ddea07cfccd894d8d6265bb2628dd0cfae613b6b708225",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-10/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-10T13:30:40Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "c8e3005e15312e9e33049fd50dbe261f6ae4d70fec9f19c6a26577bf84a684e2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "470d3748760746095a8df3d79e25f18a6d4cb65a8fca9483374e41b2e46118e8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "8a9a500fd3aa9b207a8dc38e32c25939980da38d5a3a8b70c2c7f9c323615ca3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "94992cc3bcb9333f9d1c54d8e203d602ef73f1a59b40f9d3f95ef9ab438f250d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "e9396151261694b6e21a94567fac689cfd9ea24dd28c68e5237362f7251feea4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "bd8c7e2b72653f15e095b2b4115cb1b783b88e5b04fb08b7abbac1bdfbdeaa23",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "5ae1106d84e009b71eebf117e819b4b41380ea76ba0151c9e33651629589bd0c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "66f6e76e58a33c13225a962e0b15981f5abfe52a813289480f6729becd440a94",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "7b365d3b1f9088f9e2021118c15c940f780e5df4a87b2471301321994f0c2d8e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "cc4ccb36d38ce34cab6db782c9b1f6a4456e07059eca376ecc2402791453468a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "517644f5fac6718fc5c28b5eb88a6680eefaf2dec82eeda5eb236c7f94bbd01b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-11/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-11T22:00:44Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "acaa8b181dc11418a1da477eec7be09aebbba0a8c6c0dbd551c3372c8ba9e893",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "b565d0758a7d15a209ab3a3acc211cdca7c51d553093147f74350b281c31e78a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "a13e6ecb719b219b6af569a9b9f2fe42dfb597be2b376709eb0babb3ec045788",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "9c91a63bc28e7dcb9e74430d667bdf088f9d8e53db634ea1254573519d7d4426",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "3d1f9d3ca50759360585e4e918f9f5d87c9de52eb2490923d3aef50185f5581b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "7a4b75ec4084d06923e1cb4fe10538267250fefa31d3f8d11ee3bef583772c20",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "67faa8cdb42f15c9cf126a831bfbcf1cb6bfbafa84a2de894c3eb642056fe45a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "4582242ad312e0c92dc3ade01b4ec19aadf2690f5d9a90422819b0ffc55519db",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "b34c5dacb8e5c1bdb8799ed0bfb8d893de672cc0b960fd85dad3ec18d8dfdd18",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "e79699cafb335a6417396890c6a30883bdc473d4d791af053d3ae17207568036",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "bf4b2af653217a497e02722a9ba7913f30cf8a0fb9f9dcd54d6062cf74b11c24",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-14/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-14T22:00:50Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "75a418814b5634ae2ccb8b68bf06e9750e9542c532c4bb0ca009f01524467c3d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "d535bc9312b88329b401231753da653dc32e6cc562f9848bfb0981226bb616dc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "792936ba750e59091f7bc42e4e322c7b94ee532989c65950a3abed28973eec6f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "c961287bbeefb55993a559c43876c57dd0de7d615424447ec70903c69afc20be",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "84ee1e0471744fa5b4f28e6cc1d94213a037ee9e317839651f489a4277697a74",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "dfcee4b7bfdf2528045862413c003b6dbbf0a8f0f9881de6ae72c39dad5b846e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "bf28933e3c66ba6fb75b97de3657a5f28df048a7d3c3fe8d7e160e99de801de2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "39fa31dddad75e3ab5c79ad302fe3183a0ce863cf2a353c561afbef8bd5eabca",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "41f097f042c0da0e9799d3ab0476bcb4821fa87f28dafdd8f858b12508dd7e52",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "47a176437498d0d7e692b101ba27c5317b53356c7112a5d35a4a34a8b1015420",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "48970fd8d89100ec4f63ddb2ba3451add2b9834d0be171048edaf29d6ec29fb9",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-15/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-15T22:00:51Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "3f2b00d0263950193dbeb011fb06b9f2c5e6e7f1bc3dd1cb1d86328cf917785e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "f50ae9893c27645796bb2534ae2773de2f2dae12e4b75325d531de51590f0849",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "864002ce262fbceab5b21d4d0206ad1f9efad2b6328d7611232126c0b005420d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "a58e20772c6d9910f66e144e24c31054a9181bff525a926280ed1d864c4b9d62",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "acb75dc847aaa0f9400f247c4a54bb374ff92e1bcad99f4fcf93a92aed12ddd5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "e6aa3d2174bbebfb4f97e15d946db2d4354d6cc8b2ccceba10947fc62164c9b3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "00e07148f6476ad8c74ddcd4cfb5b551429dccf62c4d60863186bc6f59b5f53d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "1f2b15adc6505d8a6dcc12979e32fbe9b2a99843c33b25631daa092d0602ce90",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/production-2026-11.json",
+   "event_id": "production:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-16T14:15:00Z",
+   "sha256": "fe59111b7f447716828b779596f9aff4292f27dc58484cdcd21c1ef5ae6ec0ad",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-16T14:30:38Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "ad577ca257a63f44c11d4f0bce2cab20d7ac9c056c058af66d4a677327767c31",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/retail-2026-11.json",
+   "event_id": "retail:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2026-12-16T13:30:00Z",
+   "sha256": "e492f5e9968d989bf6b1d75eb9cc7dfd788cba393983700d04775817adfc8ec4",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-16/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-16T13:45:39Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "d3ce6e31541da5548bc354946f0c4cfa80e22a1e05411abdeaeefbfa8713ec4d",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "c335a6c69bebb30677f958b02868a7a36b2f9299f7916b99c84dc13a66b4d775",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-16/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-16T13:30:46Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "1b3412dc4fb8958b25cbf2344ac965d84a1f0518ee8573e7a4961ff521dc22c6",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/claims-2026-12-12.json",
+   "event_id": "claims:2026-12-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "28158e31acaa98af791c1554221d5896dd4426cb0d5042a5c2377434206699d9",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-17/claims-2026-12-19.json",
+   "event_id": "claims:2026-12-19",
+   "issued_at": "2026-12-17T13:45:38Z",
+   "verified_release_at": "2026-12-24T13:30:00Z",
+   "sha256": "5664887607d07c4975ab2ac483c728709ae563e31008214f879558b308838ae2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "26373c662875e450dd0b3ca8ac4628a9c60f9e822c27bcc4ededc2a6d8f99507",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "ecc2509b4922cf6515cda90cf6279fffd46ff0a94ec826ee4670dffd5631aad7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "368264897233d6167287cb19042d6471bdcbe0083df26f1eae9b171e5cd20c73",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/housing-2026-11.json",
+   "event_id": "housing:2026-11",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2026-12-17T13:30:00Z",
+   "sha256": "e7497332aaf74050dfb72a19ed05cd1b64ba3910348779d6a66bfad4aacc5d11",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-17/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-17T13:45:38Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "a359b0140c64dbd4c04653d9e530497fe65e5d92ac7c6ba58d053ecb59e0baf4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "0c51894a94231b8bd520db2536070bbde84aa99feb6e572a2dec1aefbae8e414",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "2dee7794f6c4a157f4864c0fe562f937ce904e13b3cd69dea793e872168a7fdb",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "609159cd82afc08583e3dd6c7740d1167fcaf1d2054f95ef83666d66e65c4bce",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "7cb05ad8d0271c9a90c2272a05de3453d87fb34dabcd6695d192b935f92e8799",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "23703cfc64ce637b8fc2935bc2e7998f76c06e9a32f9922f24e07a9d721030d4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-17/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-17T13:30:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "f8b72027e08bcdb5590ef0b3af84dcf5374edbe6f551aad44721307397cd6292",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/claims-2026-12-19.json",
+   "event_id": "claims:2026-12-19",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2026-12-24T13:30:00Z",
+   "sha256": "158272086dbb59ca738b29b59f71e4630ee20f1f805c9eb2e870d01f16e98b47",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "d76ecd5433a1cbdeaea15fc8b58692398a0d34f46fef340968f258717b24e61c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "9a1cce1d5c475f6d632d44c2d87476c13b7fb1bbe9a177adc7c43889b546f3d7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "209d0b1b260e381fa2a5e138d4d099df1fb42e0c9997baf6195358b655de43dc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "a8ba132471e922e67656feb8aa8e6d918ab0cb5ebafc6b02f5393f28d02741d2",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "4a99a59fb9a7e12d755414123354fb8a1c3b4c658df745bea6b0fb3ee716f874",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "83df6995357af5c0648ded9aab6bc4154d75c0f81779a3234482b64d9cf17c9b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "1bba1cbc9ba2360b3bb302c2117799c552f925524df4e78c6d07917cfea5b1dc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "56e83f62a888328bb6f83792d7c67286c9c9c4f6dc4b5b1b0eebfd69b82d78c4",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/trade-2026-11.json",
+   "event_id": "trade:2026-11",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-07T13:30:00Z",
+   "sha256": "c82cda820693a349d670074f933773e5d02f6b802af3a9e01b30990b50b3b81a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-18/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-18T22:00:47Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "aec97ff3700f6bf5070c289acd4a139909fbadb42d4362d7b5022dfff7aa84e5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/claims-2026-12-19.json",
+   "event_id": "claims:2026-12-19",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2026-12-24T13:30:00Z",
+   "sha256": "39c578d8b2177014577b3425916a0b380a8b3562b456cf85a3428a23ea89819a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "ea926f438f4e5331acdb19740da163b4eaf0da6e4f2757536757928ad7a9f65c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "149ff0680c37a9289d703d01a85ccd2113d6965985d8c664bf71d58add03a806",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "8f2cb3367e09e66a67f193e9d367b90dfbd0e4679d07aa8dbb67fbdbe97a17ec",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "42b69650af25a51ee24b3d369cd375b3f00f5896b00ca875b8afe0c4abdb6012",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "5938daa1a787031bbee899e4475e610f36cc64d3943ca8ef18e75e83c912e985",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "d07d023c7923bf7fc305d878ce02a4759259f2432f650be0207dbb4095337635",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "360384de9398d131fa299a35cd20ce0f309be4eb554394b6e388c7a95635832c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "4a383a1ea29665a3d95f127f1fae79b7140f5df06905cad2d1b4d96943343e5e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-21/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-21T21:43:31Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "90a4ac0ae83f8e225f725ee08c1af59540b6beea6a7f9f10158aaaeb5eb55662",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/claims-2026-12-19.json",
+   "event_id": "claims:2026-12-19",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2026-12-24T13:30:00Z",
+   "sha256": "cfa46928a12f84c0e9620835343307097a0f9c4317cf639c006f873caf35a20b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "0b1dd5573cd6615c51a60394554ba3d025b8f3182a31c8a4c45cf4e37e27accf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "73d6f16764675e020796a7234806dfb0e13a9be4b73d5ad0a27c9f7bf4027f6c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "4875a32067a738741372c821d75e202a4982299d85f9579d2a812e2e982b7652",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "f260745e0531fe621ab80d194cb9a099d2134f0f518db1a0e4b0d0656891a8a5",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "44368bb22c77800281c2f00d55b5987be34a8cf5336c19f2f377227a429e3e55",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "2da9032109e8d363f0d45ab00f70992f4940982f7b776d77cfd4f8f8b7abebf8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "ee538b1d6b7685d624af8feca31a4e3a8335d7e279cda47601532f9489483b7b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "120e98706359abca7e5ca3a195bd571ac1e08525edeecbf94186f8905c97aef1",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-22/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-22T04:13:14Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "bedc2d189abf19e182c612bbea1128cfdb423ce0d49e1a26657f9d05832c4c6c",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/claims-2026-12-19.json",
+   "event_id": "claims:2026-12-19",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2026-12-24T13:30:00Z",
+   "sha256": "94cf485749c749192a25629c9692e5adea569ec7930a66322854e1ef0d1b1433",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "850719fa227df05c8696e0c37472debb53b06e1ec9c6d942c0b1608599b02384",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/core_pce-2026-11.json",
+   "event_id": "core_pce:2026-11",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "851384eea9725772063726b41ba006f7702f86eb5cf8f3d26cae838b1b070043",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-23/core_pce-2026-12.json",
+   "event_id": "core_pce:2026-12",
+   "issued_at": "2026-12-23T13:45:41Z",
+   "verified_release_at": "2027-01-28T13:30:00Z",
+   "sha256": "ecaf778cbc3de5ab3bd9c9f7c0937ba203180580fe99a179b7b772e9a19a898f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "4330958e90fad19969e144e9afed4dda1ec18d5abf3e95554aedc689e7bf9cf3",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "2e5aaaa3b67677d734e7ad48f66a91d8d11d6b58886dd6e18b2b052bb97f227a",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "5f93419a4fa9b206633c4e64d8d113869856e0e942e250772dc4982bafd31342",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/pce-2026-11.json",
+   "event_id": "pce:2026-11",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2026-12-23T13:30:00Z",
+   "sha256": "0ac03c515974e70493c6ca3992872e2b072d0b1b673a491840d86d3399c047e7",
+   "eligible": false,
+   "reason": "AFTER_RELEASE"
+  },
+  {
+   "file": "2026-12-23/pce-2026-12.json",
+   "event_id": "pce:2026-12",
+   "issued_at": "2026-12-23T13:45:41Z",
+   "verified_release_at": "2027-01-28T13:30:00Z",
+   "sha256": "899ed1162207e0cb22724c17bfdae36bd7690c9baab3207a8e4cf91df5da6d14",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "43cf7b61ce8a3d7a69a97462dd4ce8e24f3a7c881ccdedc24c970b1321a81c94",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "175118e4698c40423fb8bd29291962d69b0416f1142ac4e9dc2f5734b435c2d8",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-23/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-23T13:30:41Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "53d75a52f896a3504acc29941eb40de83962daf7b83c4832143693902af3c896",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/claims-2026-12-26.json",
+   "event_id": "claims:2026-12-26",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2026-12-31T13:30:00Z",
+   "sha256": "19154858594fa98df7571ce56736855ed78337f7720ad5c41032f7a79758b918",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/core_cpi-2026-12.json",
+   "event_id": "core_cpi:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "4b055529b7630e8e2b103d198751ee76b4e6c0ea4e38d4f27906aee72b0cea31",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/core_pce-2026-12.json",
+   "event_id": "core_pce:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-28T13:30:00Z",
+   "sha256": "89965a6c30c5e623a705c1c9246c3be4657ebbdbad7a6ea90dcab04b2e508619",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/cpi-2026-12.json",
+   "event_id": "cpi:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-13T13:30:00Z",
+   "sha256": "189e1c099aa77f31c4a7492c064198c79a469310d2add969fdf1fd829dec2e3f",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/housing-2026-12.json",
+   "event_id": "housing:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-20T13:30:00Z",
+   "sha256": "72814af74656c54e497d866a7afca8acec27dd5d567bfae32327dbf67218dd84",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/nfp-2026-12.json",
+   "event_id": "nfp:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "e2fb980a289a0bbaeebecdf509582e0d0047f7738c2dce5f732f8a13e1d3ea9b",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/pce-2026-12.json",
+   "event_id": "pce:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-28T13:30:00Z",
+   "sha256": "e939bf6e19d4092bf3e9cfea555bf3da00896f21f5704da9e8a1bdb5441335bf",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/production-2026-12.json",
+   "event_id": "production:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-15T14:15:00Z",
+   "sha256": "e88be0ed4215f1153be84bf669b19624de4d514ee2d87b87bef45cfe4190f62e",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/retail-2026-12.json",
+   "event_id": "retail:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-15T13:30:00Z",
+   "sha256": "63966627d351ace9719de6b76db839a504b48635ed0425908d30b6c9f58c08e7",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  },
+  {
+   "file": "2026-12-24/unemployment-2026-12.json",
+   "event_id": "unemployment:2026-12",
+   "issued_at": "2026-12-24T13:45:40Z",
+   "verified_release_at": "2027-01-08T13:30:00Z",
+   "sha256": "7ec91028637a44ef688aa40d213c3c9f37fcb04c9338d475027e55e1bf9e2dfc",
+   "eligible": true,
+   "reason": "ISSUED_BEFORE_RELEASE"
+  }
+ ]
+}

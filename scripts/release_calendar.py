@@ -84,37 +84,57 @@ def bea_dates(card_id, document):
         if at: out.add(at.astimezone(NY).date())
     return sorted(out)
 
+def agency_date(card_id, period, listed):
+    """Date of this event in the agency's own list, past days included; None if the list does not settle it.
+
+    Only two answers count: the scheduled date is listed, or it is gone, one single near date took its
+    place and the next event is still listed on its own day.
+    """
+    table = scheduled_date(card_id, period)
+    if not table or table in listed: return table if listed else None
+    following = scheduled_date(card_id, next_period(period)) if card_id != "claims" else None
+    near = [d for d in listed if abs((d - table).days) <= SAME_EVENT_DAYS and (not following or d < following)]
+    return near[0] if following in listed and len(near) == 1 else None
+
 def resolve(card_id, period, now, fred_date=None, bea=None, conflict=None):
     """Identity, date, instant and state of the next release of one card.
 
-    A nearby date does not prove that it is the same event. Only the agency's own list can move one
-    (RESCHEDULED): the old date is gone and the next event is still listed on its day. Any other
-    different date is RESCHEDULE_UNVERIFIED. While the official date is still ahead it stays on screen
-    and the other one is kept as alternative_date; ``guard_at`` is the earlier of the two.
-    ``conflict`` is the stored doubt of this event: a date does not stop being a doubt because its day
-    has passed. It is only settled when the source that raised it, or the agency's list, gives the official date.
+    Date in force: the agency's list if it settles the event, else the last date that list ever gave
+    (``conflict["agency_date"]``), else the yearly table. So a confirmed change outlives its source.
+    Any other announced date is only a doubt (RESCHEDULE_UNVERIFIED): while the date in force is ahead it
+    stays on screen, the other is ``alternative_date`` and ``guard_at`` is the earlier of the two.
+    ``conflict`` is what is remembered of this event. A doubt is settled only when the source that raised
+    it, or the agency's list, gives the date in force. A date the agency had confirmed and that has
+    already passed closes the forecast for good (``closed_at``): a later list may still correct the day shown.
     """
     today = now.astimezone(NY).date()
     agency, url = SOURCES.get(card_id, (None, None))
+    memory = conflict or {}
     try: fred = dt.date.fromisoformat(fred_date) if fred_date else None
     except ValueError: fred = None
-    base = scheduled_date(card_id, period)
-    listed = bea_dates(card_id, bea)
+    table, listed = scheduled_date(card_id, period), bea_dates(card_id, bea)
+    spoken = agency_date(card_id, period, listed)
+    known = dt.date.fromisoformat(memory["agency_date"]) if memory.get("agency_date") else None
+    base = spoken or known or table
+    moved = bool(table) and base != table
+    closed = parse_time(memory.get("closed_at"))
+    if known and known != table and known != base and now >= release_instant(card_id, known):
+        closed = min(filter(None, (closed, release_instant(card_id, known))))
     announced = [(d, "BEA") for d in listed if d >= today] + ([(fred, "FRED")] if fred and fred >= today else [])
     day, status, source = base, "WEEKLY_RULE" if card_id == "claims" else "OFFICIAL_SCHEDULE", agency
     replaced = alternative = None; seen_in = None
+    if moved: status, source, replaced = "RESCHEDULED", "BEA", table
     if base and not any(d == base for d, _ in announced):
         passed = now >= release_instant(card_id, base)
         near = SAME_EVENT_DAYS_WEEKLY if card_id == "claims" else SAME_EVENT_DAYS
         following = None if card_id == "claims" else scheduled_date(card_id, next_period(period))
         for other, name in announced:
+            # After a change confirmed by the agency, the old date in another source is only late news.
+            if moved and (passed or other == table): continue
             # From the next event's day on, a date belongs to the next event. Without that day in the table, only a near date counts.
             if following and other >= following: continue
             if abs((other - base).days) > near and not (passed and following): continue
-            window = [d for d in listed if abs((d - base).days) <= near and (not following or d < following)]
-            if name == "BEA" and following in listed and window == [other]:
-                day, status, source, replaced = other, "RESCHEDULED", name, base
-            elif passed: day, status, source, replaced = other, "RESCHEDULE_UNVERIFIED", name, base
+            if passed: day, status, source, replaced = other, "RESCHEDULE_UNVERIFIED", name, base
             else: status, alternative, seen_in = "RESCHEDULE_UNVERIFIED", other, name
             break
     elif not base and announced:
@@ -122,34 +142,44 @@ def resolve(card_id, period, now, fred_date=None, bea=None, conflict=None):
     if day is None:
         return {"event_id": f"{card_id}:{period}" if period else None, "release_date": None, "release_at": None, "guard_at": None,
                 "calendar_status": "NOT_ANNOUNCED", "calendar_source": None, "calendar_url": url, "release_state": "NOT_ANNOUNCED",
-                "replaced_date": None, "alternative_date": None, "alternative_source": None, "conflict": None}
+                "replaced_date": None, "alternative_date": None, "alternative_source": None, "conflict": None, "agency_date": None, "closed_at": None}
     at = release_instant(card_id, day)
-    guard = min(at, release_instant(card_id, alternative)) if alternative else at
-    stored = conflict if (conflict or {}).get("state") == "OPEN" else None
-    outcome = "OPEN" if alternative else None
-    if stored and status == "RESCHEDULED": outcome = "SETTLED_AGENCY_LIST"
-    elif stored and not alternative and base and now < release_instant(card_id, base) and base in ([fred] if stored["source"] == "FRED" else []) + listed:
+    # Once the date in force has passed, an unconfirmed later date changes the day shown, not the limit.
+    guard = min([at] + [release_instant(card_id, d) for d in (base, alternative) if d])
+    stored = memory if memory.get("state") == "OPEN" else None
+    outcome = "OPEN" if alternative or status == "RESCHEDULE_UNVERIFIED" else None
+    if stored and not outcome and base and now < release_instant(card_id, base) and (base == spoken or (stored["source"] == "FRED" and base == fred)):
         outcome = "SETTLED_OFFICIAL_DATE_CONFIRMED"
     elif stored:
         # Still open: the earliest instant ever announced keeps closing the forecast.
         outcome, status = "OPEN", "RESCHEDULE_UNVERIFIED"
         guard = min(guard, parse_time(stored["guard_at"]))
-        if not alternative and not replaced: alternative, seen_in = dt.date.fromisoformat(stored["other_dates"][0]), stored["source"]
+        if not alternative and day == base: alternative, seen_in = dt.date.fromisoformat(stored["other_dates"][0]), stored["source"]
+    if closed: guard = min(guard, closed)
     state = "SCHEDULED" if now < at else "RELEASE_DAY" if day == today else "OVERDUE"
     return {"event_id": f"{card_id}:{period}", "release_date": day.isoformat(), "release_at": iso(at), "guard_at": iso(guard),
             "calendar_status": status, "calendar_source": source, "calendar_url": url, "release_state": state,
-            "replaced_date": replaced and replaced.isoformat(), "alternative_date": alternative and alternative.isoformat(), "alternative_source": seen_in, "conflict": outcome}
+            "replaced_date": replaced and replaced.isoformat(), "alternative_date": alternative and alternative.isoformat(), "alternative_source": seen_in,
+            "conflict": outcome, "agency_date": base.isoformat() if moved or (known and base) else None, "closed_at": closed and iso(closed)}
 
 def remember_conflict(conflicts, event, now):
-    """Update the stored doubts with one resolved event. Returns True only when something changed."""
-    key, outcome, old = event.get("event_id"), event.get("conflict"), conflicts.get(event.get("event_id"))
-    if not outcome: return False
-    if outcome != "OPEN":
-        conflicts[key] = dict(old, state=outcome, settled_at=iso(now)); return True
-    dates = sorted(set((old or {}).get("other_dates", []) if (old or {}).get("state") == "OPEN" else []) | {event["alternative_date"] or event["release_date"]})
-    record = {"state": "OPEN", "official_date": (old or {}).get("official_date") or event["replaced_date"] or event["release_date"], "other_dates": dates,
-              "source": event["alternative_source"] or (old or {}).get("source") or event["calendar_source"], "guard_at": event["guard_at"], "first_seen": (old or {}).get("first_seen") or iso(now)}
-    if old == record: return False
+    """Store what must outlive its source: open doubts and dates changed by the agency. True only when something changed."""
+    key, outcome = event.get("event_id"), event.get("conflict"); old = conflicts.get(key) or {}
+    if not (outcome or old or event.get("agency_date")): return False
+    record = dict(old)
+    record["official_date"] = old.get("official_date") or event["replaced_date"] or event["release_date"]
+    for name in ("agency_date", "closed_at"):
+        if event.get(name): record[name] = event[name]
+    if outcome == "OPEN":
+        other = event["alternative_date"] or event["release_date"]
+        record.update(state="OPEN", other_dates=sorted(set(old.get("other_dates", [])) | {other}) if old.get("state") == "OPEN" else [other],
+                      source=event["alternative_source"] or old.get("source") or event["calendar_source"], guard_at=event["guard_at"])
+    elif outcome: record.update(state=outcome, settled_at=iso(now))
+    else: record.setdefault("state", "AGENCY_DATE")
+    if record == old: return False
+    record.setdefault("first_seen", iso(now))
+    step = {k: record.get(k) for k in ("state", "agency_date", "other_dates", "guard_at", "closed_at") if record.get(k)}
+    record["history"] = old.get("history", []) + [dict(step, seen=iso(now))]
     conflicts[key] = record; return True
 
 def evaluation_gate(event, issued_at, retrieved_at):

@@ -89,7 +89,7 @@ def build_book(t1, t2, t3b, daily, contract, t3c=None, t5=None):
                 obs['present']={mode for mode in ('today','mtd','fytd') if 'indiv_checks_'+mode in rec5.get('present',())}
             r['components'][cid]=[number(obs.get(mode)) if mode in obs.get('present',set()) else None for mode in ('today','mtd','fytd')]
         rows.append(r)
-    return {'schema':'treasury-book-1.0','asof':contract.get('asof'),'generated_at':contract.get('generated_at'),
+    return {'schema':'treasury-book-1.0','session_calendar':'reserve_bank','asof':contract.get('asof'),'generated_at':contract.get('generated_at'),
             'valid_until_utc':contract.get('valid_until_utc'),'unit':'USD_millions','source':'Daily Treasury Statement · Tables I / II / IIIB / V',
             'components':[{'side':s,'id':cid,'en':en,'es':es} for s,cid,en,es in COMPONENTS],
             'legacy_thresholds':{'source_commit':'dbab8541068e5ae1b35607b138822488f6b684c9','series':'daily_ntf',

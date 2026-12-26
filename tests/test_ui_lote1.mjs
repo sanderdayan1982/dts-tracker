@@ -82,3 +82,7 @@ test('missing sessions and lack of data are said in words',()=>{
   const full=pulseHTML({...base,indicators:[{...x,official_check:{...x.official_check,daily_cash_change:22.46,gap_bn:.65,prior_gap_bn:4.67,sessions_missing:0}}]},[],'en',now);
   assert.match(full,/Gap statement − cash: \+0\.7 USD bn \(\+4\.7 a year ago\)/);
 });
+test('the highlighted release shows no figure once its estimate is closed',async()=>{
+  const {readFile}=await import('node:fs/promises');const src=await readFile(new URL('../assets/app.mjs',import.meta.url),'utf8');
+  assert.match(src,/shown=estimateClosed\(next,now\)\?null:f/);assert.match(src,/\$\{n\(shown\?\.point\)\}/);
+});

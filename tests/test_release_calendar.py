@@ -89,9 +89,9 @@ class ArchiveTests(unittest.TestCase):
         for now in (at, at + dt.timedelta(seconds=40), at + dt.timedelta(days=3)): self.assertIsNone(m.archive_snapshot(self.card(now), now))
         # The run started before the release but finished after it: the clock that counts is the writing one.
         self.assertIsNone(m.archive_snapshot(self.card(before), at))
-    def test_unsure_dates_are_kept_but_never_scored(self):
+    def test_unsure_dates_close_at_the_earliest_limit(self):
         now = dt.datetime(2027, 1, 11, 12, tzinfo=U)
-        self.assertEqual(m.archive_snapshot(self.card(now, "2027-01-15"), now)["evaluation"], {"eligible": False, "reason": "DATE_NOT_VERIFIED", "calendar_confirmed": False})
+        self.assertIsNone(m.archive_snapshot(self.card(now, "2027-01-15"), now))      # the official day has passed
         self.assertEqual(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 5, tzinfo=U))["evaluation"]["eligible"], True)
         self.assertIsNone(m.archive_snapshot(self.card(NOW, "2027-01-06"), dt.datetime(2027, 1, 7, tzinfo=U)))
         self.assertEqual(m.archive_snapshot(dict(self.card(NOW), source_retrieved_at=None), NOW)["evaluation"]["reason"], "SOURCE_TIME_UNKNOWN")
@@ -125,18 +125,75 @@ class ConflictMemoryTests(unittest.TestCase):
         self.assertEqual((store["nfp:2026-12"]["guard_at"], store["nfp:2026-12"]["other_dates"]), ("2027-01-07T13:30:00Z", ["2027-01-07", "2027-01-12"]))
         self.assertEqual(self.run_day(self.AT(8, 10), "2027-01-12", store)[2][1], "AFTER_RELEASE")
 
+class AgencyDateTests(unittest.TestCase):
+    """The trade release of 7 January is moved by BEA. The change must outlive the list that announced it."""
+    N = "U.S. International Trade in Goods and Services"
+    def run_day(self, day, dates, store, fred=None, hour=14):
+        now = dt.datetime(2027, 1, day, hour, tzinfo=U)
+        bea = {self.N: {"release_dates": [f"{d}T13:30:00+00:00" for d in dates]}} if dates else None
+        e = c.resolve("trade", "2026-11", now, fred, bea, store.get("trade:2026-11")); c.remember_conflict(store, e, now)
+        return e["release_date"], e["guard_at"][:10], c.evaluation_gate(e, now, "2027-01-02T00:00:00Z")[0]
+    def test_earlier_date_stays_closed_without_the_source(self):
+        store = {}
+        self.assertEqual(self.run_day(4, ["2027-01-05", "2027-02-04"], store), ("2027-01-05", "2027-01-05", True))
+        self.assertFalse(self.run_day(5, ["2027-01-05", "2027-02-04"], store)[2])
+        for dates, fred in ((None, None), ([], "2027-01-07"), (["2027-02-04"], None), (["2027-01-05", "2027-02-04"], "2027-01-12"), (["2027-01-07", "2027-02-04"], None)):
+            self.assertEqual(self.run_day(6, dates, store, fred)[1:], ("2027-01-05", False), (dates, fred))
+        self.assertEqual(len(store["trade:2026-11"]["history"]) >= 1, True)
+    def test_a_passed_day_in_the_list_still_counts_without_memory(self):
+        self.assertEqual(self.run_day(6, ["2027-01-05", "2027-02-04"], {}), ("2027-01-05", "2027-01-05", False))
+    def test_later_date_and_a_second_change_before_the_day(self):
+        store = {}; self.run_day(4, ["2027-01-12", "2027-02-04"], store)
+        self.assertEqual(self.run_day(8, None, store), ("2027-01-12", "2027-01-12", True))
+        self.assertEqual(self.run_day(9, ["2027-01-14", "2027-02-04"], store), ("2027-01-14", "2027-01-14", True))
+        self.assertEqual(self.run_day(13, None, store), ("2027-01-14", "2027-01-14", True))
+        self.assertEqual([x["agency_date"] for x in store["trade:2026-11"]["history"]], ["2027-01-12", "2027-01-14"])
+        store = {}; self.run_day(4, ["2027-01-12", "2027-02-04"], store)                     # moved and put back in time
+        self.assertEqual(self.run_day(5, ["2027-01-07", "2027-02-04"], store), ("2027-01-07", "2027-01-07", True))
+        self.assertEqual(self.run_day(6, None, store), ("2027-01-07", "2027-01-07", True))
+    def test_an_unconfirmed_later_date_does_not_reopen_the_card(self):
+        self.assertEqual(self.run_day(9, None, {}, "2027-01-17"), ("2027-01-17", "2027-01-07", False))
+    def test_random_calendars_never_leak(self):
+        import random
+        rnd = random.Random(7)
+        for _ in range(300):
+            truth, store, out = 7, {}, None
+            for step in range(4, 60):
+                now = dt.datetime(2027, 1, 1, 2, tzinfo=U) + dt.timedelta(hours=8 * step)
+                if out is None and now >= dt.datetime(2027, 1, truth, 13, 30, tzinfo=U): out = truth
+                fresh = out is None and rnd.random() < .1
+                if fresh:
+                    new = rnd.randint(4, 20); fresh = new > now.day + 1 and c.business_day(dt.date(2027, 1, new)); truth = new if fresh else truth
+                dates = [f"2027-01-{truth:02d}", "2027-02-04"] if fresh or rnd.random() < .5 else None
+                fred = rnd.choice([None, "2027-01-07", f"2027-01-{rnd.randint(1, 31):02d}"])
+                bea = {self.N: {"release_dates": [f"{d}T13:30:00+00:00" for d in dates]}} if dates else None
+                e = c.resolve("trade", "2026-11", now, fred, bea, store.get("trade:2026-11")); c.remember_conflict(store, e, now)
+                if out: self.assertGreaterEqual(now, c.parse_time(e["guard_at"]))
+
 class ScoreboardDoorTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1] / "data" / "forecast_archive"
+    def test_the_closed_list_matches_an_independent_review(self):
+        import forecast_archive, json
+        doc = json.loads((self.ROOT / "reviewed.json").read_text())
+        self.assertEqual(doc["snapshots"], forecast_archive.review_legacy(self.ROOT))
+        self.assertEqual((doc["count"], doc["eligible"]), (len(doc["snapshots"]), len(doc["snapshots"]) - 12))
+        self.assertLessEqual({s for *_, s in forecast_archive.audit(self.ROOT)}, {"SCORABLE", "EXCLUDED", "CALENDAR_PENDING"})
     def test_excluded_and_ineligible_snapshots_never_come_out(self):
         import forecast_archive, json, tempfile
         real = forecast_archive.scorable(Path(__file__).resolve().parents[1] / "data" / "forecast_archive")
         names = {n for n, _ in real}; self.assertNotIn("2026-12-04/nfp-2026-11.json", names); self.assertIn("2026-12-03/nfp-2026-11.json", names)
         with tempfile.TemporaryDirectory() as d:
-            root = Path(d); (root / "2027-01-07").mkdir()
-            for name, ok in (("a", True), ("b", False)): (root / "2027-01-07" / f"{name}.json").write_text(json.dumps({"issued_at": "2027-01-07T00:00:00Z", "evaluation": {"eligible": ok}}))
-            (root / "2027-01-07" / "old.json").write_text(json.dumps({"issued_at": "2027-01-07T00:00:00Z"}))
+            root = Path(d); (root / "2027-01-07").mkdir(); card = {"id": "nfp", "reference_period": "2026-12", "guard_at": "2027-01-08T13:30:00Z"}
+            for name, ok in (("a", True), ("b", False)): (root / "2027-01-07" / f"{name}.json").write_text(json.dumps({"issued_at": "2027-01-07T00:00:00Z", "event_id": "nfp:2026-12", "release_at": "2027-01-08T13:30:00Z", "card": card, "evaluation": {"eligible": ok, "calendar_confirmed": True}}))
+            base = json.loads((root / "2027-01-07" / "a.json").read_text())
+            for name, change in (("doubt", {"evaluation": {"eligible": True, "calendar_confirmed": False}}), ("late", {"issued_at": "2027-01-08T14:00:00Z"}), ("other", {"event_id": "cpi:2026-12"})): (root / "2027-01-07" / f"{name}.json").write_text(json.dumps({**base, **change}))
+            (root / "2027-01-07" / "old.json").write_text(json.dumps({"issued_at": "2026-12-25T12:00:00Z", "release_at": "2026-12-04T13:30:00Z"}))
             with self.assertRaises(FileNotFoundError): forecast_archive.scorable(root)
-            (root / "exclusions.json").write_text(json.dumps({"checked": "2026-12-26", "excluded": []}))
+            (root / "reviewed.json").write_text(json.dumps({"snapshots": [{"file": "2027-01-07/gone.json", "sha256": "x", "eligible": True}]}))
             self.assertEqual([n for n, _ in forecast_archive.scorable(root)], ["2027-01-07/a.json"])
+            self.assertEqual({n[11:-5]: s for n, _, s in forecast_archive.audit(root)}, {"a": "SCORABLE", "b": "EXCLUDED", "doubt": "CALENDAR_PENDING", "late": "EXCLUDED", "other": "UNREVIEWED", "old": "UNREVIEWED", "gone": "FILE_MISSING"})
+            (root / "reviewed.json").write_text(json.dumps({"snapshots": [{"file": "2027-01-07/old.json", "sha256": "x", "eligible": True}]}))
+            self.assertIn("FILE_CHANGED", [s for *_, s in forecast_archive.audit(root)])
 
 class CardClockTests(unittest.TestCase):
     def test_one_release_does_not_shorten_the_others(self):

@@ -135,29 +135,38 @@ def value(row, parts, mode):
     vals = [_value(row, p, mode) for p in parts]
     return sum(vals) if vals and all(finite(v) for v in vals) else None
 
-def missing_sessions(rows):
-    """Business days with no DTS row at all, between the first and the last session. A lost row is not an empty line."""
+def unique_sessions(rows):
+    """One row per day, in order. An exact copy is dropped; two different rows for one day are both dropped, so the day counts as lost."""
+    days = {}
+    for r in rows: days.setdefault(r["d"], []).append(r)
+    return [days[d][0] for d in sorted(days) if all(r == days[d][0] for r in days[d])]
+
+def missing_sessions(rows, since=None, sessions="federal"):
+    """Business days with no DTS row at all, up to the last session. A lost row is not an empty line.
+    ``since`` is the first day a comparison needs: a book that starts later has lost those sessions too.
+    ``sessions``: the real book declares "reserve_bank", because the DTS is open on the Friday before a Saturday holiday (3 July 2026)."""
     if not rows: return []
-    have = {r["d"] for r in rows}; d, end, out = dt.date.fromisoformat(rows[0]["d"]), dt.date.fromisoformat(rows[-1]["d"]), []
+    have = {r["d"] for r in rows}; d, end, out = dt.date.fromisoformat(min(filter(None, (rows[0]["d"], since)))), dt.date.fromisoformat(rows[-1]["d"]), []
     while d <= end:
-        if business_day(d) and d.isoformat() not in have: out.append(d.isoformat())
+        if business_day(d, sessions) and d.isoformat() not in have: out.append(d.isoformat())
         d += dt.timedelta(days=1)
     return out
 
-def official_check(rows, parts, line, mts, gaps=()):
+def official_check(rows, parts, line, mts, sessions="federal"):
     """MTS figure next to our daily cash over the same months. Ours is None if a month is partial or any session of either year is lost."""
     if not line: return None
     start, through = mts["fiscal_year_start"], mts["through"]
+    span = lambda shift: [f"{int(k[:4]) - shift}{k[4:]}" for k in (start, through)]
+    lost = [d for d in missing_sessions(rows, span(1)[0] + "-01", sessions) if any(lo <= d[:7] <= hi for lo, hi in (span(0), span(1)))]
     def cash(shift):
-        lo, hi = (f"{int(k[:4]) - shift}{k[4:]}" for k in (start, through))
-        first = rows[0]["d"]
-        if first[:7] > lo or (first[:7] == lo and first[8:] > "05") or rows[-1]["d"][:7] <= hi or any(lo <= d[:7] <= hi for d in gaps): return None
+        lo, hi = span(shift)
+        if rows[-1]["d"][:7] <= hi or any(lo <= d[:7] <= hi for d in lost): return None
         vals = [value(r, parts, "today") for r in rows if lo <= r["d"][:7] <= hi]
         return sum(vals) / 1000 if vals and all(finite(v) for v in vals) else None
     cur, old = cash(0), cash(1)
     keys = [start, through] if start != through else [start]
     return {"source": "Monthly Treasury Statement, Table 4", "period_en": month_names(keys, "en").replace(", ", "-"), "period_es": month_names(keys, "es").replace(", ", "-"),
-            **line, "sessions_missing": len([d for d in gaps if any(f"{int(start[:4]) - k}{start[4:]}" <= d[:7] <= f"{int(through[:4]) - k}{through[4:]}" for k in (0, 1))]),
+            **line, "sessions_missing": len(lost),
             # Statement minus our cash, USD bn. A gap that moves between years is what separates the two growth rates.
             "gap_bn": round(line["current_bn"] - cur, 2) if finite(cur) else None, "prior_gap_bn": round(line["prior_bn"] - old, 2) if finite(old) else None,
             "daily_cash_change": round(100 * (cur / old - 1), 2) if finite(cur) and finite(old) and old > 0 else None}
@@ -247,7 +256,7 @@ def fmt_change(x, lang="es"):
     return (text.replace(".", ",") if lang == "es" else text) + window
 
 def build_pulse(book, cpi_obs=None, now=None, mts=None):
-    rows = (book or {}).get("rows", [])
+    rows = unique_sessions((book or {}).get("rows", []))
     out = {"schema": "fiscal-pulse-1.0", "asof": (book or {}).get("asof"), "generated_at": iso(now) if now else None,
            "valid_until_utc": (book or {}).get("valid_until_utc"), "unit": "USD_billions",
            "method": "Official DTS MTD/FYTD amounts compared with the same session number of the previous year; reading of direction, not a forecast of the release figure.",
@@ -255,7 +264,10 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
     if not rows: return out
     i = len(rows) - 1; last = rows[i]
     fy_key = lambda r: r["fy"]; mo_key = lambda r: r["d"][:7]
-    gaps = missing_sessions(rows)
+    sessions = (book or {}).get("session_calendar", "federal")
+    # First day any comparison needs: the previous fiscal year, and 24 months for the monthly bars.
+    base_start = f"{last['fy'] - 2}-10-01"
+    gaps = missing_sessions(rows, min(base_start, f"{int(last['d'][:4]) - 2}{last['d'][4:7]}-01"), sessions)
     n_fy = session_index(rows, i, fy_key, gaps); n_mo = session_index(rows, i, mo_key, gaps)
     prior_fy = same_session(rows, last["fy"] - 1, fy_key, n_fy, gaps)
     y, m = int(last["d"][:4]), last["d"][5:7]
@@ -275,9 +287,8 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
         m_cur, m_old, m_chg = compare_parts(last, prior_mo, spec["parts"], "mtd")
         real = f_chg - inflation if spec.get("real") and finite(f_chg) and finite(inflation) else None
         state = classify(spec, real if real is not None else f_chg)
-        base_start = next((r["d"] for r in rows if r["fy"] == last["fy"] - 1), None)
         base_end = prior_fy and prior_fy["d"]
-        events = [ev for ev in BASE_EVENTS if spec["id"] in ev["affects"] and base_start and base_end
+        events = [ev for ev in BASE_EVENTS if spec["id"] in ev["affects"] and base_end
                   and ev["start"] <= base_end and ev["end"] >= base_start]
         monthly = monthly_yoy(rows, spec["parts"], net, events=[ev for ev in BASE_EVENTS if spec["id"] in ev["affects"]], gaps=gaps)
         clean = [m for m in monthly if m["change"] is not None and not m["partial"] and not m["base_event"]][-3:]
@@ -342,7 +353,7 @@ def build_pulse(book, cpi_obs=None, now=None, mts=None):
             "reading_en": lead[1] + (text[1] if incomplete else "NO DATA" if basis is None else text[1] if state not in ("stable", "distorted") else "No material change versus last year"),
             "chart": {"current": to_bn(cur_path), "prior": to_bn(old_path)},
             "monthly": monthly, "trend3": trend3, "trend3_months": trend3_months, "year12": year12,
-            "judged_on": judged, "official_check": official_check(rows, spec["parts"], (mts or {}).get(spec["id"]), mts, gaps), "estimated": bool(spec.get("estimated")), **gross})
+            "judged_on": judged, "official_check": official_check(rows, spec["parts"], (mts or {}).get(spec["id"]), mts, sessions), "estimated": bool(spec.get("estimated")), **gross})
     # Theme verdicts: count indicators better/worse than a year ago (pressure lines are reported, not scored).
     verdicts = {}
     for theme in THEMES:
