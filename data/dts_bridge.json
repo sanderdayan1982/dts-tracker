@@ -1,7 +1,7 @@
 {
   "schema": "dts-bridge-1.0",
-  "generated_at": "2026-12-24T21:45:42Z",
-  "valid_until_utc": "2026-12-28T23:45:42Z",
+  "generated_at": "2026-12-26T13:03:36Z",
+  "valid_until_utc": "2026-12-29T15:03:36Z",
   "dts_asof": "2026-12-23",
   "vintage": "latest_revised_targets_point_in_time_dts",
   "policy": {
@@ -32,265 +32,265 @@
         "n": 72,
         "first": "2019-02",
         "last": "2026-11",
-        "mae_bridge": 99.3216273901516,
+        "mae_bridge": 99.37573925267344,
         "mae_baseline": 102.88888888888889,
-        "improvement_pct": 3.467100808707946,
-        "dm_stat": -0.5989185604075236,
-        "dm_p_one_sided": 0.2746135968968543,
+        "improvement_pct": 3.414508285738549,
+        "dm_stat": -0.5897682908858581,
+        "dm_p_one_sided": 0.277673002015717,
         "recent_n": 24,
-        "recent_improvement_pct": -0.7123043553970199,
+        "recent_improvement_pct": -0.791100404445344,
         "direction_hit_rate_vs_baseline_pct": 51.388888888888886,
         "dts_added_value": {
           "n": 72,
           "mae_ablation": 99.74608628972098,
-          "improvement_pct": 0.42553940245484423,
-          "dm_stat": -1.0472847157366683,
-          "dm_p_one_sided": 0.14748414161811085
+          "improvement_pct": 0.37128979273616247,
+          "dm_stat": -0.9124661051489724,
+          "dm_p_one_sided": 0.1807617022334359
         },
         "edge": "NONE",
-        "residual_p10": -145.55622942087223,
-        "residual_p90": 74.40837716672607
+        "residual_p10": -145.4643854354715,
+        "residual_p90": 74.23721671428683
       },
       "history": [
         {
           "period": "2023-12",
           "actual": 154.0,
-          "bridge": 180.9144,
+          "bridge": 181.3977,
           "baseline": 147.3333
         },
         {
           "period": "2024-01",
           "actual": 175.0,
-          "bridge": 176.8109,
+          "bridge": 177.0488,
           "baseline": 146.6667
         },
         {
           "period": "2024-02",
           "actual": 206.0,
-          "bridge": 178.547,
+          "bridge": 178.3627,
           "baseline": 152.0
         },
         {
           "period": "2024-03",
           "actual": 228.0,
-          "bridge": 192.1191,
+          "bridge": 191.8688,
           "baseline": 178.3333
         },
         {
           "period": "2024-04",
           "actual": 64.0,
-          "bridge": 205.3963,
+          "bridge": 205.2524,
           "baseline": 203.0
         },
         {
           "period": "2024-05",
           "actual": 78.0,
-          "bridge": 188.7363,
+          "bridge": 188.5671,
           "baseline": 166.0
         },
         {
           "period": "2024-06",
           "actual": 87.0,
-          "bridge": 162.54,
+          "bridge": 162.5603,
           "baseline": 123.3333
         },
         {
           "period": "2024-07",
           "actual": 53.0,
-          "bridge": 138.9937,
+          "bridge": 139.1528,
           "baseline": 76.3333
         },
         {
           "period": "2024-08",
           "actual": 9.0,
-          "bridge": 130.0936,
+          "bridge": 129.9843,
           "baseline": 72.6667
         },
         {
           "period": "2024-09",
           "actual": 155.0,
-          "bridge": 116.6115,
+          "bridge": 116.5691,
           "baseline": 49.6667
         },
         {
           "period": "2024-10",
           "actual": 33.0,
-          "bridge": 126.9412,
+          "bridge": 127.0499,
           "baseline": 72.3333
         },
         {
           "period": "2024-11",
           "actual": 134.0,
-          "bridge": 119.6275,
+          "bridge": 119.4698,
           "baseline": 65.6667
         },
         {
           "period": "2024-12",
           "actual": 237.0,
-          "bridge": 144.3652,
+          "bridge": 144.5447,
           "baseline": 107.3333
         },
         {
           "period": "2025-01",
           "actual": -48.0,
-          "bridge": 158.2499,
+          "bridge": 158.1942,
           "baseline": 134.6667
         },
         {
           "period": "2025-02",
           "actual": 42.0,
-          "bridge": 144.9409,
+          "bridge": 144.9198,
           "baseline": 107.6667
         },
         {
           "period": "2025-03",
           "actual": 67.0,
-          "bridge": 123.5346,
+          "bridge": 123.5271,
           "baseline": 77.0
         },
         {
           "period": "2025-04",
           "actual": 108.0,
-          "bridge": 97.9088,
+          "bridge": 98.1015,
           "baseline": 20.3333
         },
         {
           "period": "2025-05",
           "actual": 13.0,
-          "bridge": 116.95,
+          "bridge": 116.9473,
           "baseline": 72.3333
         },
         {
           "period": "2025-06",
           "actual": -20.0,
-          "bridge": 111.8388,
+          "bridge": 112.2216,
           "baseline": 62.6667
         },
         {
           "period": "2025-07",
           "actual": 64.0,
-          "bridge": 91.4729,
+          "bridge": 91.4284,
           "baseline": 33.6667
         },
         {
           "period": "2025-08",
           "actual": -70.0,
-          "bridge": 79.7162,
+          "bridge": 79.6764,
           "baseline": 19.0
         },
         {
           "period": "2025-09",
           "actual": 76.0,
-          "bridge": 67.8738,
+          "bridge": 67.8015,
           "baseline": -8.6667
         },
         {
           "period": "2025-10",
           "actual": -140.0,
-          "bridge": 78.6444,
+          "bridge": 78.5987,
           "baseline": 23.3333
         },
         {
           "period": "2025-11",
           "actual": 41.0,
-          "bridge": 38.3784,
+          "bridge": 38.3263,
           "baseline": -44.6667
         },
         {
           "period": "2025-12",
           "actual": -17.0,
-          "bridge": 55.5072,
+          "bridge": 55.4735,
           "baseline": -7.6667
         },
         {
           "period": "2026-01",
           "actual": 160.0,
-          "bridge": 31.0945,
+          "bridge": 31.0485,
           "baseline": -38.6667
         },
         {
           "period": "2026-02",
           "actual": -156.0,
-          "bridge": 93.8807,
+          "bridge": 93.8512,
           "baseline": 61.3333
         },
         {
           "period": "2026-03",
           "actual": 214.0,
-          "bridge": 56.0349,
+          "bridge": 56.0009,
           "baseline": -4.3333
         },
         {
           "period": "2026-04",
           "actual": 148.0,
-          "bridge": 99.0487,
+          "bridge": 99.0351,
           "baseline": 72.6667
         },
         {
           "period": "2026-05",
           "actual": 63.0,
-          "bridge": 101.6348,
+          "bridge": 101.6054,
           "baseline": 68.6667
         },
         {
           "period": "2026-06",
           "actual": 31.0,
-          "bridge": 151.7904,
+          "bridge": 154.6245,
           "baseline": 141.6667
         },
         {
           "period": "2026-07",
           "actual": -10.0,
-          "bridge": 107.1213,
+          "bridge": 106.6524,
           "baseline": 80.6667
         },
         {
           "period": "2026-08",
           "actual": 186.0,
-          "bridge": 73.1225,
+          "bridge": 72.1486,
           "baseline": 28.0
         },
         {
           "period": "2026-09",
           "actual": 3.0,
-          "bridge": 101.36,
+          "bridge": 99.8057,
           "baseline": 69.0
         },
         {
           "period": "2026-10",
           "actual": 144.0,
-          "bridge": 87.818,
+          "bridge": 87.9809,
           "baseline": 59.6667
         },
         {
           "period": "2026-11",
           "actual": -6.0,
-          "bridge": 120.2548,
+          "bridge": 120.6222,
           "baseline": 111.0
         }
       ],
       "reference_period": "2026-12",
       "dts_cutoff_used": "2026-12-23",
-      "dts_cutoff_scheduled": "2026-12-30",
-      "dts_sessions_missing": 4,
-      "point": 79.10395555800304,
+      "dts_cutoff_scheduled": "2027-01-06",
+      "dts_sessions_missing": 8,
+      "point": 78.69833281479757,
       "baseline": 47.0,
       "range80": [
-        -66.45227386286919,
-        153.5123327247291
+        -66.76605262067395,
+        152.9355495290844
       ],
       "coefficients": {
-        "intercept": 51.25278055095329,
+        "intercept": 50.73571838238723,
         "slopes": {
-          "baseline_3m": 0.6402297356398119,
-          "withheld_growth_surprise_pp": -1.311674004070389
+          "baseline_3m": 0.6440393568455883,
+          "withheld_growth_surprise_pp": -1.1098604307030457
         }
       },
       "feature_values": {
         "baseline_3m": 47.0,
-        "withheld_growth_surprise_pp": 1.7074536516477556
+        "withheld_growth_surprise_pp": 2.07885178667987
       },
-      "dts_contribution": -2.2396225680214186,
+      "dts_contribution": -2.3072353393323164,
       "dts_direction": "DOWN"
     },
     "claims": {

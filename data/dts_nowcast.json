@@ -3,7 +3,7 @@
   "asof": "2026-12-23",
   "expected_asof": "2026-12-23",
   "valid_until_utc": "2026-12-28T21:45:00Z",
-  "generated_at": "2026-12-24T21:45:42Z",
+  "generated_at": "2026-12-26T13:03:34Z",
   "fy": 2027,
   "bd_fy": 57,
   "bd_fy_prev": 57,
@@ -32,14 +32,14 @@
     "mad_floor_hit": true,
     "holiday_skew_20d_bd": 0,
     "bd_skew_fytd": 0,
-    "ahe_age_days": 82,
-    "ahe_stale": true,
+    "ahe_age_days": 19,
+    "ahe_stale": false,
     "series_splice_customs": true,
     "reversals": [
       "BIZ_REFUND_EFT:-1"
     ],
     "unclass_wd_pct": 2.02,
-    "warn": true,
+    "warn": false,
     "block": false
   },
   "mmt_liquidity": {
@@ -88,13 +88,12 @@
       "withheld_t2_20d_norm_yoy": 5.34,
       "withheld_t2_fytd_per_bd_yoy": 7.46,
       "withheld_t4_fytd_musd": 37111,
-      "ahe_deflator_yoy": 4.0,
-      "ahe_vintage": "2026-09",
-      "withholding_less_ahe_pp": null,
-      "emp_hours_proxy_yoy": null,
+      "ahe_deflator_yoy": 2.97,
+      "ahe_vintage": "2026-11",
+      "withholding_less_ahe_pp": 2.37,
+      "emp_hours_proxy_yoy": 2.3,
       "impulse_non_overlap_40d": -1.97,
       "flags": [
-        "ahe_vintage_stale_82d",
         "no_calibrated_consensus_info_only"
       ]
     },
