@@ -1,7 +1,7 @@
 {
   "schema": "macro-radar-1.1",
-  "generated_at": "2026-12-26T13:03:36Z",
-  "valid_until_utc": "2026-12-29T15:03:36Z",
+  "generated_at": "2026-12-26T14:21:35Z",
+  "valid_until_utc": "2026-12-29T16:21:35Z",
   "validity_contract": "PER_CARD: a forecast is active only before its own forecast_valid_until; valid_until_utc covers the file as a whole",
   "mode": "live_fetch",
   "cards": [
@@ -13,7 +13,7 @@
       "unit": "thousand_jobs",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "4236ee020b712f1694dddc5f55811f027272f65e9f8f57b865a149320f4e03f9",
       "release_date": "2027-01-08",
       "release_at": "2027-01-08T13:30:00Z",
@@ -212,6 +212,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -259,7 +261,7 @@
         }
       },
       "primary_estimate": "STATISTICAL",
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "unemployment",
@@ -269,7 +271,7 @@
       "unit": "percent",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "b99f3539a701ab5a910182a729557bcff3e76041ad98a550c150615ec20115b8",
       "release_date": "2027-01-08",
       "release_at": "2027-01-08T13:30:00Z",
@@ -469,6 +471,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -480,7 +484,7 @@
         "mae": 0.08000000000000013,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "claims",
@@ -490,7 +494,7 @@
       "unit": "thousand_claims",
       "frequency": "weekly",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "1995de307bfbf29296b300d4ebb7fde9327f99c0bf6a25f288c857f4cf4546ec",
       "release_date": "2026-12-31",
       "release_at": "2026-12-31T13:30:00Z",
@@ -690,6 +694,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -737,7 +743,7 @@
         }
       },
       "primary_estimate": "STATISTICAL",
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "retail",
@@ -747,7 +753,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/RSAFS",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "b9096ae76a50b3a2e7263922304fd817bb33c30c25d2d7006fa7e3d4a65c83e7",
       "release_date": "2027-01-15",
       "release_at": "2027-01-15T13:30:00Z",
@@ -945,6 +951,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "DEMONSTRATED",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -992,7 +1000,7 @@
         }
       },
       "primary_estimate": "STATISTICAL",
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "cpi",
@@ -1002,7 +1010,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "adb444a49f5b999210940791f26fb7019144262f3902ba48d28648c2689804a0",
       "release_date": "2027-01-13",
       "release_at": "2027-01-13T13:30:00Z",
@@ -1202,6 +1210,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -1213,7 +1223,7 @@
         "mae": 0.21938477094561623,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "core_cpi",
@@ -1223,7 +1233,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "7b087c15be8d554901c3058e59025a5ea41d4c739f8e36f3c5c383b40794add9",
       "release_date": "2027-01-13",
       "release_at": "2027-01-13T13:30:00Z",
@@ -1422,6 +1432,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "DEMONSTRATED",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -1433,7 +1445,7 @@
         "mae": 0.08452940653945343,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "pce",
@@ -1443,7 +1455,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "89aae7ec970e1cd5645ebde15ae0ed39735accd8ab50063f11792e24e9b488fe",
       "release_date": "2027-01-28",
       "release_at": "2027-01-28T13:30:00Z",
@@ -1642,6 +1654,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -1653,7 +1667,7 @@
         "mae": 0.12197485002783774,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "core_pce",
@@ -1663,7 +1677,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "0dd7b6ce91c2c86922c2b5976c54abd567c17ba001394f965954cc935d348d32",
       "release_date": "2027-01-28",
       "release_at": "2027-01-28T13:30:00Z",
@@ -1862,6 +1876,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -1873,7 +1889,7 @@
         "mae": 0.07328683762072123,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "production",
@@ -1883,7 +1899,7 @@
       "unit": "percent_mom",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/INDPRO",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "a63d73d4cbbe9801a01f2907fceca85793bafaf4102c686eb942bd0aad6a5629",
       "release_date": "2027-01-15",
       "release_at": "2027-01-15T14:15:00Z",
@@ -2081,6 +2097,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "DEMONSTRATED",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -2092,7 +2110,7 @@
         "mae": 0.31748473054620885,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "housing",
@@ -2102,7 +2120,7 @@
       "unit": "thousand_homes_saar",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/HOUST",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "619d1e4de49c4e6e8543b0d6256969e2755c0932b8e7eca2c331a68708e9daa1",
       "release_date": "2027-01-20",
       "release_at": "2027-01-20T13:30:00Z",
@@ -2301,6 +2319,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -2312,7 +2332,7 @@
         "mae": 92.93333333333334,
         "estimated": true
       },
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     },
     {
       "id": "trade",
@@ -2322,7 +2342,7 @@
       "unit": "usd_billions",
       "frequency": "monthly",
       "source_url": "https://fred.stlouisfed.org/series/BOPGSTB",
-      "source_retrieved_at": "2026-12-26T13:03:36Z",
+      "source_retrieved_at": "2026-12-26T14:21:35Z",
       "source_sha256": "87d776f40ead64d5cd036d9faaaada5837e8534d0715fb438339a426054eb222",
       "release_date": "2027-01-07",
       "release_at": "2027-01-07T13:30:00Z",
@@ -2522,6 +2542,8 @@
       "alternative_date": null,
       "alternative_source": null,
       "conflict": null,
+      "agency_date": null,
+      "closed_at": null,
       "edge": "NONE",
       "published_estimate": {
         "model": "STATISTICAL",
@@ -2569,7 +2591,7 @@
         }
       },
       "primary_estimate": "STATISTICAL",
-      "forecast_valid_until": "2026-12-29T15:03:36Z"
+      "forecast_valid_until": "2026-12-29T16:21:35Z"
     }
   ],
   "context": [
