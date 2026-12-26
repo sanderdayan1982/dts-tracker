@@ -84,5 +84,5 @@ test('missing sessions and lack of data are said in words',()=>{
 });
 test('the highlighted release shows no figure once its estimate is closed',async()=>{
   const {readFile}=await import('node:fs/promises');const src=await readFile(new URL('../assets/app.mjs',import.meta.url),'utf8');
-  assert.match(src,/shown=estimateClosed\(next,now\)\?null:f/);assert.match(src,/\$\{n\(shown\?\.point\)\}/);
+  assert.match(src,/shown=estimateClosed\(next,now\)\?null:f/);assert.match(src,/f&&!shown\?e\(t\('closedShort'\)\)/);
 });
