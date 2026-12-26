@@ -1,0 +1,77 @@
+import datetime as dt, sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from build_dts_nowcast import automatic_ahe, organize_tax_refunds, match_canonical
+from fiscal_pulse import build_pulse, month_names
+from institutional_core import business_day
+from treasury_book import build_book
+
+NOW = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc)
+CPI = [{"date": "2025-11-01", "value": 100.0}, {"date": "2026-11-01", "value": 103.0}]
+
+def book(amount, start="2024-10-01", end="2026-12-23"):
+    """amount(component, day) -> USD millions of that session."""
+    rows, cum, d = [], {}, dt.date.fromisoformat(start)
+    names = ("WITHHELD_FICA", "INDIV_REFUNDS_EFT", "INDIV_REFUNDS_CHECKS", "CUSTOMS_DUTIES", "CBP_WD", "CORP_INCOME", "TSP_DEP")
+    while d <= dt.date.fromisoformat(end):
+        if business_day(d):
+            fy, comp = d.year + (d.month >= 10), {}
+            for n in names:
+                v = amount(n, d)
+                for k in ((n, fy), (n, d.strftime("%Y-%m"))): cum[k] = cum.get(k, 0) + v
+                comp[n] = [v, cum[n, d.strftime("%Y-%m")], cum[n, fy]]
+            rows.append({"d": d.isoformat(), "fy": fy, "components": comp, "periods": {k: {"I": 10.0, "R": 5.0} for k in ("today", "mtd", "fytd")}})
+        d += dt.timedelta(days=1)
+    return {"rows": rows, "asof": end, "valid_until_utc": "2026-12-29T21:45:00Z"}
+
+def item(pulse, key): return next(x for x in pulse["indicators"] if x["id"] == key)
+
+class Lote1Pulse(unittest.TestCase):
+    def test_refunds_count_eft_and_checks(self):
+        late = lambda n, d: {"INDIV_REFUNDS_EFT": 90, "INDIV_REFUNDS_CHECKS": 10}.get(n, 100) if d >= dt.date(2026, 10, 1) else {"INDIV_REFUNDS_EFT": 50, "INDIV_REFUNDS_CHECKS": 50}.get(n, 100)
+        self.assertAlmostEqual(item(build_pulse(book(late), CPI, NOW), "refunds")["fytd"]["change"], 0.0)   # only the channel moved
+    def test_customs_are_net_and_estimated_with_gross_visible(self):
+        f = lambda n, d: (30 if d >= dt.date(2026, 5, 1) else 0) if n == "CBP_WD" else 100
+        x = item(build_pulse(book(f), CPI, NOW), "customs")
+        self.assertAlmostEqual(x["fytd"]["change"], -30.0, places=1); self.assertTrue(x["estimated"])
+        self.assertAlmostEqual(x["gross"]["change"], 0.0, places=1); self.assertGreater(x["paid_back"]["current_bn"], 0)
+        self.assertIn("EST", build_pulse(book(f), CPI, NOW)["verdicts"]["trade"]["summary_en"])
+    def test_missing_payback_line_gives_no_data(self):
+        bk = book(lambda n, d: 100); bk["rows"][-1]["components"].pop("CBP_WD")
+        self.assertIsNone(item(build_pulse(bk, CPI, NOW), "customs")["fytd"]["change"])
+    def test_quarterly_tax_uses_twelve_months(self):
+        # Same yearly amount; one 2025 due date was paid late, in October 2025.
+        def f(n, d):
+            if n != "CORP_INCOME": return 100
+            due = dt.date(d.year, d.month, 15)
+            while not business_day(due): due += dt.timedelta(days=1)
+            if d == dt.date(2025, 9, 15): return 0
+            if d == dt.date(2025, 10, 15): return 5000
+            return 5000 if d == due and d.month in (4, 6, 9, 12) else 1
+        x = item(build_pulse(book(f), [], NOW), "corporate")
+        self.assertEqual(x["judged_on"], "year12"); self.assertLess(abs(x["year12"]), 3); self.assertEqual(x["state"], "stable")
+        self.assertLess(x["fytd"]["change"], -20)     # the cumulative reading would have said the opposite
+    def test_months_are_named_in_both_languages(self):
+        s = build_pulse(book(lambda n, d: 100), CPI, NOW)["verdicts"]["consumption"]
+        self.assertIn("Jul, Aug, Sep 2026", s["summary_en"]); self.assertNotIn("meses", s["summary_en"]); self.assertIn("jul, ago, sep 2026", s["summary_es"])
+        self.assertEqual(month_names(["2025-12", "2026-01"], "en"), "Dec 2025, Jan 2026")
+    def test_one_tiny_month_cannot_decide(self):
+        f = lambda n, d: 1 if n == "TSP_DEP" and (d.year, d.month) == (2025, 7) else 100
+        self.assertLess(item(build_pulse(book(f), CPI, NOW), "tsp_in")["trend3"], 60)
+    def test_no_automatic_yield_direction(self):
+        for x in build_pulse(book(lambda n, d: 100), CPI, NOW)["indicators"]:
+            self.assertNotRegex(x["reading_en"] + x["note_en"], "pressure on yields|fiscal pressure")
+    def test_table_v_reaches_the_book(self):
+        day = "2026-12-23"
+        rows = [{"record_date": day, "tax_refund_type": "Taxes - Individual Tax Refunds (Checks)", "tax_refund_today_amt": "5", "tax_refund_mtd_amt": "50", "tax_refund_fytd_amt": "500"}]
+        r = build_book({day: {}}, {}, {}, {}, {"asof": day}, None, organize_tax_refunds(rows))["rows"][0]
+        self.assertEqual(r["components"]["INDIV_REFUNDS_CHECKS"], [5, 50, 500])
+        self.assertEqual(build_book({day: {}}, {}, {}, {}, {"asof": day})["rows"][0]["components"]["INDIV_REFUNDS_CHECKS"], [None, None, None])
+        self.assertEqual(match_canonical("Withdrawals", "DHS - Customs & Border Protection (CBP)"), ["CBP_WD"])
+    def test_hourly_earnings_are_automatic(self):
+        src = {"observations": [{"date": "2025-11-01", "value": 37.0}, {"date": "2026-11-01", "value": 38.1}]}
+        yoy, vintage, released = automatic_ahe(src)
+        self.assertAlmostEqual(yoy, 2.97, places=2); self.assertEqual((vintage, released), ("2026-11", "2026-12-04"))
+        self.assertIsNone(automatic_ahe({"observations": []}))
+
+if __name__ == "__main__": unittest.main()

@@ -1,0 +1,112 @@
+"""One official release calendar for the radar, the consensus match and the DTS bridge.
+
+An event is a series plus its reference period (``nfp:2026-12``), never a bare date.
+Order of evidence for the date of one event:
+  1. The agency's own 2027 schedule (table below), keyed by reference period.
+  2. A later correction from the BEA release file or from FRED's "Next Release Date".
+  3. For weekly claims, the DOL rule: Thursday, or the previous business day on a holiday.
+  4. With no schedule for that period, a future date from BEA or FRED.
+A date that has already passed is never offered as the next release. If the figure is
+still missing the event is OVERDUE; if nobody has announced a date it is NOT_ANNOUNCED.
+"""
+from __future__ import annotations
+import datetime as dt
+from zoneinfo import ZoneInfo
+from institutional_core import business_day, iso, parse_time
+
+NY = ZoneInfo("America/New_York")
+BEA_URL = "https://apps.bea.gov/API/signup/release_dates.json"
+# Official release clock (New York). BLS, BEA, Census and DOL: 08:30. Fed G.17: 09:15.
+RELEASE_TIME_ET = {"production": (9, 15)}
+DEFAULT_TIME_ET = (8, 30)
+
+def _year(first_period, dates):
+    """Consecutive reference months, starting at first_period, for ISO release dates."""
+    y, m = int(first_period[:4]), int(first_period[5:7]); out = {}
+    for d in dates.split():
+        out[f"{y:04d}-{m:02d}"] = d; m += 1
+        if m > 12: y, m = y + 1, 1
+    return out
+
+# Checked on 2026-12-26. BLS dates: BLS 2027 schedule, cross-checked in two independent calendars.
+# Census, BEA and Federal Reserve dates: read on each agency's own page.
+_EMPLOYMENT = _year("2026-12", "2027-01-08 2027-02-05 2027-03-05 2027-04-02 2027-05-07 2027-06-04 2027-07-02 2027-08-06 2027-09-03 2027-10-08 2027-11-05 2027-12-03")
+_CPI = _year("2026-12", "2027-01-13 2027-02-11 2027-03-10 2027-04-13 2027-05-12 2027-06-10 2027-07-14 2027-08-11 2027-09-14 2027-10-14 2027-11-10 2027-12-10")
+_RETAIL = _year("2026-12", "2027-01-15 2027-02-17 2027-03-16 2027-04-16 2027-05-14 2027-06-16 2027-07-16 2027-08-16 2027-09-16 2027-10-15 2027-11-16 2027-12-15")
+_HOUSING = _year("2026-12", "2027-01-20 2027-02-18 2027-03-17 2027-04-20 2027-05-18 2027-06-17 2027-07-20 2027-08-17 2027-09-21 2027-10-19 2027-11-17 2027-12-16")
+_G17 = _year("2026-12", "2027-01-15 2027-02-17 2027-03-15 2027-04-15 2027-05-17 2027-06-16 2027-07-16 2027-08-17 2027-09-16 2027-10-18 2027-11-17 2027-12-16")
+_PCE = _year("2026-12", "2027-01-28 2027-02-25 2027-03-31 2027-04-29 2027-05-27 2027-06-25 2027-07-29 2027-08-25 2027-09-30 2027-10-28 2027-11-24 2027-12-22")
+_TRADE = _year("2026-11", "2027-01-07 2027-02-04 2027-03-09 2027-04-06 2027-05-05 2027-06-09 2027-07-07 2027-08-05 2027-09-08 2027-10-06 2027-11-04 2027-12-07")
+
+SCHEDULE = {"nfp": _EMPLOYMENT, "unemployment": _EMPLOYMENT, "cpi": _CPI, "core_cpi": _CPI, "retail": _RETAIL,
+            "housing": _HOUSING, "production": _G17, "pce": _PCE, "core_pce": _PCE, "trade": _TRADE}
+SOURCES = {"nfp": ("BLS", "https://www.bls.gov/schedule/2027/home.htm"), "unemployment": ("BLS", "https://www.bls.gov/schedule/2027/home.htm"),
+           "cpi": ("BLS", "https://www.bls.gov/schedule/2027/home.htm"), "core_cpi": ("BLS", "https://www.bls.gov/schedule/2027/home.htm"),
+           "claims": ("DOL", "https://www.dol.gov/ui/data.pdf"),
+           "retail": ("Census", "https://www.census.gov/economic-indicators/calendar-listview.html"),
+           "housing": ("Census", "https://www.census.gov/economic-indicators/calendar-listview.html"),
+           "production": ("Federal Reserve", "https://www.federalreserve.gov/releases/g17/release_dates.htm"),
+           "pce": ("BEA", "https://www.bea.gov/news/schedule"), "core_pce": ("BEA", "https://www.bea.gov/news/schedule"),
+           "trade": ("BEA / Census", "https://www.bea.gov/news/schedule")}
+BEA_RELEASE = {"trade": "U.S. International Trade in Goods and Services", "pce": "Personal Income and Outlays", "core_pce": "Personal Income and Outlays"}
+# Two consecutive monthly releases are never this close, so a nearer date is the same event moved.
+SAME_EVENT_DAYS = 20
+SAME_EVENT_DAYS_WEEKLY = 3
+
+def next_period(period):
+    y, m = int(period[:4]), int(period[5:7])
+    return f"{y + (m == 12):04d}-{m % 12 + 1:02d}"
+
+def claims_release(week_ending):
+    """Thursday after the Saturday that closes the week; the previous business day on a federal holiday."""
+    day = dt.date.fromisoformat(week_ending) + dt.timedelta(days=5)
+    while not business_day(day): day -= dt.timedelta(days=1)
+    return day
+
+def scheduled_date(card_id, period):
+    if not period: return None
+    if card_id == "claims": return claims_release(period)
+    raw = SCHEDULE.get(card_id, {}).get(period)
+    return dt.date.fromisoformat(raw) if raw else None
+
+def release_instant(card_id, day):
+    h, m = RELEASE_TIME_ET.get(card_id, DEFAULT_TIME_ET)
+    return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=NY).astimezone(dt.timezone.utc)
+
+def bea_dates(card_id, document):
+    """New York dates of one BEA release. An unknown layout gives an empty list, never a guess."""
+    entry = (document or {}).get(BEA_RELEASE.get(card_id, "")) if isinstance(document, dict) else None
+    raw = entry.get("release_dates") if isinstance(entry, dict) else entry
+    out = set()
+    for text in raw if isinstance(raw, list) else []:
+        at = parse_time(text)
+        if at: out.add(at.astimezone(NY).date())
+    return sorted(out)
+
+def resolve(card_id, period, now, fred_date=None, bea=None):
+    """Identity, date, instant and state of the next release of one card."""
+    today = now.astimezone(NY).date()
+    agency, url = SOURCES.get(card_id, (None, None))
+    try: fred = dt.date.fromisoformat(fred_date) if fred_date else None
+    except ValueError: fred = None
+    base = scheduled_date(card_id, period)
+    announced = [(d, "BEA") for d in bea_dates(card_id, bea) if d >= today] + ([(fred, "FRED")] if fred and fred >= today else [])
+    day, status, source = base, "WEEKLY_RULE" if card_id == "claims" else "OFFICIAL_SCHEDULE", agency
+    if base and not any(d == base for d, _ in announced):
+        near = SAME_EVENT_DAYS_WEEKLY if card_id == "claims" else SAME_EVENT_DAYS
+        following = None if card_id == "claims" else scheduled_date(card_id, next_period(period))
+        for other, name in announced:
+            moved = other != base and abs((other - base).days) <= near
+            # The date passed without the figure: any newly announced date that is not the next event is the new one.
+            late = card_id != "claims" and base < today and other != following and other < (following or dt.date.max)
+            if moved or late:
+                day, status, source = other, "RESCHEDULED", name; break
+    elif not base and announced:
+        day, source = announced[0]; status = "SOURCE_DATE"
+    if day is None:
+        return {"event_id": f"{card_id}:{period}" if period else None, "release_date": None, "release_at": None,
+                "calendar_status": "NOT_ANNOUNCED", "calendar_source": None, "calendar_url": url, "release_state": "NOT_ANNOUNCED"}
+    at = release_instant(card_id, day)
+    state = "SCHEDULED" if now < at else "RELEASE_DAY" if day == today else "OVERDUE"
+    return {"event_id": f"{card_id}:{period}", "release_date": day.isoformat(), "release_at": iso(at),
+            "calendar_status": status, "calendar_source": source, "calendar_url": url, "release_state": state}

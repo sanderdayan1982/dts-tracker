@@ -117,11 +117,17 @@ def month_add(period, k):
     return f"{y:04d}-{m:02d}"
 
 def nfp_release(period):
-    """BLS: third Friday after the week (Sun-Sat) that contains the 12th."""
+    """BLS: third Friday after the week (Sun-Sat) that contains the 12th, moved off federal holidays.
+
+    New Year week goes to the following Friday (8 Jan 2027, 8 Jan 2021); any other holiday to the previous business day.
+    """
     y, m = int(period[:4]), int(period[5:7])
     twelfth = dt.date(y, m, 12)
     saturday = twelfth + dt.timedelta(days=(5 - twelfth.weekday()) % 7)
-    return saturday + dt.timedelta(days=6 + 14)
+    friday = saturday + dt.timedelta(days=6 + 14)
+    if friday.month == 1 and not business_day(friday): return friday + dt.timedelta(days=7)
+    while not business_day(friday): friday -= dt.timedelta(days=1)
+    return friday
 
 def last_bd(period):
     y, m = int(period[:4]), int(period[5:7])

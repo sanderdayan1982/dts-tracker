@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Bilingual US Treasury cash and official macro release radar with transparent research forecasts and data quality controls.">
+<meta name="description" content="US Treasury cash and official macro release radar with transparent research forecasts and data quality controls.">
 <meta name="color-scheme" content="dark"><title>DTS Tracker · Fiscal Intelligence</title>
 <link rel="stylesheet" href="assets/dashboard.css">
 </head>
 <body>
-<header><div class="topbar"><a class="brand" href="./" aria-label="DTS Tracker"><span class="mark">DTS</span><span><strong id="brandTitle">Fiscal Intelligence</strong><small id="brandSub">US Treasury · Federal Reserve</small></span></a><div class="controls"><button id="refresh" type="button">↻ <span id="refreshText">Refresh</span></button><div class="lang" role="group" aria-label="Language"><button id="langEn" lang="en" aria-pressed="true">EN</button><button id="langEs" lang="es" aria-pressed="false">ES</button></div></div></div></header>
+<header><div class="topbar"><a class="brand" href="./" aria-label="DTS Tracker"><span class="mark">DTS</span><span><strong id="brandTitle">Fiscal Intelligence</strong><small id="brandSub">US Treasury · Federal Reserve</small></span></a><div class="controls"><button id="refresh" type="button">↻ <span id="refreshText">Refresh</span></button></div></div></header>
 <main class="container">
 <section class="intro"><div><div class="eyebrow" id="eyebrow"></div><h1 id="pageTitle"></h1><p id="pageIntro"></p></div><div class="contract" id="contract"></div></section>
 <div id="status" class="statusbar" role="status"></div>
@@ -25,7 +25,7 @@
 <label id="sourceLabel" for="consensusSource"></label><input id="consensusSource" type="text" maxlength="100" required>
 <p id="dialogError" class="error" aria-live="polite"></p><div class="dialog-actions"><button id="removeConsensus" type="button"></button><button id="cancelConsensus" type="button"></button><button id="saveConsensus" type="submit"></button></div>
 </form></dialog>
-<noscript>This dashboard needs JavaScript / Este panel necesita JavaScript.</noscript>
+<noscript>This dashboard needs JavaScript.</noscript>
 <script type="module" src="assets/app.mjs"></script>
 </body></html>
 

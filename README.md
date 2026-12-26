@@ -4,7 +4,7 @@
 
 ## Español
 
-Panel bilingüe inglés/español con diez estimaciones macro de investigación, caja diaria del Tesoro y siete indicadores oficiales de liquidez y tipos. El selector EN/ES cambia toda la interfaz y conserva la preferencia.
+Panel en inglés con diez estimaciones macro de investigación, caja diaria del Tesoro y siete indicadores oficiales de liquidez y tipos.
 
 - **Radar:** anterior, estimación, periodo, banda de error, calendario, fuente y consenso opcional.
 - **Caja del Tesoro:** identidades contables, TGA, financiación, residual de calendario y 400 días de historia.
@@ -15,7 +15,7 @@ Las estimaciones no son probabilidades de sorpresa. El consenso no se inventa. L
 
 ## English
 
-A bilingual fiscal and macro research desk. Ten official-series research estimates, Treasury cash accounting and seven Fed liquidity/rates indicators. Research estimates compare with previous observations, not with an invented market consensus. Latest-vintage historical tests do not establish first-release trading performance.
+A fiscal and macro research desk. Ten official-series research estimates, Treasury cash accounting and seven Fed liquidity/rates indicators. Research estimates compare with previous observations, not with an invented market consensus. Latest-vintage historical tests do not establish first-release trading performance.
 
 ## Run / Ejecutar
 

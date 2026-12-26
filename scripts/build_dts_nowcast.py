@@ -20,9 +20,11 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from treasury_book import build_book, debt_headroom, debt_limit_suspended
+from build_macro_radar import load_series
+from dts_bridge import nfp_release
 from argos_dts import fiscal_pulse, ntf_persistence, refund_total
 from institutional_core import (atomic_json, business_day, cash_contract, finite,
-                                lag364_stats, settlement)
+                                lag364_stats, settlement, utcnow)
 
 BASE_URL = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts"
 CAL_DAYS = 800          # Complete prior FYTD even near September; not just a 364-day window.
@@ -226,6 +228,9 @@ CANONICAL_ALIASES = {
         "INDIV_REFUNDS_EFT": [
             "Taxes - Individual Tax Refunds (EFT)",
             "Individual Tax Refunds (EFT)",
+        ],
+        "CBP_WD": [
+            "DHS - Customs & Border Protection (CBP)",
         ],
         "BIZ_REFUNDS_EFT": [
             "Taxes - Business Tax Refunds (EFT)",
@@ -608,28 +613,33 @@ def _blank_tax_refunds():
         "biz_eft_fytd": 0.0,
         "indiv_checks_today": 0.0,
         "indiv_checks_fytd": 0.0,
+        "biz_checks_mtd": 0.0,
+        "biz_eft_mtd": 0.0,
+        "indiv_checks_mtd": 0.0,
+        "indiv_eft_mtd": 0.0,
         "indiv_eft_today": 0.0,
         "indiv_eft_fytd": 0.0,
     }
 
 
 def organize_tax_refunds(rows):
-    """Table V today and FYTD. A missing amount is not added as zero."""
+    """Table V today, MTD and FYTD. A missing amount is not added as zero."""
     by_date = {}
     for r in rows or []:
         d = r.get("record_date")
         if not d:
             continue
         label = get_catg_label(r).lower()
-        today_v, _mtd_v, fytd_v = get_row_amounts(r)
+        today_v, mtd_v, fytd_v = get_row_amounts(r)
         t_v = observed(today_v)
+        m_v = observed(mtd_v)
         f_v = observed(fytd_v)
         rec = by_date.setdefault(d, _blank_tax_refunds())
         kind = "biz" if "business" in label else "indiv" if "individual" in label else None
         channel = "checks" if "check" in label else "eft" if "eft" in label else None
         if not (kind and channel):
             continue
-        for period, amount in (("today", t_v), ("fytd", f_v)):
+        for period, amount in (("today", t_v), ("mtd", m_v), ("fytd", f_v)):
             key = f"{kind}_{channel}_{period}"
             if amount is None:
                 rec[key] = None
@@ -1273,6 +1283,20 @@ def rolling_empirical_percentile(z_series, idx, window=250):
     return round((less_or_eq / len(prior_z)) * 100.0, 1)
 
 
+def automatic_ahe(source=None):
+    """(YoY %, vintage month, release date) of average hourly earnings, CES0500000003. None if not available."""
+    try:
+        if source is None:
+            source = load_series({"id": "CES0500000003"}, utcnow())
+        obs = {o["date"]: o["value"] for o in source.get("observations", [])}
+        last = max(obs)
+        prior = f"{int(last[:4]) - 1}{last[4:]}"
+        return 100 * (obs[last] / obs[prior] - 1), last[:7], nfp_release(last[:7]).isoformat()
+    except (KeyError, ValueError, ZeroDivisionError) as exc:
+        print(f"[WARN] Automatic average hourly earnings unavailable: {type(exc).__name__}")
+        return None
+
+
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1301,6 +1325,11 @@ def main():
                 slgs_window_policy_status = str(bm["slgs_window_policy_status"]).upper()
         except Exception as exc:
             print(f"[WARN] Could not parse {BENCHMARKS_PATH}: {exc}")
+
+    # Average hourly earnings come from the official series on every run; the typed file is only the fallback.
+    auto_ahe = automatic_ahe()
+    if auto_ahe:
+        ahe_deflator_yoy, ahe_vintage, ahe_release_date = auto_ahe
 
     start_dt = (datetime.date.today() - datetime.timedelta(days=CAL_DAYS)).isoformat()
     print(f"[DTS NOWCASTER v6.0] Fetching 7 DTS tables since {start_dt} ...")
@@ -2248,7 +2277,7 @@ def main():
     atomic_json(NOWCAST_PATH, nowcast_payload)
     print(f"[DTS NOWCASTER v6.0] Wrote {NOWCAST_PATH} ({NOWCAST_PATH.stat().st_size} bytes)")
 
-    atomic_json(DATA_DIR / "treasury_book.json", build_book(t1_by_date, t2_canon, t3b_by_date, daily_records, nowcast_payload, t3c_by_date), compact=True)
+    atomic_json(DATA_DIR / "treasury_book.json", build_book(t1_by_date, t2_canon, t3b_by_date, daily_records, nowcast_payload, t3c_by_date, t5_by_date), compact=True)
 
     hist_dates = all_bd_dates[-HISTORY_BD_LIMIT:]
     history_rows = []

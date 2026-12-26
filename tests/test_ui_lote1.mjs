@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {localConsensus,releaseTime,releaseClock,upcoming,estimateOf,briefLines} from '../assets/app.mjs';
+import {pulseHTML} from '../assets/pulse.mjs';
+import {copy} from '../assets/content.mjs';
+const nfp={id:'nfp',reference_period:'2026-12',unit:'thousand_jobs',release_date:'2027-01-08',release_at:'2027-01-08T13:30:00Z',forecast:{point:47,range80:[-90,190],edge:'NONE'}};
+test('typed consensus lives until the exact release instant',()=>{
+  const v={value:60,source:'desk',captured_at:'2027-01-05T10:00:00Z',reference_period:'2026-12',unit:'thousand_jobs'};
+  assert.ok(localConsensus(v,nfp,Date.parse('2027-01-08T13:29:00Z')));
+  assert.equal(localConsensus(v,nfp,Date.parse('2027-01-08T13:30:00Z')),null);
+  assert.equal(localConsensus({...v,captured_at:'2026-12-30T10:00:00Z'},nfp,Date.parse('2027-01-07T10:00:00Z')),null);
+});
+test('release clock is shown in New York and Malabo',()=>{
+  assert.equal(releaseClock(nfp),'08:30 New York · 14:30 Malabo');
+  assert.equal(releaseClock({release_date:'2027-01-08'}),'');
+});
+test('a release that has already happened is never the next one',()=>{
+  const later={id:'cpi',release_at:'2027-01-13T13:30:00Z'},none={id:'pce',release_date:null};
+  assert.deepEqual(upcoming([later,nfp,none],Date.parse('2027-01-02T00:00:00Z')).map(x=>x.id),['nfp','cpi']);
+  assert.deepEqual(upcoming([later,nfp,none],Date.parse('2027-01-08T13:31:00Z')).map(x=>x.id),['cpi']);
+  assert.ok(Number.isNaN(releaseTime(none)));
+});
+test('estimate and band belong to the same model',()=>{
+  const p={model:'DTS_BRIDGE',point:80,range80:[60,100],mae:20};
+  assert.equal(estimateOf({...nfp,published_estimate:p}),p);
+  assert.deepEqual(estimateOf(nfp).range80,[-90,190]);assert.equal(estimateOf({...nfp,forecast:null}),null);
+});
+test('the desk reading marks its own numbers as EST and claims nothing against consensus',()=>{
+  const con={value:60,reference_period:'2026-12',unit:'thousand_jobs',source:'x',captured_at:'2027-01-05T12:00:00Z',release_at:nfp.release_at};
+  const text=briefLines(null,[{...nfp,consensus:con}],'en',Date.parse('2027-01-06T00:00:00Z')).map(l=>l.text).join(' ');
+  assert.match(text,/Consensus 60 vs estimate 47 \(EST\)/);assert.match(text,/14:30 Malabo/);assert.match(text,/None is proven against market consensus/);
+  assert.doesNotMatch(text,/demonstrated edge/i);assert.doesNotMatch(Object.values(copy.en).join(' '),/more pressure|less pressure/);
+});
+test('net customs show EST, gross receipts and payments',()=>{
+  const x={id:'customs',theme:'trade',es:'a',en:'Customs net',kind:'pct',good:'none',state:'pressure_down',estimated:true,note_en:'n',reading_en:'r',monthly:[],
+    fytd:{change:-36.3,real_change:null},mtd:{change:null,sessions:4},gross:{current_bn:79.6,change:-17},paid_back:{current_bn:21.1}};
+  const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',themes:{trade:{en:'External sector',feeds_en:'x'}},verdicts:{trade:{verdict:'relief',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
+  assert.match(html,/−36\.3 % <span class="est">EST/);assert.match(html,/Received: 79\.6/);assert.match(html,/Paid out by CBP: 21\.1/);assert.match(html,/Lower amount than a year ago/);
+});
+test('the page has one language: English',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.doesNotMatch(html,/langEs|Este panel/);assert.match(html,/<html lang="en">/);
+});
+test('the large figure is the one that decided the reading',()=>{
+  const x={id:'corporate',theme:'growth',en:'Corporate',kind:'pct',good:'up',state:'stable',judged_on:'year12',year12:1.16,note_en:'n',reading_en:'r',monthly:[],fytd:{change:40.36,real_change:36.6},mtd:{change:null,sessions:4}};
+  const html=pulseHTML({status:'OK',valid_until_utc:'2027-01-09T00:00:00Z',themes:{growth:{en:'Growth',feeds_en:'GDP'}},verdicts:{growth:{verdict:'neutral',summary_en:'s'}},indicators:[x]},[],'en',Date.parse('2027-01-01T00:00:00Z'));
+  assert.match(html,/pulse-big">▲ \+1\.2 % real <span class="est">EST/);assert.match(html,/Fiscal YTD vs last year: \+40\.4 % \(not comparable\)/);
+});

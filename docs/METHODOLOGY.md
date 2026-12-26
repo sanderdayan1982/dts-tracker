@@ -80,7 +80,7 @@ No se suman series con fechas o bases distintas para fabricar una “liquidez ne
 
 `data/consensus.json` acepta entradas por identificador con `value`, `reference_period`, `unit`, `source`, `captured_at` y `release_at` UTC. Exige mismo periodo/unidad, captura anterior al anuncio y antigüedad máxima de siete días. Una comparación numérica conserva el estado de investigación; no se convierte en probabilidad.
 
-Las entradas hechas en pantalla son locales al navegador, caducan tras 24 horas o al cambiar de periodo y no modifican el archivo compartido. `data/argos_summary.json` resume las previsiones y declara `basis: research_vs_previous_not_consensus`. ARGOS debe rechazar el documento al vencer `expires`, respetar los estados por evento y no interpretar `STRONGER` como una compra de USD. El resumen con diez eventos supera normalmente 150 tokens: se prioriza conservar periodo, estado y significado.
+Las entradas hechas en pantalla son locales al navegador, duran hasta la hora exacta del dato (7 días como máximo) o hasta cambiar de periodo y no modifican el archivo compartido. `data/argos_summary.json` resume las previsiones y declara `basis: research_vs_previous_not_consensus`. ARGOS debe rechazar el documento al vencer `expires`, respetar los estados por evento y no interpretar `STRONGER` como una compra de USD. El resumen con diez eventos supera normalmente 150 tokens: se prioriza conservar periodo, estado y significado.
 
 ### Actualización y fallos
 
@@ -144,7 +144,7 @@ Los eventos `nfp`, `claims`, `retail` y `trade` incorporan `dts_driver`, calcula
 
 **Resultado inicial (2019–2026, sin pandemia).** Ningún canal demuestra valor añadido del DTS: NFP +0,4 % frente a la ablación (p 0,19); ventas +0,4 % (p 0,37); solicitudes −0,6 %; balanza −0,4 %. El puente se muestra en cada tarjeta con su aporte en unidades del dato, pero **no sustituye** la estimación publicada mientras su estado sea `NONE`.
 
-**Límites.** Los objetivos son la última versión revisada de FRED (las primeras publicaciones requieren ALFRED con clave). La estimación es `PRELIMINARY` mientras falten sesiones del DTS hasta el corte previsto. `data/bridge/dts_daily_series.json` guarda las cuatro series diarias desde 2014; el refresco diario añade solo las fechas nuevas. El flujo manual «DTS bridge — full history rebuild» reconstruye todo el historial.
+**Límites.** Los objetivos son la última versión revisada de FRED (ALFRED ofrece las primeras publicaciones sin clave; aún no se usan, quedan para el marcador). La estimación es `PRELIMINARY` mientras falten sesiones del DTS hasta el corte previsto. `data/bridge/dts_daily_series.json` guarda las cuatro series diarias desde 2014; el refresco diario añade solo las fechas nuevas. El flujo manual «DTS bridge — full history rebuild» reconstruye todo el historial.
 
 ## v7.1 — Consenso automático desde G8 RadarNews
 
@@ -177,3 +177,25 @@ Panel principal del dashboard: responde a «¿la economía va mejor o peor que h
 ## v8.1: events retirado de argos_summary; las tarjetas viven solo en macro_radar.json, consumidor IRIS
 
 El productor de `data/argos_summary.json` publica `v` 2 (una unidad por encima del contrato anterior). Las claves son `v`, `at`, `expires`, `dts`, `basis`, `probabilities` y `fiscal_pulse`.
+
+## v9 — Lote 1: arreglar lo falso (26-dic-2026)
+
+**Un solo calendario** (`scripts/release_calendar.py`). Un evento es serie + periodo (`nfp:2026-12`), no una fecha suelta. La fecha sale del calendario 2027 de cada agencia; BEA o FRED la corrigen si la mueven; las solicitudes de paro siguen la regla del DOL (jueves, o el día hábil anterior si es festivo). Una fecha pasada nunca se ofrece como próxima: `RELEASE_DAY`, `OVERDUE` o `NOT_ANNOUNCED`. Censo, BEA y Fed se leyeron en su página el 26-dic-2026. El BLS no admite lectura automática: sus fechas se cotejaron en dos calendarios independientes y en los resultados de búsqueda de su propia página. **El calendario 2028 hay que añadirlo antes de diciembre de 2027**; mientras falte, solo se usa una fecha futura de BEA o FRED.
+
+**Puente DTS.** `nfp_release` mueve la semana de Año Nuevo al viernes siguiente (8-ene-2027) y otros festivos al día hábil anterior. El corte del DTS para el NFP de diciembre pasa del 30-dic al 6-ene.
+
+**Estimación publicada** (`published_estimate`). Número, banda y error salen siempre del mismo modelo.
+
+**Pulso fiscal.**
+- Devoluciones = transferencia + cheque (Tabla V).
+- Aduanas = ingresos menos pagos de CBP, con el bruto visible. Es EST porque la línea de CBP incluye su gasto normal.
+- Sociedades y autónomos se juzgan con los últimos 12 meses: contienen cada vencimiento una vez y no les afecta un pago aplazado.
+- Los 3 meses comparables se nombran y se suman; ya no es la media de tres porcentajes.
+- Las aportaciones al TSP son ahorro, no consumo: se muestran sin puntuar.
+- Emisión, intereses y gasto no llevan dirección automática para rendimientos ni divisa. Los códigos `pressure_*`, `pressure` y `relief` se conservan por compatibilidad y significan solo importe mayor o menor.
+
+**Salario medio.** El crecimiento interanual se calcula en cada pasada con CES0500000003. `macro_benchmarks.json` queda solo como respaldo.
+
+**`edge`.** Compara con el último valor o la media de 3 meses (`edge_basis`). No dice nada sobre el consenso del mercado.
+
+**EST.** Lo lleva todo número calculado por el panel. La página se muestra solo en inglés.
