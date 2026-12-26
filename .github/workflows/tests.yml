@@ -18,5 +18,5 @@ jobs:
           python-version: '3.11'
       - name: Verify accounting and forecast contracts
         run: python -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Verify bilingual interface and expiry rules
-        run: node --test tests/test_ui.mjs
+      - name: Verify interface and expiry rules
+        run: node --test tests/test_ui.mjs tests/test_ui_lote1.mjs

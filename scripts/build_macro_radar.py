@@ -22,6 +22,8 @@ import urllib.request
 from pathlib import Path
 from argos_dts import dts_summary, attach_dts_drivers
 import dts_bridge
+import mts_check
+import release_calendar
 from fiscal_pulse import build_pulse, pulse_contract
 from institutional_core import atomic_json, cash_contract, finite, iso, parse_time, radar_valid_until, utcnow
 
@@ -115,7 +117,8 @@ def load_series(spec, now, offline=False):
         # Without it, PCE and trade fall through the 80-day clock on the next run.
         if result["next_release_date"] is None and path.exists():
             cached = json.loads(path.read_text())
-            if cached.get("next_release_date"):
+            # Only a date still ahead can be carried: a past one is not the next release.
+            if (cached.get("next_release_date") or "") >= now.astimezone(release_calendar.NY).date().isoformat():
                 result["next_release_date"] = cached["next_release_date"]
                 result["calendar_status"] = "CARRIED_FORWARD"
         atomic_json(path, result, compact=True)
@@ -198,6 +201,8 @@ def estimate(values, mode):
     return {"point":point,"range80":[point+quantile(residuals,.1),point+quantile(residuals,.9)],
             "method":choice,"selected_on_training":selected,"demoted_on_holdout":demoted,
             "edge":"DEMONSTRATED" if beats else "NONE",
+            # Measured against repeating the last value or the 3-month mean. It says nothing about market consensus.
+            "edge_basis":"VS_SIMPLE_REFERENCE_NOT_CONSENSUS",
             "validation":{"kind":"chronological_latest_vintage_holdout", "selection_n":30,"holdout_n":30,
             "mae":selected_mae,"baseline_mae":naive_mae,"ar1_holdout_mae":ar1_holdout_mae,
             "improvement_pct":100*(1-selected_mae/naive_mae) if naive_mae>0 else None,
@@ -205,13 +210,20 @@ def estimate(values, mode):
             "first_release_verified":False},
             "probability_above_consensus":None}
 
-def verified_consensus(config, target, period, unit, now):
+def verified_consensus(config, target, period, unit, now, event=None):
+    """The entry dies at the earliest of its own hour and the official one; a different release day blocks it."""
     entry=config.get(target,{})
     captured=parse_time(entry.get("captured_at")); release=parse_time(entry.get("release_at"))
     valid=(finite(entry.get("value")) and entry.get("reference_period")==period and entry.get("unit")==unit
            and entry.get("source") and captured is not None and release is not None
            and captured<=now<release and captured<release and now-captured<=dt.timedelta(days=7))
-    return entry if valid else None
+    official=parse_time((event or {}).get("release_at"))
+    if not valid: return None
+    if official is None: return dict(entry,calendar_verified=False) if event is not None else entry
+    if release.astimezone(release_calendar.NY).date()!=official.astimezone(release_calendar.NY).date(): return None
+    limit=min(release,parse_time(event.get("guard_at")) or official)
+    if now>=limit: return None
+    return entry if limit==release else dict(entry,release_at=iso(limit),source_release_at=entry["release_at"])
 
 # Market consensus from the desk's own RadarNews feed (ForexFactory calendar, refreshed every 5 min).
 RADAR_NEWS_URL="https://raw.githubusercontent.com/sanderdayan1982/g8-radar-news/main/public/data/radar_news_full.json"
@@ -232,7 +244,7 @@ def parse_ff_value(text,unit):
     return value if suffix in ("%","") else None
 
 def radar_news_consensus(cards,now,feed=None):
-    """Same release only: FF title + New York release date equal to the card's verified FRED release date."""
+    """Same event only: FF title + New York release date equal to the card's official release date."""
     if feed is None:
         try: feed=json.loads(request_text(RADAR_NEWS_URL))
         except Exception as exc:
@@ -246,48 +258,65 @@ def radar_news_consensus(cards,now,feed=None):
         for ev in feed.get("calendar",[]):
             at=parse_time(str(ev.get("event_at","")).replace(".000Z","Z"))
             if ev.get("currency")!="USD" or ev.get("title")!=title or at is None:continue
-            # 13:30Z -> 08:30 ET. A 5h shift keeps 08:30/10:00 ET releases on their New York date in both EST and EDT.
-            if (at-dt.timedelta(hours=5)).date().isoformat()!=card["release_date"]:continue
+            if at.astimezone(release_calendar.NY).date().isoformat()!=card["release_date"]:continue
             value=parse_ff_value(ev.get("forecast"),card["unit"])
             if value is None:continue
-            out[card["id"]]={"value":value,"reference_period":card["reference_period"],"unit":card["unit"],
+            out[card["id"]]={"value":value,"event_id":card.get("event_id"),"reference_period":card["reference_period"],"unit":card["unit"],
                              "source":"ForexFactory via G8 RadarNews","source_text":ev.get("forecast"),
                              "captured_at":iso(min(captured,now)),"release_at":iso(at),"automatic":True}
     return out
 
-def release_pending(source, now):
-    """True when FRED's verified next release date is today or still ahead."""
-    raw = source.get("next_release_date")
-    try:
-        return bool(raw) and now.date() <= dt.date.fromisoformat(raw)
-    except ValueError:
-        return False
+def release_pending(event, now):
+    """True when the official date of the next release is today or still ahead (New York)."""
+    raw = event.get("release_date")
+    return bool(raw) and now.astimezone(release_calendar.NY).date() <= dt.date.fromisoformat(raw)
+
+def set_published_estimate(card):
+    """The one number shown as the estimate, always with the error band and test of the SAME model."""
+    forecast,bridge=card["forecast"],card.get("dts_bridge") or {}
+    if card.get("primary_estimate")=="DTS_BRIDGE":
+        chosen={"model":"DTS_BRIDGE","point":bridge["point"],"range80":bridge["range80"],"mae":bridge["validation"]["mae_bridge"]}
+    else:
+        chosen={"model":"STATISTICAL","point":forecast["point"],"range80":forecast["range80"],"mae":forecast["validation"]["mae"]}
+    card["published_estimate"]=dict(chosen,estimated=True)
+    delta=chosen["point"]-card["last"]
+    # Use forecast uncertainty to distinguish a material change from noise.
+    material=max(chosen["mae"]*.25,1e-9)
+    direction=1 if delta>material else -1 if delta < -material else 0
+    sign=SERIES[card["id"]]["sign"]
+    card["direction_vs_previous"]=direction
+    card["signal"]=("HOTTER" if direction>0 else "COOLER" if direction<0 else "SIMILAR") if card["group"]=="inflation" else ("STRONGER" if direction*sign>0 else "WEAKER" if direction*sign<0 else "SIMILAR")
+    if card.get("consensus"):card["model_minus_consensus"]=chosen["point"]-card["consensus"]["value"]
 
 def apply_consensus(card,entry):
     if not entry or not card.get("forecast"):return card
     card["consensus"]=entry
-    card["model_minus_consensus"]=card["forecast"]["point"]-entry["value"]
+    card["model_minus_consensus"]=card["published_estimate"]["point"]-entry["value"]
     card["surprise_bias"]="RESEARCH_GAP_ONLY"
     if "NOT_MARKET_CONSENSUS" in card["flags"]:card["flags"].remove("NOT_MARKET_CONSENSUS")
     return card
 
-def make_card(key,spec,source,now,consensus):
+def make_card(key,spec,source,now,consensus,bea=None,conflicts=None):
     observations=source.get("observations",[])
     rows=transform(observations,spec)
     card={"id":key,"group":spec["group"],"series_id":spec["id"],"agency":spec["agency"],"unit":spec["unit"],
           "frequency":spec["frequency"],"source_url":f"https://fred.stlouisfed.org/series/{spec['id']}",
           "source_retrieved_at":source.get("retrieved_at"),"source_sha256":source.get("sha256"),
-          "release_date":source.get("next_release_date"),"status":"UNAVAILABLE","forecast":None,
+          "release_date":None,"release_at":None,"event_id":None,"calendar_status":"NOT_ANNOUNCED","release_state":"NOT_ANNOUNCED",
+          "status":"UNAVAILABLE","forecast":None,
           "consensus":None,"surprise_bias":"NOT_ESTIMATED","probability_above_consensus":None,
           "direction_vs_previous":None,"signal":None,"flags":[],"history":rows[-36:]}
     if not rows:return card
     last=rows[-1]; day=dt.date.fromisoformat(last["date"])
     card.update(last=last["value"],observed_period=last["date"],
                 reference_period=month_step(last["date"])[:7] if spec["frequency"]=="monthly" else (day+dt.timedelta(days=7)).isoformat())
+    # One event = series + reference period. Its date comes from the official calendar, never from a stale cache.
+    event=release_calendar.resolve(key,card["reference_period"],now,source.get("next_release_date"),bea,(conflicts or {}).get(f"{key}:{card['reference_period']}"))
+    card.update(event)
     observation_age=(now.date()-day).days
     retrieved=parse_time(source.get("retrieved_at"))
     age_limit=80 if spec["frequency"]=="monthly" else 16
-    pending=release_pending(source, now)
+    pending=release_pending(event, now)
     fetch_stale=retrieved is None or now-retrieved>dt.timedelta(hours=26)
     # The 80/16-day limit is unchanged when no release is pending or that date
     # has already passed. A verified next release still ahead means this print
@@ -320,16 +349,11 @@ def make_card(key,spec,source,now,consensus):
     if forecast["demoted_on_holdout"]:card["flags"].append("AR1_DEMOTED_ON_HOLDOUT")
     if any(v is None for v in dense):card["flags"].append("HISTORICAL_GAPS_SKIPPED_NOT_IMPUTED")
     if observation_age>age_limit:card["flags"].append("RELEASE_PENDING")
-    delta=forecast["point"]-last["value"]
-    # Use forecast uncertainty to distinguish a material change from noise.
-    material=max(forecast["validation"]["mae"]*.25,1e-9)
-    direction=1 if delta>material else -1 if delta < -material else 0
-    card["direction_vs_previous"]=direction
-    card["signal"]=("HOTTER" if direction>0 else "COOLER" if direction<0 else "SIMILAR") if spec["group"]=="inflation" else ("STRONGER" if direction*spec["sign"]>0 else "WEAKER" if direction*spec["sign"]<0 else "SIMILAR")
-    entry=verified_consensus(consensus,key,card["reference_period"],spec["unit"],now)
+    set_published_estimate(card)
+    entry=verified_consensus(consensus,key,card["reference_period"],spec["unit"],now,card)
     if entry:
         card["consensus"]=entry
-        card["model_minus_consensus"]=forecast["point"]-entry["value"]
+        card["model_minus_consensus"]=card["published_estimate"]["point"]-entry["value"]
         # A numerical research gap is useful; it is not a calibrated probability or trading permission.
         card["surprise_bias"]="RESEARCH_GAP_ONLY"
         card["flags"].remove("NOT_MARKET_CONSENSUS")
@@ -381,6 +405,7 @@ def attach_bridge(cards,now,offline):
         card["dts_bridge"]=view
         # The bridge replaces the published estimate only with a demonstrated DTS contribution.
         card["primary_estimate"]="DTS_BRIDGE" if view["edge"]=="DEMONSTRATED" and card.get("forecast") else "STATISTICAL"
+        if card.get("forecast"):set_published_estimate(card)
 
 def argos_contract(summary, valid_until, now, pulse):
     """Compact ARGOS file. Event cards are not published here; IRIS reads macro_radar.json."""
@@ -388,7 +413,37 @@ def argos_contract(summary, valid_until, now, pulse):
             "basis":"research_vs_previous_not_consensus","probabilities":None,
             "fiscal_pulse":{"status":pulse.get("status"),"asof":pulse.get("asof"),"basis":"dts_vs_same_session_last_year_not_forecast",
                             "verdicts":{k:v["verdict"] for k,v in (pulse.get("verdicts") or {}).items()},
-                            "indicators":{x["id"]:{"fytd_change":x["fytd"]["change"],"real":x["fytd"]["real_change"],"state":x["state"]} for x in pulse.get("indicators",[])}}}
+                            "indicators":{x["id"]:{"fytd_change":x["fytd"]["change"],"real":x["fytd"]["real_change"],"state":x["state"],"judged_on":x.get("judged_on"),"estimated":bool(x.get("estimated"))} for x in pulse.get("indicators",[])}}}
+
+def load_mts(offline=False):
+    """Latest MTS cross-check; the saved copy if the download fails. It always carries its own month."""
+    path=DATA/"sources"/"MTS4.json"
+    if not offline:
+        try:
+            parsed=mts_check.parse(json.loads(request_text(mts_check.URL)))
+            if parsed: atomic_json(path,parsed,compact=True); return parsed
+        except Exception as exc: print("MTS check unavailable:",type(exc).__name__)
+    return json.loads(path.read_text()) if path.exists() else {}
+
+def set_card_clocks(cards,valid_until):
+    """Three clocks: the radar as a whole, each forecast (its own release) and each consensus (release_at).
+    One release closes its own card only; the others stay valid."""
+    for card in cards:
+        guard=parse_time(card.get("guard_at"))
+        card["forecast_valid_until"]=iso(min(valid_until,guard) if guard else valid_until) if card.get("forecast") else None
+
+def model_version():
+    """Fingerprint of the code that produced the forecast, so two models are never scored as one."""
+    code=b"".join((ROOT/"scripts"/name).read_bytes() for name in ("build_macro_radar.py","dts_bridge.py"))
+    return hashlib.sha256(code).hexdigest()[:16]
+
+def archive_snapshot(card,issued):
+    """What enters the forward archive. After its own release nothing is saved: that is no longer a forecast."""
+    if card.get("status")!="RESEARCH_ESTIMATE": return None
+    eligible,reason=release_calendar.evaluation_gate(card,issued,card.get("source_retrieved_at"))
+    if reason=="AFTER_RELEASE": return None
+    return {"issued_at":iso(issued),"event_id":card.get("event_id"),"release_at":card.get("release_at"),
+            "evaluation":{"eligible":eligible,"reason":reason,"calendar_confirmed":card.get("calendar_status") in ("OFFICIAL_SCHEDULE","WEEKLY_RULE","RESCHEDULED")},"model_version":model_version(),"card":card}
 
 def main(offline=False):
     now=utcnow()
@@ -403,12 +458,21 @@ def main(offline=False):
             print(key,sources[key].get("status"),len(sources[key].get("observations",[])))
     config_path=DATA/"consensus.json"
     consensus=json.loads(config_path.read_text()) if config_path.exists() else {}
-    cards=[make_card(k,spec,sources[k],now,consensus) for k,spec in SERIES.items()]
+    bea=None
+    if not offline:
+        try: bea=json.loads(request_text(release_calendar.BEA_URL))
+        except Exception as exc: print("BEA calendar unavailable:",type(exc).__name__)
+    # Stored doubts about release dates: a forecast closed by one of them stays closed on the following days.
+    conflicts_path=DATA/"calendar_conflicts.json"
+    conflicts=json.loads(conflicts_path.read_text()) if conflicts_path.exists() else {}
+    cards=[make_card(k,spec,sources[k],now,consensus,bea,conflicts) for k,spec in SERIES.items()]
+    changed=[release_calendar.remember_conflict(conflicts,c,now) for c in cards]
+    if any(changed) and not offline: atomic_json(conflicts_path,conflicts)
     # File entries take precedence; otherwise the desk's RadarNews feed supplies the consensus automatically.
     auto={} if offline else radar_news_consensus(cards,now)
     for card in cards:
         if not card.get("consensus") and card["id"] in auto:
-            apply_consensus(card,verified_consensus(auto,card["id"],card.get("reference_period"),card["unit"],now))
+            apply_consensus(card,verified_consensus(auto,card["id"],card.get("reference_period"),card["unit"],now,card))
     context=[context_card(k,spec,sources[k],now) for k,spec in CONTEXT.items()]
     dts_path=DATA/"dts_nowcast.json"
     dts=json.loads(dts_path.read_text()) if dts_path.exists() else {}
@@ -417,10 +481,9 @@ def main(offline=False):
     attach_dts_drivers(cards,summary)
     attach_bridge(cards,now,offline)
     valid_until=radar_valid_until(now)
-    for card in cards:
-        if card.get("consensus"):
-            valid_until=min(valid_until,parse_time(card["consensus"]["release_at"]))
-    payload={"schema":"macro-radar-1.0","generated_at":iso(now),"valid_until_utc":iso(valid_until),
+    set_card_clocks(cards,valid_until)
+    payload={"schema":"macro-radar-1.1","generated_at":iso(now),"valid_until_utc":iso(valid_until),
+             "validity_contract":"PER_CARD: a forecast is active only before its own forecast_valid_until; valid_until_utc covers the file as a whole",
              "mode":"cached_replay" if offline else "live_fetch", "cards":cards,"context":context,
              "dts_asof":dts.get("asof"),"dts_status":dts.get("dq",{}).get("status"),
              "research_policy":"NO_AUTOTRADE_NO_SURPRISE_PROBABILITY_BEFORE_FIRST_RELEASE_VALIDATION"}
@@ -428,7 +491,7 @@ def main(offline=False):
     # Fiscal pulse: DTS cash vs the same session last year (reading of direction, not a release forecast).
     try:
         book=json.loads((DATA/"treasury_book.json").read_text()) if (DATA/"treasury_book.json").exists() else {}
-        pulse=pulse_contract(build_pulse(book,sources.get("cpi",{}).get("observations",[]),now),now)
+        pulse=pulse_contract(build_pulse(book,sources.get("cpi",{}).get("observations",[]),now,load_mts(offline)),now)
     except Exception as exc:
         print("fiscal pulse failed:",type(exc).__name__,exc); pulse={"schema":"fiscal-pulse-1.0","status":"UNAVAILABLE","indicators":[]}
     atomic_json(DATA/"fiscal_pulse.json",pulse,compact=True)
@@ -436,9 +499,9 @@ def main(offline=False):
     if not offline:
         archive=DATA/"forecast_archive"/now.strftime("%Y-%m-%d")
         for c in cards:
-            if c["status"]=="RESEARCH_ESTIMATE":
-                path=archive/f"{c['id']}-{c['reference_period']}.json"
-                if not path.exists(): atomic_json(path,{"issued_at":iso(now),"card":c},compact=True)
+            path=archive/f"{c['id']}-{c.get('reference_period')}.json"
+            snapshot=archive_snapshot(c,utcnow())
+            if snapshot and not path.exists(): atomic_json(path,snapshot,compact=True)
     # Compact ARGOS contract: cash and fiscal pulse only. Event cards stay on the radar for IRIS.
     compact=argos_contract(summary, valid_until, now, pulse)
     atomic_json(DATA/"argos_summary.json",compact,compact=True)

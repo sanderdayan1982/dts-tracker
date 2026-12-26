@@ -17,6 +17,8 @@ COMPONENTS = [
  ('Withdrawals','USDA_SNAP','SNAP food assistance','Ayuda alimentaria SNAP'),
  ('Withdrawals','DOL_UNEMP_BEN','Unemployment benefits','Prestaciones por desempleo'),
  ('Withdrawals','INDIV_REFUNDS_EFT','Individual tax refunds · EFT','Devoluciones fiscales individuales · EFT'),
+ ('Withdrawals','INDIV_REFUNDS_CHECKS','Individual tax refunds · checks issued','Devoluciones fiscales individuales · cheques emitidos'),
+ ('Withdrawals','CBP_WD','Customs & Border Protection payments (includes tariff refunds)','Pagos de CBP (incluye devoluciones de aranceles)'),
  ('Withdrawals','TREAS_INTEREST','Interest on Treasury securities','Intereses de títulos del Tesoro'),
  ('Withdrawals','SSA_BENEFITS','Social Security benefits','Prestaciones de la Seguridad Social'),
  ('Withdrawals','SSA_SSI','Supplemental Security Income','Ingreso de Seguridad Suplementario'),
@@ -50,7 +52,7 @@ def cash_row(day, source):
                              'recon':error,'ok':complete and abs(error)<=5}
     return r
 
-def build_book(t1, t2, t3b, daily, contract, t3c=None):
+def build_book(t1, t2, t3b, daily, contract, t3c=None, t5=None):
     rows=[]
     for day in sorted(t1):
         r=cash_row(day,t1[day]);rec=daily.get(day,{})
@@ -80,10 +82,15 @@ def build_book(t1, t2, t3b, daily, contract, t3c=None):
         r['components']={}
         for side,cid,_,_ in COMPONENTS:
             obs=t2.get(side,{}).get(cid,{}).get(day,{})
+            if cid=='INDIV_REFUNDS_CHECKS':
+                # Checks are not a Table II cash line: Table V reports them when issued.
+                rec5=(t5 or {}).get(day,{})
+                obs={mode:rec5.get('indiv_checks_'+mode) for mode in ('today','mtd','fytd')}
+                obs['present']={mode for mode in ('today','mtd','fytd') if 'indiv_checks_'+mode in rec5.get('present',())}
             r['components'][cid]=[number(obs.get(mode)) if mode in obs.get('present',set()) else None for mode in ('today','mtd','fytd')]
         rows.append(r)
-    return {'schema':'treasury-book-1.0','asof':contract.get('asof'),'generated_at':contract.get('generated_at'),
-            'valid_until_utc':contract.get('valid_until_utc'),'unit':'USD_millions','source':'Daily Treasury Statement · Tables I / II / IIIB',
+    return {'schema':'treasury-book-1.0','session_calendar':'reserve_bank','asof':contract.get('asof'),'generated_at':contract.get('generated_at'),
+            'valid_until_utc':contract.get('valid_until_utc'),'unit':'USD_millions','source':'Daily Treasury Statement · Tables I / II / IIIB / V',
             'components':[{'side':s,'id':cid,'en':en,'es':es} for s,cid,en,es in COMPONENTS],
             'legacy_thresholds':{'source_commit':'dbab8541068e5ae1b35607b138822488f6b684c9','series':'daily_ntf',
                 'mean_window':30,'std_ddof':0,'include_current':True,'bands':[1,2],'z_cutoffs':[-2,-1,1,2],
