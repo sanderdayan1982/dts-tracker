@@ -2,7 +2,8 @@
   publish = "."
   # orden Sander 25-nov t388u: DTS ignora commits de datos en Netlify
   # Solo se publica si cambia código/HTML/netlify.toml. La web ya lee de main.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html 'assets/**' netlify.toml"
+  # La última construcción puede ser la vista previa del mismo cambio: se mira también lo que trae el propio commit.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html 'assets/**' netlify.toml && git diff --quiet $COMMIT_REF^1 $COMMIT_REF -- index.html 'assets/**' netlify.toml || exit 1"
 
 [[headers]]
   for = "/data/*"
